@@ -145,3 +145,12 @@ original frozen ebook2audiobook benchmarks, and the version 1 functional
 naming benchmark. The four milestones leave automatic correction
 integration outside the implementation. Runtime control identity and
 competitor results still need independent verification.
+
+## Milestone 47: runtime provenance preflight
+
+The local ebook2audiobook checkout matches the frozen after revision and file
+checksum but contains existing application data. The read-only preflight
+records this distinction and leaves isolation unverified. Browser execution
+awaits approval of the optional runtime tools and an isolated app setup.
+All five manual screen reader checks are pending. See [runtime validation](docs/runtime-validation.md)
+and the [third-party register](docs/third-party-dependencies.md).
