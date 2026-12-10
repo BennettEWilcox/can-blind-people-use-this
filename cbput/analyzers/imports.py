@@ -3,6 +3,7 @@
 import ast
 
 from cbput.analyzers.scope import ScopeIndex
+from cbput.analyzers.components import button_subclasses
 
 
 class ProjectImports:
@@ -247,6 +248,21 @@ class ProjectImports:
 
             elif name not in names:
                 names[name] = "other"
+
+        resolved_scopes = ScopeIndex(
+            tree,
+            {
+                name: (kind, origins.get(name, tree))
+                for name, kind in names.items()
+            },
+        )
+
+        if not scopes.root.bindings.get("*"):
+            for name, definition in button_subclasses(
+                tree, resolved_scopes
+            ).items():
+                names[name] = "gradio_button"
+                origins[name] = definition
 
         for scope in scopes.scopes:
             for name in scope.redirected:

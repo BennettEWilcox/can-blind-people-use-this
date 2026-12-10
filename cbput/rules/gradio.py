@@ -6,6 +6,11 @@ from pathlib import Path
 
 from cbput.models import Finding
 from cbput.analyzers.scope import ScopeIndex
+from cbput.analyzers.components import (
+    button_subclasses,
+    literal_assignments,
+    literal_label,
+)
 
 
 RULE_ID = "CBPUT-GR001"
@@ -28,6 +33,12 @@ def analyze_gradio(
     scopes = ScopeIndex(tree, imported_bindings)
 
     findings = []
+    subclasses = (
+        button_subclasses(tree, scopes)
+        if not scopes.root.bindings.get("*")
+        else {}
+    )
+    assignments = literal_assignments(tree)
 
     for node in ast.walk(tree):
         if not isinstance(node, ast.Call):
@@ -53,9 +64,17 @@ def analyze_gradio(
                     confidence = "low"
 
         elif isinstance(node.func, ast.Name):
-            if scopes.resolve(
+            kind, definition, _ = scopes.binding(
                 node.func.id, node
-            ) == "gradio_button":
+            )
+
+            if kind == "gradio_button":
+                confidence = "high"
+            elif (
+                definition is not None
+                and subclasses.get(node.func.id) is definition
+                and definition.lineno < node.lineno
+            ):
                 confidence = "high"
 
         if confidence is None:
@@ -71,6 +90,8 @@ def analyze_gradio(
 
         if value is None and node.args:
             value = node.args[0]
+
+        value = literal_label(value, scopes, assignments)
 
         if not isinstance(value, ast.Constant):
             continue
