@@ -1,6 +1,7 @@
 """Discover and analyze supported source files."""
 
 import os
+import subprocess
 from pathlib import Path
 
 from cbput.analyzers.python import (
@@ -18,6 +19,11 @@ EXCLUDED_DIRECTORIES = frozenset({
     "env",
     "__pycache__",
     "node_modules",
+    "python_env",
+    "e2a_pip_cache",
+    "pip_cache",
+    "uv_cache",
+    ".cache",
     "site-packages",
     "build",
     "dist",
@@ -25,6 +31,84 @@ EXCLUDED_DIRECTORIES = frozenset({
     ".ruff_cache",
     ".mypy_cache",
 })
+
+
+def git_sources(root: Path):
+    """Return Git-visible source files, or None outside Git."""
+    try:
+        probe = subprocess.run(
+            [
+                "git", "-C", str(root),
+                "rev-parse", "--is-inside-work-tree",
+            ],
+            capture_output=True,
+            check=False,
+            timeout=10,
+        )
+
+        if (
+            probe.returncode != 0
+            or probe.stdout.strip() != b"true"
+        ):
+            return None
+
+        listing = subprocess.run(
+            [
+                "git", "-C", str(root),
+                "ls-files", "-z",
+                "--cached", "--others",
+                "--exclude-standard", "--", ".",
+            ],
+            capture_output=True,
+            check=True,
+            timeout=30,
+        )
+
+    except FileNotFoundError:
+        return None
+
+    except (
+        subprocess.CalledProcessError,
+        subprocess.TimeoutExpired,
+    ) as error:
+        raise OSError(
+            f"Git source discovery failed: {error}"
+        ) from error
+
+    paths = set()
+
+    for raw in listing.stdout.split(b"\0"):
+        if not raw:
+            continue
+
+        relative = Path(os.fsdecode(raw))
+
+        if (
+            relative.is_absolute()
+            or ".." in relative.parts
+            or relative.suffix != ".py"
+        ):
+            continue
+
+        if any(
+            part in EXCLUDED_DIRECTORIES
+            or part.startswith(".")
+            for part in relative.parts[:-1]
+        ):
+            continue
+
+        path = root / relative
+
+        if any(
+            (root.joinpath(*relative.parts[:index])).is_symlink()
+            for index in range(1, len(relative.parts) + 1)
+        ):
+            continue
+
+        if path.is_file():
+            paths.add(path)
+
+    return sorted(paths)
 
 
 def discover_sources(root: Path):
@@ -35,6 +119,12 @@ def discover_sources(root: Path):
     if root.is_file():
         if root.suffix == ".py":
             yield root
+        return
+
+    tracked = git_sources(root)
+
+    if tracked is not None:
+        yield from tracked
         return
 
     for directory, subdirs, files in os.walk(
@@ -72,7 +162,15 @@ def scan_path(root: Path) -> ScanResult:
 
     trees = {}
 
-    for path in discover_sources(root):
+    try:
+        sources = list(discover_sources(root))
+    except OSError as error:
+        result.errors.append(
+            ScanError(str(root), str(error))
+        )
+        return result
+
+    for path in sources:
         result.files_discovered += 1
 
         try:
