@@ -9,6 +9,7 @@ from cbput.scanner import scan_path, DEFAULT_MAX_SOURCE_BYTES
 from cbput.reporters.text import render_text
 from cbput.reporters.json import render_json
 from cbput.reporters.markdown import render_markdown
+from cbput.reporters.sarif import render_sarif
 from cbput.reporters.filters import filter_result
 
 
@@ -62,7 +63,7 @@ def main():
 
     scan.add_argument(
         "--format",
-        choices=["text", "json", "markdown"],
+        choices=["text", "json", "markdown", "sarif"],
         default="text",
         help="Report format. Default: text.",
     )
@@ -124,7 +125,10 @@ def main():
         "markdown": render_markdown,
     }
 
-    report = renderers[args.format](result)
+    if args.format == "sarif":
+        report = render_sarif(result, Path(args.path))
+    else:
+        report = renderers[args.format](result)
 
     if (
         args.confidence != "all"

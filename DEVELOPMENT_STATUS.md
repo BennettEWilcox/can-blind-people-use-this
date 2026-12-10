@@ -154,3 +154,10 @@ records this distinction and leaves isolation unverified. Browser execution
 awaits approval of the optional runtime tools and an isolated app setup.
 All five manual screen reader checks are pending. See [runtime validation](docs/runtime-validation.md)
 and the [third-party register](docs/third-party-dependencies.md).
+
+## Independent work during the runtime-tool approval pause
+
+CBPUT can export SARIF 2.1.0 for downstream GitHub code scanning using
+the local CLI. Source locations use relative URIs and line locations.
+The exporter preserves scan failure status. No GitHub workflow, upload,
+or hosted code-scanning result has been enabled or verified.

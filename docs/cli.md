@@ -48,3 +48,20 @@ Markdown reports use headings and descriptive lists for navigation.
 JSON supports downstream automated analysis.
 
 Manual screen reader verification remains necessary.
+
+## SARIF export
+
+Generate a local SARIF 2.1.0 report for a GitHub code-scanning workflow:
+
+    cbput scan . --format sarif --output cbput.sarif
+
+Scan the checkout root to keep source paths relative to the repository.
+The report uses a source-root URI and may contain an absolute checkout
+path or diagnostic paths. Review the report before sharing. Exit code 1
+still means that a report was generated with findings. Exit code 2
+indicates an incomplete scan or an output or usage error.
+
+GitHub code scanning can consume SARIF in a separately approved workflow
+with the required repository permissions. CBPUT exports locally and does
+not authenticate or upload. These entries describe potential source-level
+accessibility barriers. [GitHub SARIF support](https://docs.github.com/en/code-security/reference/code-scanning/sarif-files/sarif-support)
