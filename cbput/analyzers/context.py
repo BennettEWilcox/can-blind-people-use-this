@@ -1,10 +1,10 @@
 """Conservative cross-language remediation evidence."""
 
 import ast
-import re
 from dataclasses import replace
 
 from cbput.models import Finding
+from cbput.analyzers.javascript import has_mapped_aria_assignment
 
 
 def named_assignments(tree):
@@ -126,39 +126,6 @@ def bound_javascript(tree):
             yield node.lineno, script
 
 
-def has_mapped_aria_assignment(script):
-    """Recognize a limited mapped-label JavaScript pattern."""
-    pattern = (
-        r"for\s*\(\s*(?:const|let)\s*"
-        r"\[\s*(\w+)\s*,\s*(\w+)\s*\]"
-        r"\s+of\s+Object\.entries\s*\("
-    )
-
-    for match in re.finditer(pattern, script):
-        element_id, label = match.groups()
-
-        id_pattern = (
-            r"document\.getElementById\s*\(\s*"
-            + re.escape(element_id)
-            + r"\s*\)"
-        )
-
-        label_pattern = (
-            r"\.setAttribute\s*\(\s*"
-            r"['\"]aria-label['\"]\s*,\s*"
-            + re.escape(label)
-            + r"\s*\)"
-        )
-
-        remaining = script[match.end():]
-
-        if (
-            re.search(id_pattern, remaining)
-            and re.search(label_pattern, remaining)
-        ):
-            return True
-
-    return False
 
 
 def apply_context(tree, findings):
