@@ -22,9 +22,10 @@ def has_readable_text(value: str) -> bool:
 def analyze_gradio(
     tree: ast.Module,
     path: Path,
+    imported_bindings=None,
 ) -> list[Finding]:
 
-    scopes = ScopeIndex(tree)
+    scopes = ScopeIndex(tree, imported_bindings)
 
     findings = []
 

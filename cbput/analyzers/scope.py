@@ -20,12 +20,30 @@ class Scope:
 class ScopeIndex(ast.NodeVisitor):
     """Index lexical bindings without executing source."""
 
-    def __init__(self, tree):
+    def __init__(self, tree, imported_bindings=None):
         self.root = Scope(tree)
         self.current = self.root
         self.locations = {}
         self.scopes = [self.root]
         self.visit(tree)
+        self.imported_bindings = imported_bindings or {}
+
+        for name, kind in self.imported_bindings.items():
+            existing = self.root.bindings.get(name, [])
+
+            if not existing:
+                self.root.bind(name, kind, tree)
+
+            elif (
+                len(existing) == 1
+                and isinstance(
+                    existing[0][1],
+                    (ast.Import, ast.ImportFrom),
+                )
+            ):
+                self.root.bindings[name] = [
+                    (kind, existing[0][1])
+                ]
 
     def visit(self, node):
         self.locations[node] = self.current

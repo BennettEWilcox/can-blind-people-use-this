@@ -20,5 +20,9 @@ def parse_source(path: Path) -> ast.Module:
 def analyze_python(
     tree: ast.Module,
     path: Path,
+    imported_bindings=None,
 ) -> list[Finding]:
-    return apply_context(tree, analyze_gradio(tree, path))
+    return apply_context(
+        tree,
+        analyze_gradio(tree, path, imported_bindings),
+    )

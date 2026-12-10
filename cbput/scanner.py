@@ -8,6 +8,7 @@ from cbput.analyzers.python import (
     parse_source,
 )
 from cbput.models import ScanError, ScanResult
+from cbput.analyzers.imports import ProjectImports
 
 
 EXCLUDED_DIRECTORIES = frozenset({
@@ -69,14 +70,39 @@ def scan_path(root: Path) -> ScanResult:
         )
         return result
 
+    trees = {}
+
     for path in discover_sources(root):
         result.files_discovered += 1
 
         try:
-            tree = parse_source(path)
-            findings = analyze_python(tree, path)
+            trees[path] = parse_source(path)
+        except (OSError, SyntaxError, UnicodeError, LookupError) as error:
+            result.errors.append(
+                ScanError(str(path), str(error))
+            )
+
+    imports = (
+        ProjectImports(root, trees)
+        if root.is_dir()
+        else None
+    )
+
+    for path, tree in trees.items():
+        try:
+            imported_bindings = (
+                imports.framework_bindings(path, tree)
+                if imports is not None
+                else None
+            )
+
+            findings = analyze_python(
+                tree, path, imported_bindings
+            )
+
             result.findings.extend(findings)
             result.files_analyzed += 1
+
         except (OSError, SyntaxError, UnicodeError, LookupError) as error:
             result.errors.append(
                 ScanError(str(path), str(error))
