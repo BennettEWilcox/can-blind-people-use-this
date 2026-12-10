@@ -5,6 +5,7 @@ import tokenize
 from pathlib import Path
 
 from cbput.models import Finding
+from cbput.analyzers.context import apply_context
 from cbput.rules.gradio import analyze_gradio
 
 
@@ -20,4 +21,4 @@ def analyze_python(
     tree: ast.Module,
     path: Path,
 ) -> list[Finding]:
-    return analyze_gradio(tree, path)
+    return apply_context(tree, analyze_gradio(tree, path))

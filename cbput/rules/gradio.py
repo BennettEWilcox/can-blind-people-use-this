@@ -138,6 +138,7 @@ def analyze_gradio(
                     "a screen reader."
                 ),
                 standard="WCAG 4.1.2 Name, Role, Value",
+                element_id=element_id,
             )
         )
 

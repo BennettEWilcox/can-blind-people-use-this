@@ -11,6 +11,8 @@ def render_text(result: ScanResult) -> str:
         f"Files discovered: {result.files_discovered}",
         f"Files analyzed: {result.files_analyzed}",
         f"Findings: {len(result.findings)}",
+        f"Unresolved: {sum(f.remediation_status == 'unresolved' for f in result.findings)}",
+        f"Remediation evidence: {sum(f.remediation_status == 'evidence_detected' for f in result.findings)}",
         f"Scan errors: {len(result.errors)}",
         "",
     ]
@@ -21,6 +23,8 @@ def render_text(result: ScanResult) -> str:
             f"Location: {finding.file}:{finding.line}:{finding.column}",
             f"Severity: {finding.severity}",
             f"Confidence: {finding.confidence}",
+            f"Remediation status: {finding.remediation_status}",
+            f"Evidence: {finding.evidence or 'None identified'}",
             f"Screen reader impact: {finding.impact}",
             f"Suggested remediation: {finding.remediation}",
             f"Standard: {finding.standard or 'Not specified'}",
@@ -34,7 +38,7 @@ def render_text(result: ScanResult) -> str:
 
     lines.extend([
         "",
-        "Analysis coverage: initial Gradio button-label rule only.",
+        "Analysis coverage: Gradio button labels and experimental contextual remediation evidence.",
         "Static analysis does not certify accessibility.",
     ])
 

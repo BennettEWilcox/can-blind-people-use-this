@@ -15,6 +15,9 @@ class Finding:
     impact: str
     remediation: str
     standard: str = ""
+    element_id: str = ""
+    remediation_status: str = "unresolved"
+    evidence: str = ""
 
 
 @dataclass(frozen=True)
