@@ -12,6 +12,12 @@ class CallbackContext:
     event: str
     expression: str
     line: int
+    inputs_expression: str = ""
+    outputs_expression: str = ""
+    definition_line: int | None = None
+    parameters: tuple[str, ...] = ()
+    defaults: tuple[tuple[str, str], ...] = ()
+    uncertainties: tuple[str, ...] = ()
 
 
 @dataclass(frozen=True)
@@ -37,6 +43,18 @@ def literal_string(node):
     if isinstance(node, ast.Constant) and isinstance(node.value, str):
         return node.value
     return None
+
+
+def callback_signature(callback, bindings):
+    definition = callback if isinstance(callback, ast.Lambda) else bindings.identity(callback)
+    if not isinstance(definition, (ast.FunctionDef, ast.AsyncFunctionDef, ast.Lambda)):
+        return {"uncertainties": ("Callback definition not resolved.",)}
+    args = definition.args
+    positional = args.posonlyargs + args.args
+    parameters = positional + ([args.vararg] if args.vararg else []) + args.kwonlyargs + ([args.kwarg] if args.kwarg else [])
+    defaults = [(arg.arg, expression(value)) for arg, value in zip(positional[len(positional)-len(args.defaults):], args.defaults)]
+    defaults.extend((arg.arg, expression(value)) for arg, value in zip(args.kwonlyargs, args.kw_defaults) if value is not None)
+    return {"definition_line": definition.lineno, "parameters": tuple(arg.arg for arg in parameters), "defaults": tuple(defaults)}
 
 
 def collect_control_context(tree, finding, imported_bindings=None):
@@ -82,6 +100,6 @@ def collect_control_context(tree, finding, imported_bindings=None):
                 continue
             callback = arguments.get("fn", event.args[0] if event.args else None)
             if callback is not None:
-                callbacks.append(CallbackContext(event.func.attr, expression(callback), event.lineno))
+                callbacks.append(CallbackContext(event.func.attr, expression(callback), event.lineno, inputs_expression=expression(arguments.get("inputs", event.args[1] if len(event.args)>1 else None)), outputs_expression=expression(arguments.get("outputs", event.args[2] if len(event.args)>2 else None)), **callback_signature(callback, bindings)))
     callbacks.sort(key=lambda item: (item.line, item.event, item.expression))
     return ControlContext(finding=finding, constructor=expression(call.func), variable=variable, label=label, element_id=element_id, element_id_expression=expression(id_node), css_classes=css_classes, visibility_expression=expression(keywords.get("visible")), callbacks=tuple(callbacks), naming_evidence=finding.evidence, uncertainties=tuple(uncertainties))
