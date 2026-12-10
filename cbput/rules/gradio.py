@@ -5,6 +5,7 @@ import unicodedata
 from pathlib import Path
 
 from cbput.models import Finding
+from cbput.analyzers.scope import ScopeIndex
 
 
 RULE_ID = "CBPUT-GR001"
@@ -23,24 +24,7 @@ def analyze_gradio(
     path: Path,
 ) -> list[Finding]:
 
-    module_aliases = set()
-    button_aliases = set()
-
-    for node in ast.walk(tree):
-        if isinstance(node, ast.Import):
-            for alias in node.names:
-                if alias.name == "gradio":
-                    module_aliases.add(
-                        alias.asname or alias.name
-                    )
-
-        elif isinstance(node, ast.ImportFrom):
-            if node.module == "gradio":
-                for alias in node.names:
-                    if alias.name == "Button":
-                        button_aliases.add(
-                            alias.asname or alias.name
-                        )
+    scopes = ScopeIndex(tree)
 
     findings = []
 
@@ -57,13 +41,20 @@ def analyze_gradio(
             ):
                 module = node.func.value.id
 
-                if module in module_aliases:
+                binding = scopes.resolve(module, node)
+
+                if binding == "gradio_module":
                     confidence = "high"
-                elif module in {"gr", "gradio"}:
+                elif (
+                    binding == "unbound"
+                    and module in {"gr", "gradio"}
+                ):
                     confidence = "low"
 
         elif isinstance(node.func, ast.Name):
-            if node.func.id in button_aliases:
+            if scopes.resolve(
+                node.func.id, node
+            ) == "gradio_button":
                 confidence = "high"
 
         if confidence is None:
