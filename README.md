@@ -161,11 +161,24 @@ https://github.com/DrewThomasson/ebook2audiobook/pull/2288
 Local validation has been performed on Apple Silicon
 macOS with Python 3.12.16.
 
-The continuous integration configuration defines
-additional Windows, Linux and Python-version tests.
+Automated GitHub Actions validation has passed across
+all nine combinations of Linux, macOS and Windows
+with Python 3.12, 3.13 and 3.14.
 
-Cross-platform compatibility remains subject to
-successful execution of those tests.
+| Platform | Python 3.12 | Python 3.13 | Python 3.14 |
+| --- | --- | --- | --- |
+| Linux | Pass | Pass | Pass |
+| macOS | Pass | Pass | Pass |
+| Windows | Pass | Pass | Pass |
+
+The successful validation run executed the 210-test
+suite across nine environments.
+
+These results establish automated compatibility
+within the tested configurations. They do not establish
+comprehensive runtime screen reader accessibility.
+
+[Cross-platform validation results](https://github.com/BennettEWilcox/can-blind-people-use-this/actions/runs/48501026313)
 
 Run the automated test suite:
 

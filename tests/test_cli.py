@@ -35,7 +35,7 @@ class CLITests(unittest.TestCase):
             ],
             capture_output=True,
             text=True,
-            timeout=30,
+            timeout=30, encoding="utf-8",
         )
 
     def test_help(self):
@@ -110,7 +110,7 @@ class CLITests(unittest.TestCase):
         self.assertEqual(len(report["findings"]), 1)
 
     def test_scan_error_preserved(self):
-        self.source.write_text("def broken(")
+        self.source.write_text("def broken(", encoding="utf-8")
 
         result = self.run_cli(
             "scan", self.source,
@@ -135,12 +135,12 @@ class CLITests(unittest.TestCase):
         self.assertEqual(result.stdout, "")
         self.assertIn(
             "Accessibility analysis summary",
-            destination.read_text(),
+            destination.read_text(encoding="utf-8"),
         )
 
     def test_existing_output_not_overwritten(self):
         destination = self.root / "report.md"
-        destination.write_text("Preserve this content")
+        destination.write_text("Preserve this content", encoding="utf-8")
 
         result = self.run_cli(
             "scan", self.source,
@@ -149,12 +149,12 @@ class CLITests(unittest.TestCase):
 
         self.assertEqual(result.returncode, 2)
         self.assertEqual(
-            destination.read_text(),
+            destination.read_text(encoding="utf-8"),
             "Preserve this content",
         )
 
     def test_source_not_overwritten(self):
-        original = self.source.read_text()
+        original = self.source.read_text(encoding="utf-8")
 
         result = self.run_cli(
             "scan", self.source,
@@ -163,7 +163,7 @@ class CLITests(unittest.TestCase):
 
         self.assertEqual(result.returncode, 2)
         self.assertEqual(
-            self.source.read_text(), original
+            self.source.read_text(encoding="utf-8"), original
         )
 
     def test_invalid_source_limit(self):
@@ -175,7 +175,7 @@ class CLITests(unittest.TestCase):
 
     def test_source_limit_enforced(self):
         self.source.write_text(
-            "#" * (1048576 + 1)
+            "#" * (1048576 + 1), encoding="utf-8"
         )
 
         result = self.run_cli(
@@ -189,7 +189,7 @@ class CLITests(unittest.TestCase):
         )
 
     def test_clean_source_exit_code(self):
-        self.source.write_text("pass")
+        self.source.write_text("pass", encoding="utf-8")
 
         result = self.run_cli("scan", self.source)
         self.assertEqual(result.returncode, 0)

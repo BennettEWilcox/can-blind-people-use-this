@@ -97,3 +97,34 @@ Node.js 24-based versions.
 
 Successful cross-platform execution after these
 corrections remains subject to the subsequent CI run.
+
+## Successful cross-platform validation
+
+GitHub Actions run 48501026313 completed successfully
+on December 10, 2026, evaluating commit
+d2b6c20761e904d4c279facf640df6413fbb69c0.
+
+All nine configurations passed:
+
+| Platform | Python 3.12 | Python 3.13 | Python 3.14 |
+| --- | --- | --- | --- |
+| Linux | Pass | Pass | Pass |
+| macOS | Pass | Pass | Pass |
+| Windows | Pass | Pass | Pass |
+
+The validation matrix executed the 210-test suite
+across nine environments.
+
+Package installation, dependency checks, source
+compilation and CLI verification also succeeded.
+
+The Windows fixture encoding and path assertion
+corrections resolved the previously reported failures.
+
+Validation run:
+
+https://github.com/BennettEWilcox/can-blind-people-use-this/actions/runs/48501026313
+
+These results apply to the tested revision and
+runner configurations. Runtime assistive technology
+testing remains a separate requirement.
