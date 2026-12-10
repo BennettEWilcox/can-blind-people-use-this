@@ -43,9 +43,9 @@ current implementation boundaries and [regression planning](DEVELOPMENT_STATUS.m
 ### Competitive capability reviews
 
 Complete the first [competitive capability review](COMPETITIVE_ANALYSIS.md)
-before starting commit 38. Evaluate source investigation, naming recommendations,
-correction generation and safety, runtime validation, dynamic state, and local
-operation. Verify actual capabilities and use the findings to inform architecture
+before beginning callback behavior analysis. Evaluate source investigation,
+naming recommendations, correction generation and safety, runtime validation,
+dynamic state, and local operation. Verify actual capabilities and use the findings to inform architecture
 and roadmap priorities. Repeat the review at meaningful development milestones.
 
 ## Version 0.3: General web accessibility expansion

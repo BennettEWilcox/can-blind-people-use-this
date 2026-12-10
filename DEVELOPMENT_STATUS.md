@@ -14,21 +14,33 @@ From the repository root, use the existing virtual environment to run modules be
 
 The historical four-application measurement covered ebook2audiobook, AUTOMATIC1111, Text Generation WebUI, and Fooocus. It recorded 638 Python files, 54 high-confidence findings, 36 unresolved findings, 18 with naming evidence, and zero scan errors. See [independent application validation](docs/independent-validation.md) and the [application benchmark guide](docs/application-benchmark.md). The wider benchmarks and runtime screen reader tests were outside the pre-handoff run.
 
-## Unfinished commit 37
+## Structured functional-intent evidence in commit 38
 
-Preserve these three untracked Python files:
+Commit 38 completes the previously unfinished evidence modules. It follows
+the documentation-only handoff at 059ddf6.
 
-- cbput/functional_intent.py
-- cbput/analyzers/intent_identifiers.py
-- cbput/analyzers/intent_evidence.py
+- Identifier parsing recognizes a small action vocabulary, handles common
+  identifier conventions, and records source hints at suggestive strength.
+- The collector retains the control finding, original callback expression,
+  source lines, and control and callback uncertainties. Event inputs, outputs,
+  and parameters supply associated-object evidence without asserting mutation.
+- Aggregation retains all evidence and its existing strength. It records
+  insufficient evidence, multiple possible actions or targets, and potentially
+  opposing actions for the same named target. Confirm or cancel can coexist
+  with delete without a conflict designation.
+- The collector is exercised directly through its module API. Scanning,
+  accessible-name generation, and correction workflows have no integration
+  with functional-intent evidence at this stage.
 
-Steps 1 through 5 are complete in the unfinished work. The files define immutable intent and evidence records, tokenize identifiers, map action aliases, and collect suggestive evidence from control variables, element IDs, simple callback references, event inputs and outputs, and callback parameters. The modules have no production integration or dedicated regression tests.
-
-Remaining steps require separate authorization:
-
-6. Record conflict and insufficient evidence conservatively. Confirm and delete, or cancel and delete, can describe related parts of a control’s purpose. An object’s presence in a callback signature or event binding does not establish that behavior modifies it.
-7. Add regression tests for tokenization, acronyms, numeric identifiers, ambiguity, callback expressions, associated objects, unsupported expressions, evidence-strength preservation, and relevant real-world examples.
-8. Review the implementation, run the complete strict suite and relevant benchmarks, document the limits, and prepare the proposed commit for explicit approval.
+The implementation checkout passed all 373 tests under the strict command on
+macOS arm64 using the existing Python 3.12.16 virtual environment. The 22 new
+tests include reduced cases based on all five remaining ebook2audiobook
+controls. Both frozen benchmark commands passed with the same findings and
+callback checks as the earlier baseline. A direct run of the collector on the
+five frozen controls also produced suggestive evidence only. The reset
+control retained uncertainty about its dynamic element ID and competing
+target hints. The two deletion controls retained the hints from their shared
+callback and their separate confirm and cancel identifiers.
 
 ## Regression planning from user observations
 
@@ -40,8 +52,14 @@ These reports describe screen reader announcements and apparent behavior. The un
 
 ## Provisional development sequence
 
-After structured intent evidence in commit 37, the proposed sequence is callback behavior and actions in 38, autonomous name generation in 39, confidence and ambiguity handling in 40, correction integration in 41, and real-world naming benchmarks in 42. Competitive research and architectural review can change that sequence.
+After structured intent evidence in commit 38, the provisional order
+is callback behavior and actions, autonomous name generation, confidence
+and ambiguity handling, correction integration, and real-world naming
+benchmarks. Competitive research and architectural review can change that
+sequence.
 
 ## Immediate priorities
 
-The next implementation action, once authorized, is step 6. After commit 37 review and before beginning commit 38, complete the [competitive capability assessment](COMPETITIVE_ANALYSIS.md) and use it in architectural review. The [roadmap](ROADMAP.md) governs the v0.2 release, including a fresh ebook2audiobook audit, independent verification, and an explicitly authorized upstream contribution.
+Development pauses after commit 38 for competitive capability assessment. Complete
+the [competitive capability assessment](COMPETITIVE_ANALYSIS.md) before
+beginning callback behavior analysis. The [roadmap](ROADMAP.md) governs the v0.2 release, including a fresh ebook2audiobook audit, independent verification, and an explicitly authorized upstream contribution.

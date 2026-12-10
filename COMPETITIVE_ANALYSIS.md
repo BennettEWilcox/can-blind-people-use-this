@@ -1,6 +1,6 @@
 # Competitive capability research plan
 
-Complete the first assessment before beginning commit 38 and revisit it at meaningful development milestones. Use it to inform architectural priorities, integration choices, and measurement of remediation accuracy, developer acceptance, and time savings. The current document records research questions. Product names, availability, editions, and capabilities require verification.
+Complete the first assessment before beginning callback behavior analysis and revisit it at meaningful development milestones. Use it to inform architectural priorities, integration choices, and measurement of remediation accuracy, developer acceptance, and time savings. The current document records research questions. Product names, availability, editions, and capabilities require verification.
 
 ## Candidate technologies
 
