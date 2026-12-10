@@ -131,12 +131,14 @@ class ProjectImports:
         finally:
             self.active.remove(module)
 
-    def bindings(self, path, tree):
+    def bindings(self, path, tree, with_origins=False):
         """Collect supported unconditional module-level imports."""
         names = {}
+        origins = {}
         scopes = ScopeIndex(tree)
 
         def add(name, kind):
+            origins[name] = node
             if name in names:
                 names[name] = "ambiguous"
             else:
@@ -169,11 +171,10 @@ class ProjectImports:
                 for alias in node.names:
                     if alias.name == "*":
                         if exported is None:
-                            # Unknown wildcard imports may
-                            # overwrite existing public names.
+                            # Unknown export lists may include
+                            # private as well as public names.
                             for name in list(names):
-                                if not name.startswith("_"):
-                                    names[name] = "ambiguous"
+                                names[name] = "ambiguous"
                             continue
 
                         values, explicit = exported
@@ -214,6 +215,23 @@ class ProjectImports:
                             kind,
                         )
 
+        # Conditional wildcard imports may overwrite
+        # otherwise established module-level bindings.
+        direct_statements = set(tree.body)
+
+        conditional_wildcards = [
+            definition
+            for _, definition in scopes.root.bindings.get("*", [])
+            if definition not in direct_statements
+        ]
+
+        if conditional_wildcards:
+            for name in names:
+                if names[name] in {
+                    "gradio_module", "gradio_button"
+                }:
+                    names[name] = "ambiguous"
+
         for name, bindings in scopes.root.bindings.items():
             if name == "*":
                 continue
@@ -235,10 +253,16 @@ class ProjectImports:
                 if name in names:
                     names[name] = "ambiguous"
 
+        if with_origins:
+            return {
+                name: (kind, origins.get(name, tree))
+                for name, kind in names.items()
+            }
+
         return names
 
     def framework_bindings(self, path, tree):
         if path not in self.names:
             return {}
 
-        return self.bindings(path, tree)
+        return self.bindings(path, tree, with_origins=True)

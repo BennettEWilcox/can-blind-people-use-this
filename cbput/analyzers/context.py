@@ -11,8 +11,8 @@ from cbput.analyzers.javascript import mapped_aria_input_indices
 class ContextBindings:
     """Resolve source references using lexical binding identity."""
 
-    def __init__(self, tree):
-        self.index = ScopeIndex(tree)
+    def __init__(self, tree, imported_bindings=None):
+        self.index = ScopeIndex(tree, imported_bindings)
         self.values = {}
 
         for node in ast.walk(tree):
@@ -392,8 +392,8 @@ def bound_javascript(tree, bindings):
             yield node.lineno, js.value, inputs
 
 
-def apply_context(tree, findings):
-    bindings = ContextBindings(tree)
+def apply_context(tree, findings, imported_bindings=None):
+    bindings = ContextBindings(tree, imported_bindings)
     collections = literal_id_collections(bindings)
 
     mappings = list(

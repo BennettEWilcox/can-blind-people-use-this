@@ -25,4 +25,5 @@ def analyze_python(
     return apply_context(
         tree,
         analyze_gradio(tree, path, imported_bindings),
+        imported_bindings,
     )

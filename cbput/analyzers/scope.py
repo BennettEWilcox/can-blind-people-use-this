@@ -28,11 +28,16 @@ class ScopeIndex(ast.NodeVisitor):
         self.visit(tree)
         self.imported_bindings = imported_bindings or {}
 
-        for name, kind in self.imported_bindings.items():
+        for name, binding in self.imported_bindings.items():
+            if isinstance(binding, tuple):
+                kind, origin = binding
+            else:
+                kind, origin = binding, tree
+
             existing = self.root.bindings.get(name, [])
 
             if not existing:
-                self.root.bind(name, kind, tree)
+                self.root.bind(name, kind, origin)
 
             elif (
                 len(existing) == 1
