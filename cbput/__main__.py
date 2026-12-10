@@ -1,8 +1,12 @@
 """Accessible command-line interface."""
 
 import argparse
+from pathlib import Path
 
 from cbput import __version__
+from cbput.scanner import scan_path
+from cbput.reporters.text import render_text
+from cbput.reporters.json import render_json
 
 
 def main():
@@ -32,13 +36,32 @@ def main():
         help="Source file or project directory.",
     )
 
+    scan.add_argument(
+        "--format",
+        choices=["text", "json"],
+        default="text",
+        help="Report format. Default: text.",
+    )
+
     args = parser.parse_args()
 
-    if args.command == "scan":
-        print("The scanner is not yet implemented.")
+    if args.command != "scan":
+        parser.print_help()
+        return 0
+
+    result = scan_path(Path(args.path))
+
+    if args.format == "json":
+        print(render_json(result))
+    else:
+        print(render_text(result))
+
+    if result.errors:
         return 2
 
-    parser.print_help()
+    if result.findings:
+        return 1
+
     return 0
 
 

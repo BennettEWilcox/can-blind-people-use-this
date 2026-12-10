@@ -1,0 +1,23 @@
+"""Parse Python source without executing it."""
+
+import ast
+import tokenize
+from pathlib import Path
+
+from cbput.models import Finding
+
+
+def parse_source(path: Path) -> ast.Module:
+    with tokenize.open(path) as source:
+        return ast.parse(
+            source.read(),
+            filename=str(path),
+        )
+
+
+def analyze_python(
+    tree: ast.Module,
+    path: Path,
+) -> list[Finding]:
+    """Framework-specific rules will be registered here."""
+    return []
