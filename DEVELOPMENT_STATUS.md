@@ -130,3 +130,18 @@ from Pause. Labels that differ in style or use a supported synonym can
 remain adequate. Unknown targets and unsupported paraphrases remain
 indeterminate. A misleading readable name goes to review with its
 evidence and receives no automatic replacement.
+
+## Milestone 46: functional naming benchmarks
+
+[Functional naming benchmark](docs/functional-naming-benchmark.md) version 1
+combines the five checksum-pinned ebook2audiobook controls with 15
+competitive source and supplied-evidence scenarios. It reports callback
+provenance, guards, proxy links, and naming decisions. All five frozen
+controls require review and receive no generated name. No benchmark
+requires a name in the absence of sufficient evidence.
+
+The final validation baseline is 418 strict regression tests, both
+original frozen ebook2audiobook benchmarks, and the version 1 functional
+naming benchmark. The four milestones leave automatic correction
+integration outside the implementation. Runtime control identity and
+competitor results still need independent verification.

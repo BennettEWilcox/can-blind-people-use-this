@@ -12,7 +12,7 @@ Detection can cover constructs for which replacement would be unsafe or uncertai
 
 ### Context and evidence retain provenance
 
-Remediation context records control and callback source details, including event bindings, argument expressions, and defaults. The functional-intent modules add immutable evidence records and a vocabulary for strength, actions, targets, uncertainty, and conflicts. The current collectors produce suggestive evidence. See [development status](DEVELOPMENT_STATUS.md) for their integration and testing status.
+Remediation context records control and callback source details, including event bindings, argument expressions, and defaults. The functional-intent modules add immutable evidence records and a vocabulary for strength, actions, targets, uncertainty, and conflicts. Identifier collectors produce suggestive evidence. The callback body trace keeps established source observations distinct from conditional paths and unresolved calls. See [development status](DEVELOPMENT_STATUS.md) for their integration and testing status.
 
 ### Source-backed callback and naming assessment
 
@@ -22,7 +22,7 @@ update or Textbox clear can support a proposed name when its target has an
 explicit label and the control context is sufficiently clear. The output
 separates detection, interpretation, and recommendation confidence. It
 leaves ambiguous effects to review, abstains where evidence is missing,
-and keeps existing readable names pending a separate adequacy review.
+and evaluates readable names only against supported actions and targets. Indeterminate names are preserved, and misleading names go to review.
 The recommendation API has no connection to the scanner or correction
 application pipeline.
 

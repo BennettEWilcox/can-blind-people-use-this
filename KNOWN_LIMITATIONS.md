@@ -9,18 +9,22 @@
 - The functional-intent collector uses a fixed English action vocabulary and ASCII identifier patterns. Unrecognized words can appear as target hints, and non-ASCII identifiers are skipped. Callback parsing covers simple references and lambda calls, and event associations cover direct names. The evidence cannot establish target identity, object mutation, or behavior from identifier text.
 - The conflict heuristic flags a small set of opposing actions when their inferred target wording matches. A match can reflect conditional behavior or a state transition. Missing or divergent target wording can leave real conflicts unresolved. The identifier collector supplies no names or corrections. See [development status](DEVELOPMENT_STATUS.md) for validation and integration scope.
 
-- Callback analysis handles direct Gradio bindings and a bounded subset of
-  Python branches, literal output effects, and argument defaults. The
-  analyst can retain unresolved conditions and bindings, but calls into
-  other functions, loops, exceptions, runtime values, and indirect event
-  chains can exceed the modeled scope. Source proxy indicators do not
-  establish which control renders, receives focus, or performs the action.
-- Name suggestions cover a single modeled visibility effect or Textbox
-  clear with a readable literal target label. Existing readable names are
-  kept, so misleading readable names remain an open investigation area.
-  Suggestions and confidence levels reflect source evidence. No naming
-  recommendation was made for the five frozen ebook2audiobook controls,
-  and no recommendation is automatically applied.
+- Callback analysis records bounded source observations inside some otherwise
+  unsupported paths, including local helper returns and guarded state writes.
+  Dynamic dispatch, exception ordering, loops, and actual state values
+  remain unresolved. An unverified Gradio input binding can support a
+  conditional trace only. Source click forwarding and HTML output
+  relationships do not establish the browser control or its accessible
+  properties.
+- Name suggestions cover simple visibility changes and Textbox clears.
+  Adequacy assessment recognizes a narrow vocabulary and requires explicit
+  action, target and, where applicable, state evidence. Unsupported
+  paraphrases and unknown states remain indeterminate. The frozen
+  ebook2audiobook controls require review and receive no generated name.
+- The [functional naming benchmark](docs/functional-naming-benchmark.md)
+  is a source and supplied-evidence baseline. Independent browser and
+  screen reader observations, behavior verification, and equivalent
+  competitor runs remain outstanding.
 
 ## Verification outstanding
 
