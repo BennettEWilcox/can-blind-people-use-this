@@ -187,26 +187,25 @@ class ScopeIndex(ast.NodeVisitor):
     visit_DictComp = visit_comprehension_scope
     visit_GeneratorExp = visit_comprehension_scope
 
-    def resolve(self, name, node):
-        """Return binding kind, or an explicit uncertainty."""
+    def binding(self, name, node):
+        """Return binding kind, defining node and lexical scope."""
         scope = self.locations.get(node)
 
         if scope is None:
-            return "ambiguous"
+            return "ambiguous", None, None
 
-        # Redirected writes are not yet modeled.
         if any(
             name in item.redirected
             for item in self.scopes
         ):
-            return "ambiguous"
+            return "ambiguous", None, None
 
         while scope is not None:
             if name in scope.bindings:
                 bindings = scope.bindings[name]
 
                 if len(bindings) != 1:
-                    return "ambiguous"
+                    return "ambiguous", None, scope
 
                 kind, definition = bindings[0]
 
@@ -215,13 +214,12 @@ class ScopeIndex(ast.NodeVisitor):
                     and getattr(definition, "lineno", 0)
                     > getattr(node, "lineno", 0)
                 ):
-                    return "ambiguous"
+                    return "ambiguous", None, scope
 
-                return kind
+                return kind, definition, scope
 
             parent = scope.parent
 
-            # Function bodies do not close over class namespaces.
             while (
                 parent is not None
                 and isinstance(parent.node, ast.ClassDef)
@@ -230,4 +228,8 @@ class ScopeIndex(ast.NodeVisitor):
 
             scope = parent
 
-        return "unbound"
+        return "unbound", None, None
+
+    def resolve(self, name, node):
+        """Return binding kind, or an explicit uncertainty."""
+        return self.binding(name, node)[0]
