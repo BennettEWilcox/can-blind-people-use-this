@@ -61,7 +61,9 @@ sequence.
 ## Immediate priorities
 
 The public-source [competitive capability assessment](COMPETITIVE_ANALYSIS.md)
-is consolidated at the commit 38 baseline. Competitor workflows have yet
-to be independently reproduced. Development remains paused pending
-documentation validation and explicit authorization to begin callback
-behavior investigation. The [roadmap](ROADMAP.md) governs the v0.2 release, including a fresh ebook2audiobook audit, independent verification, and an explicitly authorized upstream contribution.
+is already committed at c8dbd12. Milestone 39 records that baseline and the
+scoped local batch policy in [AGENTS.md](AGENTS.md). The approved batch covers
+callback behavior investigation (40), name recommendations (41), and
+confidence and ambiguity assessment (42). Automatic correction integration
+is outside this batch. Competitor workflows still await independent
+reproduction. The [roadmap](ROADMAP.md) retains the v0.2 release criteria.
