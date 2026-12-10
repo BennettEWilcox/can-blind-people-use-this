@@ -1,5 +1,5 @@
 [build-system]
-requires = ["setuptools>=68"]
+requires = ["setuptools>=77"]
 build-backend = "setuptools.build_meta"
 
 [project]
@@ -7,6 +7,27 @@ name = "cbput"
 version = "0.1.0"
 description = "Can Blind People Use This? Screen reader accessibility source-code analysis."
 readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE"]
+authors = [
+    {name = "Bennett E. Wilcox"},
+]
+keywords = [
+    "accessibility",
+    "screen-reader",
+    "static-analysis",
+    "gradio",
+    "wcag",
+]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Environment :: Console",
+    "Intended Audience :: Developers",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.12",
+    "Topic :: Software Development :: Quality Assurance",
+    "Topic :: Software Development :: Testing",
+]
 requires-python = ">=3.12"
 dependencies = [
     "tree-sitter==0.27.0",

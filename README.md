@@ -2,43 +2,222 @@
 
 **Catch and correct issues that prevent blind, visually impaired, and other screen reader users from using your software.**
 
-CBPUT is an experimental, framework-aware static
-source-code analyzer focused on screen reader
-accessibility.
-
-## Mission
-
 Accessibility bugs are software bugs.
 
-CBPUT aims to help developers identify, understand,
-and correct source-code patterns that create barriers
-for screen reader users.
+Can Blind People Use This? (CBPUT) is an experimental,
+framework-aware static source-code analyzer focused on
+screen reader accessibility.
 
-## Project objectives
-
-- Framework-aware accessibility analysis.
-- Precise source-code locations.
-- Actionable remediation guidance.
-- Cross-language accessibility context.
-- Accessible command-line reporting.
-- Automated regression testing.
-- GitHub Actions integration.
-- Local operation without paid APIs.
-- No execution of analyzed source code.
+CBPUT helps developers identify potential accessibility
+barriers, understand their impact, and investigate
+appropriate remediation before releasing software.
 
 ## Development status
 
-Early development. Initial framework support will
-focus on Python and Gradio.
+Version 0.1.0 is an alpha-stage command-line application.
+
+Initial analysis focuses on Python applications using
+Gradio, with experimental cross-language analysis of
+JavaScript accessible naming mechanisms.
+
+## Current capabilities
+
+- Detect empty and symbol-only Gradio button labels.
+- Recognize supported framework aliases and imports.
+- Resolve supported project-local imports and reexports.
+- Recognize supported Gradio button subclasses.
+- Resolve uniquely assigned literal label constants.
+- Analyze supported JavaScript accessible naming patterns.
+- Correlate component IDs, callback outputs and JavaScript inputs.
+- Distinguish unresolved findings from detected remediation evidence.
+- Report source locations, confidence, impact and remediation guidance.
+- Generate text, JSON and Markdown reports.
+- Filter findings by confidence and remediation status.
+- Respect Git source boundaries and ignored files.
+- Apply configurable per-file source size limits.
+- Operate locally without paid APIs or AI services.
+- Analyze source without executing target application code.
+
+## Installation
+
+Python 3.12 or newer is required.
+
+From the repository root:
+
+    python -m pip install .
+
+Alternatively, install a locally built or downloaded
+release wheel:
+
+    python -m pip install cbput-0.1.0-py3-none-any.whl
+
+Verify installation:
+
+    cbput --version
+    cbput --help
+
+See [Installation](docs/installation.md) for details.
+
+## Quick start
+
+Analyze a project:
+
+    cbput scan path/to/project
+
+Analyze an individual source file:
+
+    cbput scan path/to/file.py
+
+Generate a JSON report:
+
+    cbput scan path/to/project --format json
+
+Save a Markdown report containing high-confidence
+unresolved findings:
+
+    cbput scan path/to/project --format markdown --confidence high --status unresolved --output report.md
+
+Existing output files are not overwritten.
+
+See [Command-line usage](docs/cli.md) for more options.
+
+## Example
+
+Given this source code:
+
+    import gradio as gr
+
+    gr.Button("!")
+    gr.Button("Save document")
+
+CBPUT reports the symbol-only button as a potential
+accessible naming barrier.
+
+The descriptive button does not trigger the current rule.
+
+## Current rule
+
+CBPUT-GR001 identifies supported Gradio button
+constructions with empty or symbol-only visible labels.
+
+The finding references WCAG 4.1.2, Name, Role, Value.
+
+A finding does not establish a WCAG violation.
+
+An unresolved finding means that the analyzer did not
+identify a supported remediation pattern. It does not
+prove that an accessible name is absent at runtime.
+
+Detected remediation evidence likewise does not prove
+that a control is accessible.
+
+## Validation
+
+At the initial release preparation checkpoint:
+
+- 210 automated regression tests passed locally.
+- Four real-world applications were analyzed.
+- 638 Python source files were analyzed.
+- 54 high-confidence findings were reported.
+- 36 findings remained unresolved.
+- 18 findings contained remediation evidence.
+- No scan errors occurred.
+
+| Application | Python files | Findings |
+| --- | ---: | ---: |
+| ebook2audiobook | 136 | 23 |
+| AUTOMATIC1111 | 213 | 16 |
+| Text Generation WebUI | 97 | 15 |
+| Fooocus | 192 | 0 |
+| Total | 638 | 54 |
+
+Zero findings do not establish accessibility.
+
+These results represent specific repository revisions
+and the current analysis coverage.
+
+## Initial case study
+
+The ebook2audiobook regression benchmark compares
+source code before and after an accessible naming
+contribution.
+
+The benchmark identifies 23 symbol-only controls
+in both snapshots.
+
+Before the contribution, all 23 findings are unresolved.
+After the contribution, 18 contain supported remediation
+evidence and five remain unresolved.
+
+This represents a 78.3 percent reduction in unresolved
+findings within the scope of the benchmark.
+
+The upstream contribution is documented in:
+
+https://github.com/DrewThomasson/ebook2audiobook/pull/2288
+
+## Testing and compatibility
+
+Local validation has been performed on Apple Silicon
+macOS with Python 3.12.16.
+
+The continuous integration configuration defines
+additional Windows, Linux and Python-version tests.
+
+Cross-platform compatibility remains subject to
+successful execution of those tests.
+
+Run the automated test suite:
+
+    python -m unittest discover -s tests -v
+
+## Documentation
+
+- [Installation](docs/installation.md)
+- [Command-line usage](docs/cli.md)
+- [Testing](docs/testing.md)
+- [ebook2audiobook benchmark](docs/ebook2audiobook-benchmark.md)
+- [Application benchmarking](docs/application-benchmark.md)
+- [Independent application validation](docs/independent-validation.md)
+- [Development roadmap](ROADMAP.md)
+- [Contributing](CONTRIBUTING.md)
 
 ## Limitations
 
-Static analysis cannot establish whether an
-application is fully accessible or WCAG compliant.
+CBPUT is not a comprehensive accessibility auditor.
 
-Findings may require contextual analysis, runtime
-verification, and manual screen reader testing.
+Static analysis cannot certify accessibility or
+WCAG compliance.
+
+The current release supports a narrow set of
+framework-specific source patterns.
+
+Dynamic application behavior, arbitrary component
+factories, complex inheritance, complete control-flow
+analysis and unsupported frameworks remain outside
+the current coverage.
+
+Manual screen reader testing and runtime verification
+remain necessary.
+
+## Project direction
+
+CBPUT aims to support an accessible development
+workflow in which developers can discover potential
+barriers, investigate their causes, prepare corrections
+and verify improvements.
+
+Future development will explore additional web
+frameworks, enterprise and ERP applications,
+GitHub integration and an accessible graphical
+interface.
 
 ## Author
 
 Bennett E. Wilcox
+
+## License
+
+CBPUT is distributed under the [MIT License](LICENSE).
+
+Copyright (c) 2026 Bennett E. Wilcox.
