@@ -7,7 +7,20 @@
 - Correction eligibility currently requires a direct Gradio constructor, an eligible literal label, an approved replacement, and reproducible findings. It checks the control’s own visibility and selected local references. This leaves gaps in evaluating hidden ancestors, external CSS and JavaScript, and styling or behavior dependent on dynamically generated interface elements.
 - Project source snapshots read files individually. Fingerprints and recapture checks detect some inconsistencies, but do not provide an atomic filesystem transaction.
 - The functional-intent collector uses a fixed English action vocabulary and ASCII identifier patterns. Unrecognized words can appear as target hints, and non-ASCII identifiers are skipped. Callback parsing covers simple references and lambda calls, and event associations cover direct names. The evidence cannot establish target identity, object mutation, or behavior from identifier text.
-- The conflict heuristic flags a small set of opposing actions when their inferred target wording matches. A match can reflect conditional behavior or a state transition. Missing or divergent target wording can leave real conflicts unresolved. The collector preserves that uncertainty and supplies no names or corrections. See [development status](DEVELOPMENT_STATUS.md) for validation and integration scope.
+- The conflict heuristic flags a small set of opposing actions when their inferred target wording matches. A match can reflect conditional behavior or a state transition. Missing or divergent target wording can leave real conflicts unresolved. The identifier collector supplies no names or corrections. See [development status](DEVELOPMENT_STATUS.md) for validation and integration scope.
+
+- Callback analysis handles direct Gradio bindings and a bounded subset of
+  Python branches, literal output effects, and argument defaults. The
+  analyst can retain unresolved conditions and bindings, but calls into
+  other functions, loops, exceptions, runtime values, and indirect event
+  chains can exceed the modeled scope. Source proxy indicators do not
+  establish which control renders, receives focus, or performs the action.
+- Name suggestions cover a single modeled visibility effect or Textbox
+  clear with a readable literal target label. Existing readable names are
+  kept, so misleading readable names remain an open investigation area.
+  Suggestions and confidence levels reflect source evidence. No naming
+  recommendation was made for the five frozen ebook2audiobook controls,
+  and no recommendation is automatically applied.
 
 ## Verification outstanding
 

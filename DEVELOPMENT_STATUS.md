@@ -52,17 +52,16 @@ These reports describe screen reader announcements and apparent behavior. The un
 
 ## Provisional development sequence
 
-After structured intent evidence in commit 38, the provisional order
-is callback behavior and actions, autonomous name generation, confidence
-and ambiguity handling, correction integration, and real-world naming
-benchmarks. Competitive research and architectural review can change that
-sequence.
+The authorized batch completes local batch policy, bounded callback
+investigation, name recommendations, and confidence assessment. Remaining
+implementation milestones include correction integration and real-world
+naming validation. Each requires further authorization.
 
 ## Immediate priorities
 
 The public-source [competitive capability assessment](COMPETITIVE_ANALYSIS.md)
 is already committed at c8dbd12. Milestone 39 records that baseline and the
-scoped local batch policy in [AGENTS.md](AGENTS.md). The approved batch covers
+scoped local batch policy in [AGENTS.md](AGENTS.md). The batch covered
 callback behavior investigation (40), name recommendations (41), and
 confidence and ambiguity assessment (42). Automatic correction integration
 is outside this batch. Competitor workflows still await independent
@@ -87,3 +86,18 @@ target label. Suggestions retain source evidence. Readable existing names
 are preserved at this stage. Hidden or potentially indirect controls,
 unsupported effects, missing target labels, and competing effects do not
 receive generated names. No source changes are applied.
+
+## Milestone 42: confidence and ambiguity
+
+Recommendation results retain detection confidence, source interpretation,
+and recommendation confidence separately. Conflicting or ambiguous effects
+go to review, insufficient evidence produces abstention, and a supported
+source suggestion still needs rendered verification. Readable names are
+retained without claiming that their functional adequacy was established.
+Source changes, runtime integration, and upstream work remain outside this
+batch. The five frozen ebook2audiobook controls remain without automated
+name recommendations because their behavior or control context is unresolved.
+
+The batch validation ran the strict suite and both frozen benchmarks at
+each milestone. The final baseline is 398 passing regression tests, with
+both frozen benchmarks passing and unchanged expectations.

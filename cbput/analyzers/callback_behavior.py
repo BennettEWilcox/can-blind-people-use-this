@@ -281,8 +281,11 @@ def investigate_control(tree, finding, imported_bindings=None):
             continue
         event, keywords, definition = matches[0]
         parent = parents.get(event)
-        if "js" in keywords or isinstance(parent, ast.Attribute) and parent.attr == "then":
-            indicators.append(f"Event at line {event.lineno} has a JavaScript or event-chain link.")
+        if ("js" in keywords or "cancels" in keywords
+                or isinstance(parent, ast.Attribute) and parent.attr in {"then", "success", "failure"}):
+            indicators.append(f"Event at line {event.lineno} has a JavaScript, cancellation, or event-chain link.")
+        if "batch" in keywords and _literal(keywords["batch"]) is not False:
+            indicators.append(f"Event at line {event.lineno} has batching that requires review.")
         shared = definition is not None and sum(other is definition for _, _, other in events) > 1
         callbacks.append(_investigate(event, keywords, definition, shared, bindings, callback.uncertainties))
     return ControlBehavior(context, tuple(callbacks), tuple(dict.fromkeys(indicators)))

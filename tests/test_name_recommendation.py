@@ -63,7 +63,7 @@ class NameRecommendationTests(unittest.TestCase):
             button = gr.Button("!", visible=False)
             button.click(lambda: gr.update(visible=True), outputs=pane)
         """)
-        self.assertEqual(recommend_name(result).disposition, "abstain")
+        self.assertEqual(recommend_name(result).disposition, "review")
 
     def test_multiple_effects_are_not_collapsed_to_a_single_name(self):
         result, = investigate("""
@@ -73,4 +73,4 @@ class NameRecommendationTests(unittest.TestCase):
             button = gr.Button("!")
             button.click(lambda: (gr.update(visible=True), gr.update(value="")), outputs=[pane, query])
         """)
-        self.assertEqual(recommend_name(result).disposition, "abstain")
+        self.assertEqual(recommend_name(result).disposition, "review")
