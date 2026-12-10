@@ -1,76 +1,152 @@
 # CBPUT development roadmap
 
-This roadmap describes intended development directions.
-Future versions and features are not commitments
-to specific release dates.
+This roadmap describes intended development directions, not commitments to specific release dates.
 
-## Version 0.1: Core command-line analyzer
+## Version 0.1: Core command-line analyzer (published)
 
 - Framework-aware Gradio analysis.
 - Python source and import resolution.
-- Supported JavaScript remediation evidence.
+- JavaScript naming evidence detection.
 - Text, JSON and Markdown reports.
 - Regression and real-application benchmarks.
-- Installable Python distributions.
-- Cross-platform continuous integration configuration.
+- Installable Python distributions and cross-platform CI.
 
-## Version 0.2: Web accessibility expansion
+## Version 0.2: Contextual remediation and independent validation
 
-Potential areas:
+1. Establish development baseline. (Complete)
+2. Investigate remaining real-world findings. (Initial investigation complete)
+3. Establish structured remediation architecture. (Complete)
+4. Generate contextual source corrections. (In progress)
+5. Generate reviewable Git patches.
+6. Safely apply explicitly approved corrections.
+7. Verify corrected source through rescanning.
+8. Implement differential analysis.
+9. Implement SARIF and GitHub integration.
+10. Establish independent runtime accessibility validation.
+11. Conduct a second ebook2audiobook audit and upstream contribution.
+12. Complete release validation, documentation and publication.
 
-- HTML accessible naming patterns.
-- ARIA attribute analysis.
+## Version 0.3: General web accessibility expansion
+
+- HTML accessible naming and ARIA analysis.
 - JavaScript and TypeScript component analysis.
-- Additional accessibility rules.
-- Machine-readable integration formats.
-- Pull-request differential analysis.
-
-## Version 0.3: Enterprise and ERP accessibility
-
-Potential areas:
-
-- XML and QWeb templates.
-- Odoo and OWL components.
-- Frappe and ERPNext interfaces.
-- React-based inventory and manufacturing applications.
+- React and other widely adopted web frameworks.
+- Runtime-to-source correlation.
 - Accessible forms, tables and action controls.
+- Extensible framework-specific analysis architecture.
 
-Candidate projects include Odoo, Odoo Community
-Association modules, ERPNext and InvenTree.
+## Version 0.4: Accessibility conformance assessment
 
-These projects have not yet been audited by CBPUT.
+- Integrate the W3C WCAG-EM evaluation methodology.
+- Investigate interoperability with the official WCAG-EM Report Tool.
+- Map findings and independent evidence to WCAG criteria.
+- Record manual assessments, evaluation scope and limitations.
+- Produce accessible reports and comparative assessments.
+- Distinguish passed, failed, untested and inapplicable requirements.
 
-## Version 0.4: Accessible graphical interface
+## Version 0.5: Accessible GUI and standalone executables
 
-Explore a local browser-based interface sharing
-the command-line analysis engine.
+- Explore a local graphical interface sharing the command-line engine.
+- Support independent screen reader operation and keyboard navigation.
+- Provide accessible reports, progress and error announcements.
+- Investigate standalone cross-platform distributions.
+- Publish a scoped WCAG-EM-based accessibility self-assessment before GUI release.
 
-Design priorities:
+## Version 0.6: Contribution workbench
 
-- Independent screen reader operation.
-- Keyboard navigation.
-- Accessible report exploration.
-- Clear progress and error announcements.
-- Local source analysis.
+- Repository discovery and repeatable analysis.
+- Finding investigation and before-and-after comparison.
+- Contribution preparation and pull-request tracking.
+- Integrated remediation and verification workflows.
 
-## Version 0.5: Contribution workbench
+## Version 0.7: Assistive technology interoperability
 
-Explore tools supporting:
+- Investigate JAWS and JAWS Inspect interoperability.
+- Investigate VoiceOver, NVDA and Narrator evidence integration.
+- Support vendor-neutral accessibility evidence formats.
+- Analyze dynamic accessible names and interface states.
+- Correlate observed accessibility barriers with source code.
 
-- Repository discovery.
-- Repeatable repository analysis.
-- Finding investigation.
-- Before-and-after comparison.
-- Contribution preparation.
-- Pull-request tracking.
+## Version 0.8: Enterprise development workflows
 
-Human verification remains central to the workflow.
+- IDE integration and developer-facing remediation tools.
+- Expanded repository and continuous integration support.
+- Enterprise audit trails and configurable policies.
+- Local and offline analysis of proprietary source code.
+- Extensible rule and integration interfaces.
 
-## Longer-term direction
+## Version 0.9: Commercial readiness
 
-An integrated accessibility analysis and contribution
-environment supporting multiple frameworks,
-operating systems and development workflows.
+- Independent external product validation.
+- Security review and dependency auditing.
+- Software bill of materials and license inventory.
+- Document development provenance and intellectual property ownership.
+- Measure remediation accuracy, developer acceptance and time savings.
+- Evaluate interoperability and deployment requirements for enterprise and OEM use.
 
-CBPUT should help developers improve accessibility
-without presenting static analysis as certification.
+## Version 1.0: Mature accessibility platform
+
+An integrated accessibility analysis, remediation, verification and conformance assessment environment supporting multiple frameworks, operating systems and development workflows.
+
+## Post-v1.0: Industry-specific expansion
+
+- Odoo, OWL, XML and QWeb templates.
+- Frappe and ERPNext interfaces.
+- Inventory, manufacturing and enterprise workflow accessibility.
+- Candidate projects include Odoo, OCA modules, ERPNext and InvenTree.
+- These projects have not yet been audited by CBPUT.
+
+## Functional intelligibility policy
+
+CBPUT prioritizes functional accessibility over linguistic or stylistic perfection.
+
+- Accessible names should communicate the purpose of a control within its context.
+- Preserve existing names that are sufficiently intuitive to screen reader users.
+- Do not propose corrections solely for grammar, capitalization, abbreviations or stylistic preferences.
+- Evaluate accessible names in relation to control roles, interface context and application state.
+- Investigate missing, misleading, ambiguous or functionally inadequate names.
+- Preserve visual presentation and application behavior wherever practical.
+- Distinguish detection confidence from correction confidence.
+- Require human review when control intent or correction safety cannot be established.
+- Do not treat source-code naming evidence as proof of runtime accessibility.
+- Prefer the smallest effective correction over unnecessary interface changes.
+
+## Independent accessibility validation policy
+
+CBPUT must distinguish source-code analysis, automated runtime testing and human-verified accessibility.
+
+- Establish reproducible before-and-after runtime test procedures.
+- Investigate Playwright and axe-core as independent validation tools.
+- Inspect rendered accessible names, roles, states and relationships.
+- Evaluate keyboard operation, focus management and dynamic interface changes.
+- Conduct manual screen reader testing of affected functionality.
+- Preserve application behavior and verify functional regressions.
+- Record application revisions, test environments and validation results.
+- Report unsupported, untested and inconclusive conditions explicitly.
+- Keep external validation integrations optional and vendor-neutral.
+- Do not represent automated testing as comprehensive accessibility certification.
+- Apply these principles to CBPUT itself as its user-facing interfaces evolve.
+
+## Version 0.2 release acceptance criteria
+
+- Audit a fresh upstream revision of ebook2audiobook using the release candidate.
+- Independently investigate remaining accessibility findings.
+- Eliminate false positives and unnecessary naming changes.
+- Generate and review contextual source corrections.
+- Apply approved corrections on a dedicated contribution branch.
+- Rescan corrected source and perform independent runtime and manual screen reader testing.
+- Submit an upstream accessibility pull request before publication.
+- Address substantive reviewer concerns before release.
+- Upstream acceptance is preferred but is not a mandatory release condition.
+- Publish a reproducible case study documenting results and limitations.
+
+## Commercial development principles
+
+- Maintain a vendor-neutral and independently useful product architecture.
+- Investigate interoperability with established accessibility products and platforms.
+- Prioritize measurable remediation accuracy, developer acceptance and time savings.
+- Protect proprietary customer source code through local processing options.
+- Maintain dependency licensing, security and development provenance records.
+- Investigate contributor licensing and intellectual property ownership requirements.
+- Pursue external validation, adoption and sustainable commercial opportunities.
+- Preserve existing open-source license obligations.
