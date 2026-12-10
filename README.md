@@ -12,6 +12,18 @@ CBPUT helps developers identify potential accessibility
 barriers, understand their impact, and investigate
 appropriate remediation before releasing software.
 
+## Project Origins
+
+CBPUT grew out of firsthand experience identifying and correcting accessibility barriers in open-source software using VoiceOver on macOS.
+
+The project was inspired by the development process behind a successful accessibility contribution to ebook2audiobook, introducing accessible names for icon-only interface buttons. That work combined manual screen reader testing, source-code investigation, implementation and upstream contribution.
+
+The accessibility update was accepted and merged through [pull request #2288](https://github.com/DrewThomasson/ebook2audiobook/pull/2288).
+
+CBPUT formalizes and automates portions of that investigative process. A reproducible benchmark demonstrates a reduction from 23 unresolved findings to five, with remediation evidence detected for 18 findings.
+
+Automated accessibility analysis should be informed by the experiences of people who rely on assistive technology. CBPUT complements human testing rather than replacing it.
+
 ## Development status
 
 Version 0.1.0 is an alpha-stage command-line application.
@@ -234,3 +246,9 @@ Bennett E. Wilcox
 CBPUT is distributed under the [MIT License](LICENSE).
 
 Copyright (c) 2026 Bennett E. Wilcox.
+
+## Maintainer
+
+Bennett E. Wilcox (bucketlesshead)
+
+[GitHub profile](https://github.com/BennettEWilcox)
