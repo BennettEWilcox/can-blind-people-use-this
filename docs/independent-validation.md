@@ -97,3 +97,32 @@ Python SyntaxWarning messages were observed in target
 source files. No scan errors occurred.
 
 Target repositories were not modified.
+
+## Component recognition expansion
+
+Subsequent development added recognition of supported
+Gradio button subclasses and uniquely assigned literal
+label constants.
+
+The expanded engine produced the following results:
+
+| Project | Python files | Findings | Errors |
+| --- | ---: | ---: | ---: |
+| ebook2audiobook | 136 | 23 | 0 |
+| AUTOMATIC1111 | 213 | 16 | 0 |
+| Text Generation WebUI | 97 | 15 | 0 |
+| Fooocus | 192 | 0 | 0 |
+| Total | 638 | 54 | 0 |
+
+The original frozen ebook2audiobook benchmark continued
+to pass without changes to its expected results.
+
+All 210 automated tests passed locally.
+
+Subclass recognition remains conservative and does
+not establish complete Python runtime semantics.
+Imported constants, arbitrary factory functions,
+module-qualified subclasses and comprehensive
+control-flow analysis remain expansion opportunities.
+
+The additional findings require runtime verification.
