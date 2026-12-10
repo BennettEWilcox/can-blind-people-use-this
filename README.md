@@ -12,6 +12,29 @@ CBPUT helps developers identify potential accessibility
 barriers, understand their impact, and investigate
 appropriate remediation before releasing software.
 
+## What Problem Does CBPUT Address?
+
+Screen readers, such as Apple’s VoiceOver, NVDA and JAWS, enable blind and visually impaired individuals to interact with software by communicating the contents and functions of user interface elements through synthesized speech or refreshable Braille displays.
+
+A sighted user may intuitively recognize a trash can icon as a delete button, a magnifying glass as a search button, or a circular arrow as a refresh button. Without appropriate accessibility information, however, a screen reader may announce these elements simply as “button,” read an ambiguous symbol, or otherwise fail to communicate their intended purpose.
+
+CBPUT is designed to help developers identify buttons and other visual interface elements that may not produce meaningful, intuitive descriptions when encountered by screen reader users.
+
+By analyzing application source code, CBPUT identifies potential accessibility barriers, explains their impact and recommends corrective measures. The objective is to enable screen reader users to understand and operate software interfaces as independently and intuitively as their sighted counterparts.
+
+The initial release focuses specifically on Gradio button accessibility, establishing a foundation for broader interface and framework support in future releases.
+
+### Practical Examples
+
+| Visual element | Potential inaccessible announcement | Intended accessible announcement |
+| --- | --- | --- |
+| 🗑️ Trash can | Button | Delete file, button |
+| 🔍 Magnifying glass | Button | Search, button |
+| 🔄 Circular arrow | Clockwise arrows, button | Refresh list, button |
+| 💾 Floppy disk | Floppy disk, button | Save document, button |
+
+These are illustrative examples rather than recorded screen reader test results.
+
 ## Project Origins
 
 CBPUT grew out of firsthand experience identifying and correcting accessibility barriers in open-source software using VoiceOver on macOS.
