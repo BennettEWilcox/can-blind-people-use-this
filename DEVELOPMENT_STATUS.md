@@ -78,3 +78,12 @@ possible proxy indicators. It does not establish rendered control identity.
 Unsupported callback paths retain uncertainty. In the frozen deletion case,
 the shared callback receives a default method for cancel and a component
 input for confirm. The callback's complex body remains unresolved.
+
+## Milestone 41: accessible-name recommendations
+
+The internal recommendation API can suggest a name for a single modeled
+visibility effect or empty-string Textbox update with an explicit, readable
+target label. Suggestions retain source evidence. Readable existing names
+are preserved at this stage. Hidden or potentially indirect controls,
+unsupported effects, missing target labels, and competing effects do not
+receive generated names. No source changes are applied.

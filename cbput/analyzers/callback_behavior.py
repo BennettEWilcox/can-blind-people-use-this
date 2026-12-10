@@ -22,6 +22,8 @@ class StateChange:
     property: str
     value: str | bool | int | None
     line: int
+    component: str = ""
+    target_label: str = ""
 
 
 @dataclass(frozen=True)
@@ -170,11 +172,19 @@ def _changes(line, expression, outputs, bindings, notes):
         if update.func.attr == "skip" and update.keywords:
             notes.append(f"Skip expression at line {line} has unsupported arguments.")
             continue
+        constructor = bindings.value(output)
+        component = _gradio_attribute(constructor.func, bindings)
+        labels = [keyword.value for keyword in constructor.keywords if keyword.arg == "label"]
+        label = ""
+        if len(labels) == 1 and all(keyword.arg is not None for keyword in constructor.keywords):
+            literal = _literal(labels[0])
+            if isinstance(literal, str):
+                label = literal
         for keyword in update.keywords:
             value = _literal(keyword.value)
             if (keyword.arg == "visible" and type(value) is bool
                     or keyword.arg == "value" and value is not _UNKNOWN):
-                changes.append(StateChange(target.id, target.lineno, keyword.arg, value, line))
+                changes.append(StateChange(target.id, target.lineno, keyword.arg, value, line, component, label))
             else:
                 notes.append(f"Update property {keyword.arg} at line {line} is unresolved.")
     return tuple(changes)
