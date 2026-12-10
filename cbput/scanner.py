@@ -12,6 +12,9 @@ from cbput.models import ScanError, ScanResult
 from cbput.analyzers.imports import ProjectImports
 
 
+DEFAULT_MAX_SOURCE_BYTES = 10 * 1024 * 1024
+
+
 EXCLUDED_DIRECTORIES = frozenset({
     ".git",
     ".venv",
@@ -144,9 +147,18 @@ def discover_sources(root: Path):
                 yield path
 
 
-def scan_path(root: Path) -> ScanResult:
+def scan_path(
+    root: Path,
+    *,
+    max_source_bytes: int = DEFAULT_MAX_SOURCE_BYTES,
+) -> ScanResult:
     result = ScanResult()
     root = root.expanduser()
+
+    if max_source_bytes <= 0:
+        raise ValueError(
+            "max_source_bytes must be positive"
+        )
 
     if not root.exists():
         result.errors.append(
@@ -174,6 +186,19 @@ def scan_path(root: Path) -> ScanResult:
         result.files_discovered += 1
 
         try:
+            size = path.stat().st_size
+
+            if size > max_source_bytes:
+                result.errors.append(
+                    ScanError(
+                        str(path),
+                        f"Source file exceeds size limit: "
+                        f"{size} bytes; limit "
+                        f"{max_source_bytes} bytes.",
+                    )
+                )
+                continue
+
             trees[path] = parse_source(path)
         except (OSError, SyntaxError, UnicodeError, LookupError) as error:
             result.errors.append(
