@@ -120,3 +120,13 @@ event outputs are separate observations. The four frozen deletion and
 override controls match templated click-forwarding handlers and reference
 an HTML output. Those source links do not establish which browser control
 receives focus, exposes a name, or performs activation.
+
+## Milestone 45: functional name adequacy
+
+The internal adequacy API distinguishes an observed empty name, an
+evidenced opposite action, a name that communicates the evidenced action,
+and indeterminate meaning. Explicit state evidence can distinguish Play
+from Pause. Labels that differ in style or use a supported synonym can
+remain adequate. Unknown targets and unsupported paraphrases remain
+indeterminate. A misleading readable name goes to review with its
+evidence and receives no automatic replacement.

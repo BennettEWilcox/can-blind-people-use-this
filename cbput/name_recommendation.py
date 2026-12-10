@@ -5,6 +5,7 @@ from dataclasses import dataclass
 from typing import Literal
 
 from cbput.analyzers.callback_behavior import ControlBehavior, StateChange
+from cbput.name_adequacy import NameAdequacy, action_from_change, assess_name
 from cbput.rules.gradio import has_readable_text
 
 
@@ -22,19 +23,15 @@ class NameRecommendation:
     reason: str
     confidence: NamingConfidence
     evidence: tuple[StateChange, ...] = ()
+    adequacy: NameAdequacy | None = None
 
 
 def _effect_name(change):
     label = change.target_label.strip()
     if not has_readable_text(label) or any(unicodedata.category(char)[0] in {"C", "Z"} and char != " " for char in label):
         return None
-    if change.property == "visible" and type(change.value) is bool:
-        verb = "Show" if change.value else "Hide"
-    elif change.component == "Textbox" and change.property == "value" and change.value == "":
-        verb = "Clear"
-    else:
-        return None
-    return f"{verb} {label}"
+    effect = action_from_change(change)
+    return f"{effect.action.capitalize()} {effect.target}" if effect else None
 
 
 def _interpret(behavior, evidence):
@@ -60,21 +57,27 @@ def recommend_name(behavior: ControlBehavior, *, existing_name: str | None = Non
     detection = context.finding.confidence
     evidence = tuple(dict.fromkeys(change for callback in behavior.callbacks for change in callback.changes))
     interpretation, detail = _interpret(behavior, evidence)
-    if any(name and has_readable_text(name) for name in (existing_name, context.label)):
+    name_observation = context.label if existing_name is None else existing_name
+    action = action_from_change(evidence[0]) if interpretation == "source_supported" else None
+    adequacy = assess_name(name_observation, (action,) if action else ())
+    if name_observation and has_readable_text(name_observation):
+        if adequacy.status == "misleading":
+            confidence = NamingConfidence(detection, interpretation, "withheld")
+            return NameRecommendation("review", None, adequacy.reason, confidence, evidence, adequacy)
         confidence = NamingConfidence(detection, interpretation, "not_applicable")
-        return NameRecommendation("preserve", None, "Keep the existing readable name pending any separate adequacy review.", confidence, evidence)
+        return NameRecommendation("preserve", None, adequacy.reason, confidence, evidence, adequacy)
     if interpretation in {"ambiguous", "conflicting"}:
         confidence = NamingConfidence(detection, interpretation, "withheld")
-        return NameRecommendation("review", None, detail, confidence, evidence)
+        return NameRecommendation("review", None, detail, confidence, evidence, adequacy)
     if interpretation == "insufficient":
         confidence = NamingConfidence(detection, interpretation, "withheld")
-        return NameRecommendation("abstain", None, detail, confidence, evidence)
+        return NameRecommendation("abstain", None, detail, confidence, evidence, adequacy)
     if detection != "high" or context.finding.remediation_status != "unresolved":
         confidence = NamingConfidence(detection, interpretation, "withheld")
-        return NameRecommendation("review", None, "Detection or existing remediation evidence needs review.", confidence, evidence)
+        return NameRecommendation("review", None, "Detection or existing remediation evidence needs review.", confidence, evidence, adequacy)
     name = _effect_name(evidence[0])
     if name is None:
         confidence = NamingConfidence(detection, interpretation, "withheld")
-        return NameRecommendation("abstain", None, "The effect or its target has no supported name.", confidence, evidence)
+        return NameRecommendation("abstain", None, "The effect or its target has no supported name.", confidence, evidence, adequacy)
     confidence = NamingConfidence(detection, interpretation, "source_supported")
-    return NameRecommendation("recommend", name, "The name describes the modeled source effect and requires rendered verification.", confidence, evidence)
+    return NameRecommendation("recommend", name, "The name describes the modeled source effect and requires rendered verification.", confidence, evidence, adequacy)
