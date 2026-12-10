@@ -34,7 +34,7 @@ def render_text(result: ScanResult) -> str:
 
     lines.extend([
         "",
-        "Development notice: detection rules are not yet implemented.",
+        "Analysis coverage: initial Gradio button-label rule only.",
         "Static analysis does not certify accessibility.",
     ])
 

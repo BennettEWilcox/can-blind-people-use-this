@@ -87,7 +87,7 @@ class ScannerTests(unittest.TestCase):
             render_json(scan_path(self.root))
         )
         self.assertEqual(report["files_analyzed"], 1)
-        self.assertFalse(report["rules_implemented"])
+        self.assertTrue(report["rules_implemented"])
 
 
 if __name__ == "__main__":

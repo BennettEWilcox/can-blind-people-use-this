@@ -8,7 +8,8 @@ from cbput.models import ScanResult
 
 def render_json(result: ScanResult) -> str:
     report = asdict(result)
-    report["rules_implemented"] = False
+    report["rules_implemented"] = True
+    report["active_rules"] = ["CBPUT-GR001"]
     return json.dumps(
         report,
         indent=2,

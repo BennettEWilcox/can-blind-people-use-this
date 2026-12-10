@@ -5,6 +5,7 @@ import tokenize
 from pathlib import Path
 
 from cbput.models import Finding
+from cbput.rules.gradio import analyze_gradio
 
 
 def parse_source(path: Path) -> ast.Module:
@@ -19,5 +20,4 @@ def analyze_python(
     tree: ast.Module,
     path: Path,
 ) -> list[Finding]:
-    """Framework-specific rules will be registered here."""
-    return []
+    return analyze_gradio(tree, path)
