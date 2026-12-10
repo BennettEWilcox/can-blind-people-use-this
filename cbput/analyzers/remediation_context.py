@@ -1,0 +1,87 @@
+"""Collect factual source context for accessibility remediation."""
+
+import ast
+from dataclasses import dataclass
+
+from cbput.analyzers.context import ContextBindings, event_calls
+from cbput.models import Finding
+
+
+@dataclass(frozen=True)
+class CallbackContext:
+    event: str
+    expression: str
+    line: int
+
+
+@dataclass(frozen=True)
+class ControlContext:
+    finding: Finding
+    constructor: str
+    variable: str = ""
+    label: str | None = None
+    element_id: str = ""
+    element_id_expression: str = ""
+    css_classes: tuple[str, ...] = ()
+    visibility_expression: str = ""
+    callbacks: tuple[CallbackContext, ...] = ()
+    naming_evidence: str = ""
+    uncertainties: tuple[str, ...] = ()
+
+
+def expression(node):
+    return ast.unparse(node) if node is not None else ""
+
+
+def literal_string(node):
+    if isinstance(node, ast.Constant) and isinstance(node.value, str):
+        return node.value
+    return None
+
+
+def collect_control_context(tree, finding, imported_bindings=None):
+    """Collect evidence without inferring control intent."""
+    if finding.rule_id != "CBPUT-GR001":
+        return None
+    matches = [node for node in ast.walk(tree) if isinstance(node, ast.Call) and (node.lineno, node.col_offset + 1) == (finding.line, finding.column)]
+    if len(matches) != 1:
+        return None
+    call = matches[0]
+    bindings = ContextBindings(tree, imported_bindings)
+    keywords = {item.arg: item.value for item in call.keywords if item.arg is not None}
+    uncertainties = []
+    if any(item.arg is None for item in call.keywords) or any(isinstance(item, ast.Starred) for item in call.args):
+        uncertainties.append("Expanded constructor arguments are unresolved.")
+    targets = [node.targets[0] for node in ast.walk(tree) if isinstance(node, ast.Assign) and node.value is call and len(node.targets) == 1 and isinstance(node.targets[0], ast.Name)]
+    variable = targets[0].id if len(targets) == 1 else ""
+    identity = bindings.identity(targets[0]) if len(targets) == 1 else None
+    if identity is not None and identity is not targets[0]:
+        identity = None
+    if identity is None:
+        uncertainties.append("Unique control binding not established.")
+    label_node = keywords.get("value", call.args[0] if call.args else None)
+    label = literal_string(label_node)
+    if label is None and isinstance(label_node, ast.Name):
+        label = literal_string(bindings.value(label_node))
+    id_node = keywords.get("elem_id")
+    element_id = literal_string(id_node) or ""
+    if id_node is not None and literal_string(id_node) is None:
+        uncertainties.append("Element ID is not a direct string literal.")
+    class_node = keywords.get("elem_classes")
+    css_classes = ()
+    if literal_string(class_node) is not None:
+        css_classes = (class_node.value,)
+    elif isinstance(class_node, (ast.List, ast.Tuple)) and all(literal_string(item) is not None for item in class_node.elts):
+        css_classes = tuple(item.value for item in class_node.elts)
+    elif class_node is not None:
+        uncertainties.append("CSS classes are not fully resolved.")
+    callbacks = []
+    if identity is not None:
+        for event, arguments in event_calls(tree):
+            if bindings.identity(event.func.value) is not identity:
+                continue
+            callback = arguments.get("fn", event.args[0] if event.args else None)
+            if callback is not None:
+                callbacks.append(CallbackContext(event.func.attr, expression(callback), event.lineno))
+    callbacks.sort(key=lambda item: (item.line, item.event, item.expression))
+    return ControlContext(finding=finding, constructor=expression(call.func), variable=variable, label=label, element_id=element_id, element_id_expression=expression(id_node), css_classes=css_classes, visibility_expression=expression(keywords.get("visible")), callbacks=tuple(callbacks), naming_evidence=finding.evidence, uncertainties=tuple(uncertainties))
