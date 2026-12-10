@@ -11,6 +11,16 @@
 
 ## Verification outstanding
 
+- Commercial and emerging competitor workflows have yet to be benchmarked
+  against equivalent fixtures. The [competitive assessment](COMPETITIVE_ANALYSIS.md)
+  records documentation and author-reported results. Functional-intent
+  accuracy, abstention, behavior preservation, and effort savings remain
+  unmeasured comparatively.
+- Playwright and axe-core are candidate runtime integrations. Assess exact
+  package versions, transitive licenses, and redistribution obligations before
+  adoption. Automated scans can confirm the results of their own checks.
+  Functional naming and screen reader experience require separate evidence.
+
 - Runtime validation is not integrated. Verify rendered names, roles, relationships, state changes, keyboard and focus behavior, and screen reader usability with independent techniques. Source findings and benchmarks do not establish accessibility conformance.
 - Review Windows path normalization for the current snapshot and correction workflow on a Windows runner. The implementation rejects drive-qualified and backslash-containing source paths, among other path checks. The successful v0.1 matrix does not verify the later correction workflow, and this inspection found no confirmed Windows defect.
 - Some remaining ebook2audiobook controls may be event proxies for separately rendered modals. Investigate which controls receive focus and are announced before proposing corrections. The callback benchmark corroborates source-level event evidence.

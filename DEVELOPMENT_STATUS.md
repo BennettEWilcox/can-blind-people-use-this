@@ -60,6 +60,8 @@ sequence.
 
 ## Immediate priorities
 
-Development pauses after commit 38 for competitive capability assessment. Complete
-the [competitive capability assessment](COMPETITIVE_ANALYSIS.md) before
-beginning callback behavior analysis. The [roadmap](ROADMAP.md) governs the v0.2 release, including a fresh ebook2audiobook audit, independent verification, and an explicitly authorized upstream contribution.
+The public-source [competitive capability assessment](COMPETITIVE_ANALYSIS.md)
+is consolidated at the commit 38 baseline. Competitor workflows have yet
+to be independently reproduced. Development remains paused pending
+documentation validation and explicit authorization to begin callback
+behavior investigation. The [roadmap](ROADMAP.md) governs the v0.2 release, including a fresh ebook2audiobook audit, independent verification, and an explicitly authorized upstream contribution.

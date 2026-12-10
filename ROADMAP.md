@@ -40,13 +40,23 @@ expand and collapse, start and cancel, and connect and disconnect. These are
 development objectives. See the [design decisions](DESIGN_DECISIONS.md) for
 current implementation boundaries and [regression planning](DEVELOPMENT_STATUS.md#regression-planning-from-user-observations) for reported symptoms.
 
+### v0.2 engineering priorities
+
+- Keep Gradio as the primary framework and prioritize functional interpretation
+  before expanding detection coverage.
+- Establish versioned competitive fixtures and a third-party dependency and
+  license register during v0.2.
+- Prioritize optional Playwright and axe-core evaluation for independent
+  runtime validation.
+
 ### Competitive capability reviews
 
 Complete the first [competitive capability review](COMPETITIVE_ANALYSIS.md)
 before beginning callback behavior analysis. Evaluate source investigation,
 naming recommendations, correction generation and safety, runtime validation,
 dynamic state, and local operation. Verify actual capabilities and use the findings to inform architecture
-and roadmap priorities. Repeat the review at meaningful development milestones.
+and roadmap priorities. Revisit the assessment before v0.3 framework expansion
+and before v0.9 commercial readiness.
 
 ## Version 0.3: General web accessibility expansion
 

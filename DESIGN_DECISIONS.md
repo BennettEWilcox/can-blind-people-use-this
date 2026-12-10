@@ -20,6 +20,19 @@ A naming recommendation should follow evidence about a control’s function, ass
 
 ## Proposed capabilities
 
+Use detection, functional investigation, remediation decisions, correction
+generation, independent validation, and delivery to guide future module
+boundaries. Retain the existing module structure for now. In v0.2, demonstrate
+the workflow in Gradio before adding framework adapters. Future adapters
+should reuse shared evidence, remediation, and validation structures.
+
+Keep the correction recommender from serving as the sole verifier. Retain
+separate evidence for source observations, inferred intent, proposed
+semantics, rendered properties, observed behavior, and screen reader
+experience. Prioritize optional Playwright and axe-core evaluation for
+browser validation. See the [competitive assessment](COMPETITIVE_ANALYSIS.md)
+for the proposed workflow and evaluation plan.
+
 - Investigate callback behavior and state transitions, then use supported evidence to recommend names autonomously. Expand from missing names to inaccurate, misleading, insufficiently intelligible, and stale state-dependent names. Send and stop, play and pause, mute and unmute, expand and collapse, start and cancel, and connect and disconnect are examples.
 - Extend reviewable proposals to Git patch generation and approved on-disk application. Architectural review should address filesystem consistency, external styling and scripts, visual preservation, and behavioral safety.
 - Independently validate rendered names, roles, states, and relationships, keyboard and focus behavior, dynamic state, and functional regressions. Investigate optional, vendor-neutral integrations with Playwright, axe-core, and assistive technology. Include manual screen reader evaluation and plan appropriate assessment of CBPUT’s future GUI.
