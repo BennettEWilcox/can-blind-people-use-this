@@ -3,6 +3,7 @@
 import ast
 from dataclasses import dataclass
 
+from cbput.analyzers.callback_effects import BodyEffect, trace_callback_body
 from cbput.analyzers.context import ContextBindings, event_calls
 from cbput.analyzers.remediation_context import ControlContext, collect_control_context
 
@@ -36,6 +37,8 @@ class CallbackBehavior:
     conditions: tuple[tuple[int, str, bool | None], ...] = ()
     changes: tuple[StateChange, ...] = ()
     uncertainties: tuple[str, ...] = ()
+    body_effects: tuple[BodyEffect, ...] = ()
+    body_uncertainties: tuple[str, ...] = ()
 
 
 @dataclass(frozen=True)
@@ -195,6 +198,7 @@ def _investigate(event, keywords, definition, shared, bindings, prior_notes):
     args = ()
     conditions = []
     changes = ()
+    body_values = {}
     if not isinstance(definition, (ast.FunctionDef, ast.Lambda)):
         notes.append("Callback body is unavailable for static investigation.")
     elif (notes or getattr(definition, "decorator_list", ())
@@ -226,7 +230,10 @@ def _investigate(event, keywords, definition, shared, bindings, prior_notes):
                     values[parameter.arg] = _literal(node)
                 arguments.append(EventArgument(parameter.arg, ast.unparse(node), node.lineno, origin))
             args = tuple(arguments)
-            if any(not _component(node, bindings) for node in inputs):
+            verified_inputs = all(_component(node, bindings) for node in inputs)
+            if verified_inputs:
+                body_values = {name: value for name, value in values.items() if value is not _UNKNOWN}
+            if not verified_inputs:
                 notes.append("One or more positional input bindings need independent verification.")
                 returns, falls_through = [], False
             elif isinstance(definition, ast.Lambda):
@@ -247,8 +254,12 @@ def _investigate(event, keywords, definition, shared, bindings, prior_notes):
                 if site not in observed:
                     conditions.append((*site, None))
         conditions.sort(key=lambda item: item[:2])
+    body_effects, body_notes = (), ()
+    if isinstance(definition, (ast.FunctionDef, ast.Lambda)):
+        body_effects, body_notes = trace_callback_body(definition, bindings, body_values)
     return CallbackBehavior(event.func.attr, event.lineno, getattr(definition, "lineno", None),
-                            args, shared, tuple(conditions), changes, tuple(dict.fromkeys(notes)))
+                            args, shared, tuple(conditions), changes, tuple(dict.fromkeys(notes)),
+                            body_effects, body_notes)
 
 
 def investigate_control(tree, finding, imported_bindings=None):

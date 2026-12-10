@@ -101,3 +101,12 @@ name recommendations because their behavior or control context is unresolved.
 The batch validation ran the strict suite and both frozen benchmarks at
 each milestone. The final baseline is 398 passing regression tests, with
 both frozen benchmarks passing and unchanged expectations.
+
+## Milestone 43: callback body effects
+
+The bounded source trace records return expressions, local value bindings,
+attribute and subscript writes, and calls into statically resolved local
+helpers. It reports source lines, helper call sites, arguments, and branch
+guards. Established means established on the modeled source path.
+Conditional and unresolved effects remain separate. These observations do
+not expand eligibility for generated names.
