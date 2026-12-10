@@ -110,3 +110,13 @@ helpers. It reports source lines, helper call sites, arguments, and branch
 guards. Established means established on the modeled source path.
 Conditional and unresolved effects remain separate. These observations do
 not expand eligibility for generated names.
+
+## Milestone 44: shared events and modal proxies
+
+Shared registrations expose differences in argument expressions and their
+origins. Default-based source pruning under unverified positional bindings
+is conditional on that binding assumption. HTML click forwarding and HTML
+event outputs are separate observations. The four frozen deletion and
+override controls match templated click-forwarding handlers and reference
+an HTML output. Those source links do not establish which browser control
+receives focus, exposes a name, or performs activation.

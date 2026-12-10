@@ -148,7 +148,9 @@ class _Trace:
             else:
                 if isinstance(statement, (ast.Try, ast.TryStar, ast.For, ast.While, ast.With)):
                     guard = guards + (f"Unmodeled {type(statement).__name__} path at line {statement.lineno}.",)
-                    blocks = [statement.body]
+                    initial = values.copy() if isinstance(statement, (ast.Try, ast.TryStar)) else {}
+                    self.body(statement.body, initial, guard, via, active, depth + 1)
+                    blocks = []
                     blocks.extend(getattr(statement, field, ()) for field in ("orelse", "finalbody"))
                     blocks.extend(handler.body for handler in getattr(statement, "handlers", ()))
                     for block in blocks:
@@ -159,12 +161,12 @@ class _Trace:
         return False
 
 
-def trace_callback_body(definition, bindings, values):
+def trace_callback_body(definition, bindings, values, *, guards=()):
     """Describe source behavior without invoking target code."""
     trace = _Trace(bindings)
     if isinstance(definition, ast.Lambda):
-        trace.expressions(definition.body, values, (), (), (definition,), 0)
-        trace.emit("return", definition, ast.unparse(definition.body), (), ())
+        trace.expressions(definition.body, values, guards, (), (definition,), 0)
+        trace.emit("return", definition, ast.unparse(definition.body), guards, ())
     else:
-        trace.body(definition.body, values.copy(), (), (), (definition,))
+        trace.body(definition.body, values.copy(), guards, (), (definition,))
     return tuple(trace.effects), tuple(dict.fromkeys(trace.notes))

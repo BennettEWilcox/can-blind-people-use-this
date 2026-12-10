@@ -1,10 +1,11 @@
 """Investigate a bounded subset of Gradio callback behavior without executing it."""
 
 import ast
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 
 from cbput.analyzers.callback_effects import BodyEffect, trace_callback_body
 from cbput.analyzers.context import ContextBindings, event_calls
+from cbput.analyzers.modal_proxy import ProxyRelationship, click_forwarding
 from cbput.analyzers.remediation_context import ControlContext, collect_control_context
 
 
@@ -28,6 +29,13 @@ class StateChange:
 
 
 @dataclass(frozen=True)
+class SharedRegistration:
+    line: int
+    arguments: tuple[EventArgument, ...]
+    differences: tuple[str, ...]
+
+
+@dataclass(frozen=True)
 class CallbackBehavior:
     event: str
     line: int
@@ -39,6 +47,7 @@ class CallbackBehavior:
     uncertainties: tuple[str, ...] = ()
     body_effects: tuple[BodyEffect, ...] = ()
     body_uncertainties: tuple[str, ...] = ()
+    shared_registrations: tuple[SharedRegistration, ...] = ()
 
 
 @dataclass(frozen=True)
@@ -46,6 +55,7 @@ class ControlBehavior:
     context: ControlContext
     callbacks: tuple[CallbackBehavior, ...]
     proxy_indicators: tuple[str, ...]
+    proxy_relationships: tuple[ProxyRelationship, ...] = ()
 
 
 _UNKNOWN = object()
@@ -199,6 +209,7 @@ def _investigate(event, keywords, definition, shared, bindings, prior_notes):
     conditions = []
     changes = ()
     body_values = {}
+    body_guards = ()
     if not isinstance(definition, (ast.FunctionDef, ast.Lambda)):
         notes.append("Callback body is unavailable for static investigation.")
     elif (notes or getattr(definition, "decorator_list", ())
@@ -231,9 +242,9 @@ def _investigate(event, keywords, definition, shared, bindings, prior_notes):
                 arguments.append(EventArgument(parameter.arg, ast.unparse(node), node.lineno, origin))
             args = tuple(arguments)
             verified_inputs = all(_component(node, bindings) for node in inputs)
-            if verified_inputs:
-                body_values = {name: value for name, value in values.items() if value is not _UNKNOWN}
+            body_values = {name: value for name, value in values.items() if value is not _UNKNOWN}
             if not verified_inputs:
+                body_guards = (f"Assuming positional event binding at line {event.lineno}.",)
                 notes.append("One or more positional input bindings need independent verification.")
                 returns, falls_through = [], False
             elif isinstance(definition, ast.Lambda):
@@ -256,10 +267,39 @@ def _investigate(event, keywords, definition, shared, bindings, prior_notes):
         conditions.sort(key=lambda item: item[:2])
     body_effects, body_notes = (), ()
     if isinstance(definition, (ast.FunctionDef, ast.Lambda)):
-        body_effects, body_notes = trace_callback_body(definition, bindings, body_values)
+        body_effects, body_notes = trace_callback_body(definition, bindings, body_values, guards=body_guards)
     return CallbackBehavior(event.func.attr, event.lineno, getattr(definition, "lineno", None),
                             args, shared, tuple(conditions), changes, tuple(dict.fromkeys(notes)),
                             body_effects, body_notes)
+
+
+def _registration_comparison(callback, other):
+    current = {argument.parameter: (argument.origin, argument.expression) for argument in callback.arguments}
+    peer = {argument.parameter: (argument.origin, argument.expression) for argument in other.arguments}
+    differences = tuple(name for name in current if name in peer and current[name] != peer[name])
+    return SharedRegistration(other.line, other.arguments, differences)
+
+
+def _html_outputs(event, keywords, bindings):
+    relationships = []
+    for output in _sequence(_argument(event, keywords, "outputs", 2)):
+        constructor = bindings.value(output)
+        if not isinstance(constructor, ast.Call):
+            continue
+        func = constructor.func
+        if _gradio_attribute(func, bindings) == "HTML":
+            certainty = "source component binding"
+        elif (isinstance(func, ast.Attribute) and func.attr == "HTML"
+              and isinstance(func.value, ast.Name) and func.value.id in {"gr", "gradio"}
+              and bindings.index.resolve(func.value.id, func.value) == "unbound"):
+            certainty = "unresolved framework binding"
+        else:
+            continue
+        relationships.append(ProxyRelationship(
+            "HTML event output", output.lineno, ast.unparse(constructor),
+            ast.unparse(output), certainty,
+        ))
+    return relationships
 
 
 def investigate_control(tree, finding, imported_bindings=None):
@@ -282,6 +322,9 @@ def investigate_control(tree, finding, imported_bindings=None):
         indicators.append("The finding contains separate accessible naming evidence.")
     parents = {child: parent for parent in ast.walk(tree) for child in ast.iter_child_nodes(parent)}
     callbacks = []
+    relationships = list(click_forwarding(tree, bindings, context.element_id))
+    if relationships:
+        indicators.append("Source HTML can forward a click to this event control. Rendered identity is unresolved.")
     for callback in context.callbacks:
         matches = [(event, keywords, definition) for event, keywords, definition in events
                    if control is not None and bindings.identity(event.func.value) is control
@@ -297,6 +340,15 @@ def investigate_control(tree, finding, imported_bindings=None):
             indicators.append(f"Event at line {event.lineno} has a JavaScript, cancellation, or event-chain link.")
         if "batch" in keywords and _literal(keywords["batch"]) is not False:
             indicators.append(f"Event at line {event.lineno} has batching that requires review.")
-        shared = definition is not None and sum(other is definition for _, _, other in events) > 1
-        callbacks.append(_investigate(event, keywords, definition, shared, bindings, callback.uncertainties))
-    return ControlBehavior(context, tuple(callbacks), tuple(dict.fromkeys(indicators)))
+        peers = [(other_event, other_keywords) for other_event, other_keywords, other in events
+                 if definition is not None and other is definition and other_event is not event]
+        current = _investigate(event, keywords, definition, bool(peers), bindings, callback.uncertainties)
+        comparisons = tuple(_registration_comparison(
+            current, _investigate(other, other_keywords, definition, True, bindings, ())
+        ) for other, other_keywords in peers)
+        callbacks.append(replace(current, shared_registrations=comparisons))
+        relationships.extend(_html_outputs(event, keywords, bindings))
+    if any(link.kind == "HTML event output" for link in relationships):
+        indicators.append("The event updates HTML. Verify the rendered control and activation path.")
+    return ControlBehavior(context, tuple(callbacks), tuple(dict.fromkeys(indicators)),
+                           tuple(dict.fromkeys(relationships)))
