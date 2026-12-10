@@ -67,3 +67,14 @@ callback behavior investigation (40), name recommendations (41), and
 confidence and ambiguity assessment (42). Automatic correction integration
 is outside this batch. Competitor workflows still await independent
 reproduction. The [roadmap](ROADMAP.md) retains the v0.2 release criteria.
+
+## Milestone 40: callback behavior investigation
+
+The internal Gradio investigator retains event and definition lines, maps
+direct component inputs and omitted defaults, records shared callbacks, and
+tracks source conditions and literal output updates. It reports explicit
+hidden controls, unresolved visibility, and JavaScript or chained events as
+possible proxy indicators. It does not establish rendered control identity.
+Unsupported callback paths retain uncertainty. In the frozen deletion case,
+the shared callback receives a default method for cancel and a component
+input for confirm. The callback's complex body remains unresolved.
