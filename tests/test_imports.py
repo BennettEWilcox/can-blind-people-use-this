@@ -18,7 +18,7 @@ class ImportTests(unittest.TestCase):
                 path.parent.mkdir(
                     parents=True, exist_ok=True
                 )
-                path.write_text(content)
+                path.write_text(content, encoding="utf-8")
 
             result = scan_path(root)
             self.assertEqual(result.errors, [])

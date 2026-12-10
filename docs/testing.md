@@ -69,3 +69,31 @@ screen readers remains necessary.
 
 CBPUT does not execute target application code
 during source analysis.
+
+## Initial cross-platform validation
+
+The first GitHub Actions run, 48500444831, evaluated
+commit feccb423f88499b53ecc118b9d4f8d0444c71ef1.
+
+All six Linux and macOS configurations passed across
+Python 3.12, 3.13 and 3.14.
+
+All three Windows configurations reported the same
+test infrastructure problems:
+
+- An implicit platform-default encoding prevented
+  writing an emoji-containing source fixture.
+- Two Git discovery assertions assumed POSIX-style
+  path separators.
+
+The corrections specify UTF-8 fixture encoding and
+normalize relative paths in test assertions.
+
+No detection rules or expected finding results were
+changed to accommodate these failures.
+
+GitHub Actions dependencies were also updated to
+Node.js 24-based versions.
+
+Successful cross-platform execution after these
+corrections remains subject to the subsequent CI run.

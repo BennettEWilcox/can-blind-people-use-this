@@ -36,7 +36,7 @@ class GitDiscoveryTests(unittest.TestCase):
 
     def discovered(self, root=None):
         return {
-            str(path.relative_to(self.root))
+            path.relative_to(self.root).as_posix()
             for path in discover_sources(
                 root or self.root
             )
