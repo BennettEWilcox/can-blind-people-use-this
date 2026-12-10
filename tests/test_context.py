@@ -334,5 +334,30 @@ trigger.click(fn=restore_other, outputs=[data])
         )
 
 
+    def test_correct_javascript_parameter_position(self):
+        source = SCRIPT.replace(
+            "(data) =>", "(other, data) =>"
+        ).replace(
+            "inputs=[data]", "inputs=[other, data]"
+        )
+        findings = self.analyze(BASE + source)
+        self.assertEqual(
+            findings["play"].remediation_status,
+            "evidence_detected",
+        )
+
+    def test_wrong_javascript_parameter_position(self):
+        source = SCRIPT.replace(
+            "(data) =>", "(data, other) =>"
+        ).replace(
+            "inputs=[data]", "inputs=[other, data]"
+        )
+        findings = self.analyze(BASE + source)
+        self.assertEqual(
+            findings["play"].remediation_status,
+            "unresolved",
+        )
+
+
 if __name__ == "__main__":
     unittest.main()

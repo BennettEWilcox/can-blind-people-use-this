@@ -4,7 +4,7 @@ import ast
 from dataclasses import replace
 
 from cbput.models import Finding
-from cbput.analyzers.javascript import has_mapped_aria_assignment
+from cbput.analyzers.javascript import mapped_aria_input_indices
 
 
 def named_assignments(tree):
@@ -373,19 +373,21 @@ def apply_context(tree, findings):
     )
 
     scripts = [
-        (line, inputs)
+        (line, inputs, mapped_aria_input_indices(script))
         for line, script, inputs in bound_javascript(tree)
-        if has_mapped_aria_assignment(script)
     ]
 
     evidence = {}
 
     for collection, component, callback_line, index in mappings:
-        for script_line, inputs in scripts:
+        for script_line, inputs, origins in scripts:
             if inputs.count(component) != 1:
                 continue
 
             input_index = inputs.index(component)
+
+            if input_index not in origins:
+                continue
 
             evidence.setdefault(collection, set()).add(
                 (
@@ -437,10 +439,10 @@ def apply_context(tree, findings):
                     "with a Gradio output component also "
                     "present among JavaScript event inputs. "
                     f"Connections: {details}. "
-                    "Mapped ARIA assignment syntax detected. "
-                    "JavaScript parameter provenance, Python "
-                    "scope resolution and runtime behavior "
-                    "remain unverified."
+                    "Supported JavaScript parameter-to-ARIA "
+                    "data-flow pattern detected. "
+                    "Complete scope resolution, control flow "
+                    "and runtime behavior remain unverified."
                 ),
             )
 
