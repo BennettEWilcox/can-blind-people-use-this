@@ -4,7 +4,10 @@ import ast
 from dataclasses import dataclass
 
 from cbput.analyzers.context import ContextBindings, event_calls
+from pathlib import Path
 from cbput.models import Finding
+from cbput.rules.gradio import analyze_gradio
+from cbput.analyzers.components import literal_assignments, literal_label
 
 
 @dataclass(frozen=True)
@@ -46,6 +49,8 @@ def literal_string(node):
 
 
 def callback_signature(callback, bindings):
+    if isinstance(callback, ast.Constant) and callback.value is None:
+        return {"uncertainties": ("No Python callback specified.",)}
     definition = callback if isinstance(callback, ast.Lambda) else bindings.identity(callback)
     if not isinstance(definition, (ast.FunctionDef, ast.AsyncFunctionDef, ast.Lambda)):
         return {"uncertainties": ("Callback definition not resolved.",)}
@@ -54,7 +59,10 @@ def callback_signature(callback, bindings):
     parameters = positional + ([args.vararg] if args.vararg else []) + args.kwonlyargs + ([args.kwarg] if args.kwarg else [])
     defaults = [(arg.arg, expression(value)) for arg, value in zip(positional[len(positional)-len(args.defaults):], args.defaults)]
     defaults.extend((arg.arg, expression(value)) for arg, value in zip(args.kwonlyargs, args.kw_defaults) if value is not None)
-    return {"definition_line": definition.lineno, "parameters": tuple(arg.arg for arg in parameters), "defaults": tuple(defaults)}
+    result = {"definition_line": definition.lineno, "parameters": tuple(arg.arg for arg in parameters), "defaults": tuple(defaults)}
+    if getattr(definition, "decorator_list", ()):
+        result["uncertainties"] = ("Decorated callback runtime signature may differ.",)
+    return result
 
 
 def collect_control_context(tree, finding, imported_bindings=None):
@@ -63,6 +71,9 @@ def collect_control_context(tree, finding, imported_bindings=None):
         return None
     matches = [node for node in ast.walk(tree) if isinstance(node, ast.Call) and (node.lineno, node.col_offset + 1) == (finding.line, finding.column)]
     if len(matches) != 1:
+        return None
+    current = analyze_gradio(tree, Path(finding.file), imported_bindings)
+    if not any((item.rule_id, item.line, item.column, item.confidence, item.element_id) == (finding.rule_id, finding.line, finding.column, finding.confidence, finding.element_id) for item in current):
         return None
     call = matches[0]
     bindings = ContextBindings(tree, imported_bindings)
@@ -78,9 +89,7 @@ def collect_control_context(tree, finding, imported_bindings=None):
     if identity is None:
         uncertainties.append("Unique control binding not established.")
     label_node = keywords.get("value", call.args[0] if call.args else None)
-    label = literal_string(label_node)
-    if label is None and isinstance(label_node, ast.Name):
-        label = literal_string(bindings.value(label_node))
+    label = literal_string(literal_label(label_node, bindings.index, literal_assignments(tree)))
     id_node = keywords.get("elem_id")
     element_id = literal_string(id_node) or ""
     if id_node is not None and literal_string(id_node) is None:
@@ -100,6 +109,14 @@ def collect_control_context(tree, finding, imported_bindings=None):
                 continue
             callback = arguments.get("fn", event.args[0] if event.args else None)
             if callback is not None:
-                callbacks.append(CallbackContext(event.func.attr, expression(callback), event.lineno, inputs_expression=expression(arguments.get("inputs", event.args[1] if len(event.args)>1 else None)), outputs_expression=expression(arguments.get("outputs", event.args[2] if len(event.args)>2 else None)), **callback_signature(callback, bindings)))
+                signature = callback_signature(callback, bindings)
+                if any(isinstance(arg, ast.Starred) for arg in event.args) or any(kw.arg is None for kw in event.keywords):
+                    signature["uncertainties"] = signature.get("uncertainties", ()) + ("Expanded event arguments are unresolved.",)
+                callbacks.append(CallbackContext(
+                    event.func.attr, expression(callback), event.lineno,
+                    inputs_expression=expression(arguments.get("inputs", event.args[1] if len(event.args)>1 else None)),
+                    outputs_expression=expression(arguments.get("outputs", event.args[2] if len(event.args)>2 else None)),
+                    **signature,
+                ))
     callbacks.sort(key=lambda item: (item.line, item.event, item.expression))
     return ControlContext(finding=finding, constructor=expression(call.func), variable=variable, label=label, element_id=element_id, element_id_expression=expression(id_node), css_classes=css_classes, visibility_expression=expression(keywords.get("visible")), callbacks=tuple(callbacks), naming_evidence=finding.evidence, uncertainties=tuple(uncertainties))
