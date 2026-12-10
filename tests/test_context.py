@@ -14,7 +14,7 @@ gr.Button('▶', elem_id='play')
 gr.Button('✖', elem_id='cancel')
 
 ids = ['play']
-mapping = {i: labels[i] for i in ids}
+data = gr.JSON()\ntrigger = gr.Button('Refresh')\n\ndef restore():\n    return gr.update(value={i: labels[i] for i in ids})\n\ntrigger.click(fn=restore, outputs=[data])
 """
 
 SCRIPT = """
@@ -83,7 +83,7 @@ class ContextTests(unittest.TestCase):
 
     def test_missing_label_mapping(self):
         source = BASE.replace(
-            "mapping = {i: labels[i] for i in ids}", ""
+            "{i: labels[i] for i in ids}", "{}"
         )
         findings = self.analyze(source + SCRIPT)
         self.assertEqual(
@@ -106,16 +106,232 @@ class ContextTests(unittest.TestCase):
         findings = self.analyze(BASE + SCRIPT)
         self.assertEqual(len(findings), 2)
 
-    def test_ambiguous_collections(self):
+    def test_unrelated_collection_ignored(self):
         source = BASE + """
 other_ids = ['cancel']
 other_mapping = {i: labels[i] for i in other_ids}
+"""
+        findings = self.analyze(source + SCRIPT)
+        self.assertEqual(
+            findings["play"].remediation_status,
+            "evidence_detected",
+        )
+        self.assertEqual(
+            findings["cancel"].remediation_status,
+            "unresolved",
+        )
+
+    def test_unbound_callback(self):
+        source = BASE.replace(
+            "trigger.click(fn=restore, outputs=[data])",
+            "",
+        )
+        findings = self.analyze(source + SCRIPT)
+        self.assertEqual(
+            findings["play"].remediation_status,
+            "unresolved",
+        )
+
+    def test_unrelated_event_input(self):
+        source = SCRIPT.replace(
+            "inputs=[data]", "inputs=[other]"
+        )
+        findings = self.analyze(BASE + source)
+        self.assertEqual(
+            findings["play"].remediation_status,
+            "unresolved",
+        )
+
+    def test_wrong_callback_output(self):
+        source = BASE.replace(
+            "outputs=[data]", "outputs=[other]"
+        )
+        findings = self.analyze(source + SCRIPT)
+        self.assertEqual(
+            findings["play"].remediation_status,
+            "unresolved",
+        )
+
+    def test_named_output_sequence(self):
+        source = BASE.replace(
+            "trigger.click(fn=restore, outputs=[data])",
+            "outputs = [data]\n"
+            "trigger.click(fn=restore, outputs=outputs)",
+        )
+        findings = self.analyze(source + SCRIPT)
+        self.assertEqual(
+            findings["play"].remediation_status,
+            "evidence_detected",
+        )
+
+    def test_tuple_return_correct_position(self):
+        source = BASE.replace(
+            "return gr.update", "return None, gr.update"
+        ).replace(
+            "outputs=[data]", "outputs=[other, data]"
+        )
+        findings = self.analyze(source + SCRIPT)
+        self.assertEqual(
+            findings["play"].remediation_status,
+            "evidence_detected",
+        )
+
+    def test_tuple_return_wrong_position(self):
+        source = BASE.replace(
+            "return gr.update", "return None, gr.update"
+        ).replace(
+            "outputs=[data]", "outputs=[data, other]"
+        )
+        findings = self.analyze(source + SCRIPT)
+        self.assertEqual(
+            findings["play"].remediation_status,
+            "unresolved",
+        )
+
+    def test_output_count_mismatch(self):
+        source = BASE.replace(
+            "outputs=[data]", "outputs=[data, other]"
+        )
+        findings = self.analyze(source + SCRIPT)
+        self.assertEqual(
+            findings["play"].remediation_status,
+            "unresolved",
+        )
+
+    def test_chained_callback(self):
+        source = BASE.replace(
+            "trigger.click(fn=restore, outputs=[data])",
+            "trigger.click(fn=prepare).then("
+            "fn=restore, outputs=[data])",
+        )
+        findings = self.analyze(source + SCRIPT)
+        self.assertEqual(
+            findings["play"].remediation_status,
+            "evidence_detected",
+        )
+
+    def test_duplicate_input_component(self):
+        source = SCRIPT.replace(
+            "inputs=[data]", "inputs=[data, data]"
+        )
+        findings = self.analyze(BASE + source)
+        self.assertEqual(
+            findings["play"].remediation_status,
+            "unresolved",
+        )
+
+    def test_multiple_return_paths(self):
+        source = BASE.replace(
+            "def restore():",
+            "def restore():\n"
+            "    if condition:\n"
+            "        return None",
+        )
+        findings = self.analyze(source + SCRIPT)
+        self.assertEqual(
+            findings["play"].remediation_status,
+            "unresolved",
+        )
+
+    def test_multiple_connected_collections(self):
+        source = BASE + """
+other_ids = ['cancel']
+
+def restore_other():
+    return gr.update(
+        value={i: labels[i] for i in other_ids}
+    )
+
+trigger.click(fn=restore_other, outputs=[data])
 """
         findings = self.analyze(source + SCRIPT)
         self.assertTrue(all(
             item.remediation_status == "unresolved"
             for item in findings.values()
         ))
+
+
+    def analyze_fallback(
+        self, fallback, expected, multiple=False
+    ):
+        source = BASE.replace(
+            "def restore():",
+            "def restore():\n"
+            "    if condition:\n"
+            f"        return {fallback}",
+        )
+
+        if multiple:
+            source = source.replace(
+                "return gr.update(value=",
+                "return None, gr.update(value=",
+            ).replace(
+                "outputs=[data]",
+                "outputs=[other, data]",
+            )
+
+        source += "\noutputs = [other, data]\n"
+
+        findings = self.analyze(source + SCRIPT)
+
+        self.assertEqual(
+            findings["play"].remediation_status,
+            expected,
+        )
+
+    def test_empty_update_fallback(self):
+        self.analyze_fallback(
+            "gr.update()", "evidence_detected"
+        )
+
+    def test_skip_fallback(self):
+        self.analyze_fallback(
+            "gr.skip()", "evidence_detected"
+        )
+
+    def test_no_update_tuple(self):
+        self.analyze_fallback(
+            "(gr.update(), gr.skip())",
+            "evidence_detected",
+            multiple=True,
+        )
+
+    def test_generated_no_update_tuple(self):
+        self.analyze_fallback(
+            "tuple([gr.update() for _ in "
+            "range(len(outputs))])",
+            "evidence_detected",
+            multiple=True,
+        )
+
+    def test_generated_wrong_output_count(self):
+        self.analyze_fallback(
+            "tuple([gr.update() for _ in "
+            "range(len([data]))])",
+            "unresolved",
+            multiple=True,
+        )
+
+    def test_generated_filtered_no_update(self):
+        self.analyze_fallback(
+            "tuple([gr.update() for _ in "
+            "range(len(outputs)) if condition])",
+            "unresolved",
+            multiple=True,
+        )
+
+    def test_value_replacing_fallback(self):
+        self.analyze_fallback(
+            "gr.update(value={})",
+            "unresolved",
+        )
+
+    def test_no_update_wrong_arity(self):
+        self.analyze_fallback(
+            "gr.update()",
+            "unresolved",
+            multiple=True,
+        )
 
 
 if __name__ == "__main__":
