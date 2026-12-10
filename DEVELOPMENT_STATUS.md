@@ -1,0 +1,47 @@
+# CBPUT development status
+
+## Verified baseline on December 10, 2026
+
+The inspected development/v0.2.0 revision was 5534b11f53661e7aae4b14f536151de55d8dd84f, “Implement project-aware correction generation and validation.” It was ten commits past the v0.1.0 tag at bf327b7, for a total of 36 commits. The v0.1.0 tag contains 210 tests. [Testing and continuous integration](docs/testing.md) records successful CI across nine OS and Python combinations at an earlier release-preparation revision.
+
+The pre-handoff inspection verified 351 passing tests on macOS arm64 with Python 3.12.16 in the existing virtual environment. See [AGENTS.md](AGENTS.md) for the strict command. The package and CLI remain at 0.1.0 pending release preparation. The public CLI exposes source scanning. The development branch adds internal structured remediation proposals, validated in-memory edits, callback context, conservative label correction with an approved name, and snapshot-based differential rescanning.
+
+## Real-world benchmark results
+
+Both frozen ebook2audiobook snapshots passed checksum and finding checks under strict Python settings. Each produced 23 findings and zero scan errors. The earlier snapshot had 23 unresolved findings. The later snapshot had five unresolved findings and 18 with source-level naming evidence. The contextual benchmark verified callback evidence for all five remaining controls: one block-reset control and four deletion or override confirmation and cancellation controls.
+
+From the repository root, use the existing virtual environment to run modules benchmarks.ebook2audiobook and benchmarks.remediation_context. Both accept the local frozen snapshot directory. The contextual benchmark runs the frozen comparison first. See the [frozen benchmark guide](docs/ebook2audiobook-benchmark.md) for snapshot setup.
+
+The historical four-application measurement covered ebook2audiobook, AUTOMATIC1111, Text Generation WebUI, and Fooocus. It recorded 638 Python files, 54 high-confidence findings, 36 unresolved findings, 18 with naming evidence, and zero scan errors. See [independent application validation](docs/independent-validation.md) and the [application benchmark guide](docs/application-benchmark.md). The wider benchmarks and runtime screen reader tests were outside the pre-handoff run.
+
+## Unfinished commit 37
+
+Preserve these three untracked Python files:
+
+- cbput/functional_intent.py
+- cbput/analyzers/intent_identifiers.py
+- cbput/analyzers/intent_evidence.py
+
+Steps 1 through 5 are complete in the unfinished work. The files define immutable intent and evidence records, tokenize identifiers, map action aliases, and collect suggestive evidence from control variables, element IDs, simple callback references, event inputs and outputs, and callback parameters. The modules have no production integration or dedicated regression tests.
+
+Remaining steps require separate authorization:
+
+6. Record conflict and insufficient evidence conservatively. Confirm and delete, or cancel and delete, can describe related parts of a control’s purpose. An object’s presence in a callback signature or event binding does not establish that behavior modifies it.
+7. Add regression tests for tokenization, acronyms, numeric identifiers, ambiguity, callback expressions, associated objects, unsupported expressions, evidence-strength preservation, and relevant real-world examples.
+8. Review the implementation, run the complete strict suite and relevant benchmarks, document the limits, and prepare the proposed commit for explicit approval.
+
+## Regression planning from user observations
+
+These reports describe screen reader announcements and apparent behavior. The underlying implementation and cause have yet to be independently verified. Use minimized, generalized fixtures to investigate them and record the conditions under which each symptom reproduces.
+
+- During generation, a state-dependent control was announced only as “image” while its apparent function was to stop generation. Inspect its name, role, and focus across the transition into and out of generation. Verify that its announcement communicates the current action and that activation performs it.
+- A security-sensitive permission dropdown was announced only as “image.” Inspect whether the trigger communicates its purpose, menu availability, and expanded or collapsed state. Verify keyboard access, focus behavior, and option announcements using a test fixture.
+- A Copy control was announced inconsistently as “Copy” or “image.” Activation appeared to occur only when the pointer was over the element announced as “image.” Inspect nested accessible elements and decorative images, identify which element owns the accessible name and action, and compare the pointer hit area with keyboard focus and screen reader activation. Verify that the announced control corresponds to the element that performs the copy action. Reproduce against test content and check the actual result.
+
+## Provisional development sequence
+
+After structured intent evidence in commit 37, the proposed sequence is callback behavior and actions in 38, autonomous name generation in 39, confidence and ambiguity handling in 40, correction integration in 41, and real-world naming benchmarks in 42. Competitive research and architectural review can change that sequence.
+
+## Immediate priorities
+
+The next implementation action, once authorized, is step 6. After commit 37 review and before beginning commit 38, complete the [competitive capability assessment](COMPETITIVE_ANALYSIS.md) and use it in architectural review. The [roadmap](ROADMAP.md) governs the v0.2 release, including a fresh ebook2audiobook audit, independent verification, and an explicitly authorized upstream contribution.

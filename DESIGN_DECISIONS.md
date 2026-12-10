@@ -1,0 +1,27 @@
+# CBPUT design decisions
+
+## Implemented architecture
+
+### Local, framework-aware static analysis
+
+The scanner discovers Python source and parses it without executing the target application. Scope, project-local imports, and supported component patterns establish the context for Gradio rules. Tree-sitter analyzes supported JavaScript naming patterns in that context. The pipeline uses deterministic source evidence and can run locally with the packaged dependencies. This supports repeatable findings and local analysis of proprietary source.
+
+### Detection and correction have distinct thresholds
+
+Detection can cover constructs for which replacement would be unsafe or uncertain. The current correction generator requires an explicitly approved name and a narrowly eligible high-confidence, unresolved Gradio finding. It checks source bytes and locations before previewing a change. Project-level correction captures bounded source bytes, reproduces findings, and differentially rescans the proposed edit in memory. This guards against stale evidence and changes to unrelated findings within the supported source-analysis scope.
+
+### Context and evidence retain provenance
+
+Remediation context records control and callback source details, including event bindings, argument expressions, and defaults. The unfinished functional-intent modules add immutable evidence records and a vocabulary for strength, actions, targets, uncertainty, and conflicts. The current collectors produce suggestive evidence. See [development status](DEVELOPMENT_STATUS.md) for their integration and testing status.
+
+## Established product policy
+
+A naming recommendation should follow evidence about a control’s function, associated objects, interface context, and state. Several suggestive identifiers do not establish high confidence. Detection confidence, functional-intent confidence, and correction confidence answer different questions. Preserve names that communicate purpose adequately and favor the smallest effective correction. Human review authorizes consequential changes and resolves uncertain cases. CBPUT should independently investigate and recommend a correction when the evidence supports one.
+
+## Proposed capabilities
+
+- Investigate callback behavior and state transitions, then use supported evidence to recommend names autonomously. Expand from missing names to inaccurate, misleading, insufficiently intelligible, and stale state-dependent names. Send and stop, play and pause, mute and unmute, expand and collapse, start and cancel, and connect and disconnect are examples.
+- Extend reviewable proposals to Git patch generation and approved on-disk application. Architectural review should address filesystem consistency, external styling and scripts, visual preservation, and behavioral safety.
+- Independently validate rendered names, roles, states, and relationships, keyboard and focus behavior, dynamic state, and functional regressions. Investigate optional, vendor-neutral integrations with Playwright, axe-core, and assistive technology. Include manual screen reader evaluation and plan appropriate assessment of CBPUT’s future GUI.
+
+See [development status](DEVELOPMENT_STATUS.md) for the provisional sequence, the [roadmap](ROADMAP.md) for product direction, and [known limitations](KNOWN_LIMITATIONS.md) for verification gaps.

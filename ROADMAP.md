@@ -26,6 +26,28 @@ This roadmap describes intended development directions, not commitments to speci
 11. Conduct a second ebook2audiobook audit and upstream contribution.
 12. Complete release validation, documentation and publication.
 
+### Evidence-based and state-dependent naming
+
+Develop the ability to investigate a control's function, associated objects,
+callback behavior, interface context, and state, and recommend an accessible
+name when the evidence supports one. Use human approval to authorize changes
+and require review where evidence is insufficient or conflicting.
+
+Expand progressively from missing names to names that mislead, fail to
+communicate purpose, or remain stale when the action changes. Representative
+state transitions include send and stop, play and pause, mute and unmute,
+expand and collapse, start and cancel, and connect and disconnect. These are
+development objectives. See the [design decisions](DESIGN_DECISIONS.md) for
+current implementation boundaries and [regression planning](DEVELOPMENT_STATUS.md#regression-planning-from-user-observations) for reported symptoms.
+
+### Competitive capability reviews
+
+Complete the first [competitive capability review](COMPETITIVE_ANALYSIS.md)
+before starting commit 38. Evaluate source investigation, naming recommendations,
+correction generation and safety, runtime validation, dynamic state, and local
+operation. Verify actual capabilities and use the findings to inform architecture
+and roadmap priorities. Repeat the review at meaningful development milestones.
+
 ## Version 0.3: General web accessibility expansion
 
 - HTML accessible naming and ARIA analysis.
@@ -65,7 +87,22 @@ This roadmap describes intended development directions, not commitments to speci
 - Investigate VoiceOver, NVDA and Narrator evidence integration.
 - Support vendor-neutral accessibility evidence formats.
 - Analyze dynamic accessible names and interface states.
-- Correlate observed accessibility barriers with source code.
+- Investigate native desktop accessibility assessment using macOS
+  Accessibility APIs, Windows UI Automation, and Linux AT-SPI.
+
+### Long-term operating modes
+
+These modes are future research and development objectives.
+
+- Source analysis investigates and corrects defects in available source code.
+- Runtime analysis assesses running applications regardless of source availability.
+- Combined analysis correlates runtime accessibility defects with their
+  underlying source implementations.
+
+For proprietary applications without available source code, investigate
+generating reproducible accessibility defect reports and actionable
+remediation recommendations. Source patches require access to the
+implementation.
 
 ## Version 0.8: Enterprise development workflows
 

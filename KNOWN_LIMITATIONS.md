@@ -1,0 +1,18 @@
+# CBPUT limitations and validation gaps
+
+## Verified scope of the development checkout
+
+- The public CLI exposes scanning. Correction generation and differential rescanning are internal APIs. The current workflow previews edits in memory and has no reviewable Git patch or approved on-disk application workflow.
+- Detection covers supported Gradio source patterns and a limited set of embedded JavaScript naming patterns. Static analysis can miss behavior mediated by dynamic imports, dynamic attributes, unsupported factories, and external resources. The source bytes and syntax trees cannot establish the runtime accessible name, role, state, or behavior.
+- Correction eligibility currently requires a direct Gradio constructor, an eligible literal label, an approved replacement, and reproducible findings. It checks the control’s own visibility and selected local references. This leaves gaps in evaluating hidden ancestors, external CSS and JavaScript, and styling or behavior dependent on dynamically generated interface elements.
+- Project source snapshots read files individually. Fingerprints and recapture checks detect some inconsistencies, but do not provide an atomic filesystem transaction.
+- The unfinished identifier interpreter recognizes a fixed action vocabulary and ASCII letter and digit tokens. Its current collectors supply suggestive evidence only. See [development status](DEVELOPMENT_STATUS.md) for the integration and test coverage of the unfinished work.
+
+## Verification outstanding
+
+- Runtime validation is not integrated. Verify rendered names, roles, relationships, state changes, keyboard and focus behavior, and screen reader usability with independent techniques. Source findings and benchmarks do not establish accessibility conformance.
+- Review Windows path normalization for the current snapshot and correction workflow on a Windows runner. The implementation rejects drive-qualified and backslash-containing source paths, among other path checks. The successful v0.1 matrix does not verify the later correction workflow, and this inspection found no confirmed Windows defect.
+- Some remaining ebook2audiobook controls may be event proxies for separately rendered modals. Investigate which controls receive focus and are announced before proposing corrections. The callback benchmark corroborates source-level event evidence.
+- Investigate hidden ancestors, dynamic generation, and external styling or script effects on representative applications before widening eligibility. Their impact on any specific correction remains to be established.
+
+See [development status](DEVELOPMENT_STATUS.md) for tested checks and [roadmap](ROADMAP.md) for release acceptance.
