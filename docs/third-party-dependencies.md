@@ -34,3 +34,12 @@ redistribution is ever considered and review applicable browser terms
 separately. The Chrome archives and installed binaries are untracked
 scratch inputs. FFmpeg was neither required nor downloaded.
 [Chrome for Testing availability](https://googlechromelabs.github.io/chrome-for-testing/)
+
+Native Safari 27.2 and its bundled SafariDriver are system tools. No
+additional WebDriver client was installed. Optional Playwright WebKit is
+pinned to the browser manifest for Playwright 1.65.2 (build 2388 on
+macOS 26 arm64). That browser is not installed. Review the exact binary
+notices before provisioning or redistribution. WebKit upstream includes
+LGPL- and BSD-licensed code, and the Playwright installer preview also
+listed a separate FFmpeg binary which was not provisioned.
+[WebKit licensing](https://webkit.org/licensing-webkit/)

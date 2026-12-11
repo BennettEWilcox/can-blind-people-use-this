@@ -208,3 +208,9 @@ supports an execution-boundary diagnosis pending a supervised desktop
 comparison. The [runtime handoff](docs/runtime-validation.md) records an
 offline browser probe and the exact isolation, dependency, listener,
 fixture, and VoiceOver prerequisites for the later Mac mini run.
+
+SafariDriver and native Safari 27.2 are present. No automation setting
+was enabled and no native session was started. The offline probe and
+surrogate support the pinned Playwright WebKit engine as a separate
+alternative. The WebKit executable is unavailable locally. These
+alternatives do not close any runtime or VoiceOver verification gate.

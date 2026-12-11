@@ -117,3 +117,34 @@ For the frozen app run, record and verify these prerequisites:
 Do not grant broad execution access or remove browser security flags to
 make a test pass. The runtime and VoiceOver checks are release gates that
 remain open.
+
+## Safari and Playwright WebKit alternatives
+
+Native Safari and SafariDriver 27.2 (21625.2.8.18.4) were detected on
+macOS 26.7.3 arm64. SafariDriver is a separate native-browser path,
+particularly useful alongside a later Safari/VoiceOver session. Apple
+requires scoped WebDriver enablement and uses isolated automation windows.
+No Safari configuration was changed and no WebDriver session was created.
+On the supervised desktop, confirm that Safari automation is authorized,
+verify its local listener and use a disposable automation window. Use
+the same loopback-only app and disposable fixtures as for Chromium.
+Record browser semantics, WebDriver behavior, and VoiceOver experience
+as separate observations.
+[Apple Safari WebDriver](https://developer.apple.com/documentation/safari-developer-tools/webdriver/)
+· [Enablement](https://developer.apple.com/documentation/safari-developer-tools/macos-enabling-webdriver)
+
+Playwright 1.65.2 pins WebKit 27.2 build 2388 for this platform. The
+binary is absent. Playwright WebKit is a patched browser build that can
+reuse the Playwright probe and surrogate; successful WebKit evidence does
+not establish native Safari or VoiceOver behavior.
+[Playwright browser support](https://playwright.dev/docs/browsers#webkit)
+
+Use a reviewed, isolated browser cache with the matching build. Run the
+offline probe before any app access:
+
+    CBPUT_RUNTIME_BROWSER=webkit PLAYWRIGHT_BROWSERS_PATH=/path/to/cache node benchmarks/runtime-tools/probe.mjs /path/to/toolchain
+
+Run the surrogate with the same environment variables and replace
+`probe.mjs` with `surrogate.mjs`. The runners leave security defaults
+intact. Use the strict suite and both original frozen benchmarks for
+source verification independently of browser availability.

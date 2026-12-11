@@ -3,11 +3,13 @@ import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
 import { createRequire } from 'node:module';
 import { resolve } from 'node:path';
+import { browserLaunch } from './browser.mjs';
 
 const [toolchain, browserBinary] = process.argv.slice(2);
 if (!toolchain) throw new Error('Pass the isolated toolchain directory and optional browser binary.');
 const require = createRequire(resolve(toolchain, 'package.json'));
-const { chromium } = require('playwright');
+const engine = process.env.CBPUT_RUNTIME_BROWSER ?? 'chromium';
+const launch = browserLaunch(engine, browserBinary, require('playwright'));
 const axe = require('axe-core');
 const markup = await readFile(new URL('./surrogate.html', import.meta.url), 'utf8');
 
@@ -25,10 +27,7 @@ async function scan(page, scope) {
   }, scope);
 }
 
-const browser = await chromium.launch({
-  ...(browserBinary ? { executablePath: resolve(browserBinary) } : { channel: 'chrome' }),
-  chromiumSandbox: true,
-});
+const browser = await launch.browserType.launch(launch.options);
 
 async function withFixture(check) {
   const context = await browser.newContext({ serviceWorkers: 'block' });
@@ -84,7 +83,7 @@ try {
       }));
     }
   }
-  console.log(JSON.stringify({ scope: 'synthetic surrogate only', browser: browser.version(),
+  console.log(JSON.stringify({ scope: 'synthetic surrogate only', engine, browser: browser.version(),
     playwright: require('playwright/package.json').version, axeCore: axe.version,
     reset, dialogs, manualScreenReader: 'pending' }, null, 2));
 } finally {
