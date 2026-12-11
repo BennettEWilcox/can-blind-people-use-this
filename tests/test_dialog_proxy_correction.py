@@ -5,7 +5,9 @@ from pathlib import Path
 import unittest
 
 from cbput.analyzers.python import analyze_python
-from cbput.dialog_proxy_correction import VerifiedDialogForward, propose_dialog_button
+from cbput.dialog_proxy_correction import (
+    VerifiedDialogForward, propose_dialog_button, propose_dialog_button_pair,
+)
 from cbput.source_edits import preview_edits
 
 
@@ -54,6 +56,55 @@ class DialogProxyCorrectionTests(unittest.TestCase):
         result = self.propose(changed, evidence)
         self.assertIsNone(result.edit)
         self.assertIn("callers or the verified context", result.reason)
+
+
+class DialogPairCorrectionTests(unittest.TestCase):
+    def setUp(self):
+        self.source = Path(__file__).with_name("modal_proxy_source_fixture.txt").read_bytes()
+
+    def selections(self, source):
+        findings = analyze_python(ast.parse(source), Path("app.py"))
+        evidence = {target: VerifiedDialogForward(
+            sha256(source).hexdigest(), target,
+            next(i for i, line in enumerate(source.splitlines(), 1)
+                 if b"querySelector('#" + target.encode() + b"')" in line),
+            1, 1, 1, True,
+        ) for target in ("archive_cancel", "archive_confirm")}
+        return [(finding, evidence[finding.element_id],
+                 "Cancel archive" if finding.element_id == "archive_cancel" else "Confirm archive")
+                for finding in findings]
+
+    def test_generates_both_named_native_actions_with_exact_forwarding(self):
+        selections = self.selections(self.source)
+        review = propose_dialog_button_pair(self.source, list(reversed(selections)))
+        self.assertEqual(len(review.edits), 2, review.reason)
+        updated = preview_edits(self.source, review.edits, file="app.py")
+        self.assertIn(b'<button type="button" aria-label="Cancel archive"', updated)
+        self.assertIn(b'<button type="button" aria-label="Confirm archive"', updated)
+        for target in (b"archive_cancel", b"archive_confirm"):
+            forwarding = b"querySelector('#" + target + b"').click()"
+            self.assertEqual(updated.count(forwarding), self.source.count(forwarding))
+        self.assertEqual(updated[updated.index(b"    cancel ="):],
+                         self.source[self.source.index(b"    cancel ="):])
+
+    def test_withholds_entire_pair_if_one_action_is_unverified(self):
+        first, (finding, evidence, name) = self.selections(self.source)
+        self.assertEqual(propose_dialog_button_pair(
+            self.source, (first, (finding, replace(evidence, observed_events=2), name)),
+        ).edits, ())
+        self.assertEqual(propose_dialog_button_pair(
+            self.source, (first, (finding, evidence, first[2].upper())),
+        ).edits, ())
+
+    def test_withholds_separate_containers_additional_content_and_unbound_callback(self):
+        for changed in (
+            self.source.replace(b'          <div class="action confirm"', b'        </div><div>\n          <div class="action confirm"'),
+            self.source.replace(b'          <div class="action confirm"', b'          <button>Help</button>\n          <div class="action confirm"'),
+            self.source.replace(b'confirm.click(archive, inputs=mode, outputs=dialog)', b'confirm.click(unknown, inputs=mode, outputs=dialog)'),
+        ):
+            with self.subTest(source=changed):
+                result = propose_dialog_button_pair(changed, self.selections(changed))
+                self.assertEqual(result.edits, (), result.reason)
 
 
 class SharedDialogCorrectionTests(unittest.TestCase):

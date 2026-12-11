@@ -450,3 +450,17 @@ accessible naming problem. The supervised browser follow-up reproduced
 the wrong reset and confirmed the wrong text persisted after preview
 close. Supervised Terminal applied the existing containment profile
 without changes.
+
+### December 11 evening sprint
+
+CBPUT can now generate both named native action edits for review when two
+independently verified forwarding targets belong to the same direct Gradio
+HTML literal. An incomplete pair, an ambiguous callback, or additional
+container content prevents a pair edit. The output preserves the event
+forwarding and does not change modal lifecycle or establish visual parity.
+Existing eligibility for the frozen nested renderer remains unchanged.
+
+The upstream Block Reset correction was prepared separately. Its focused
+tests exercise stable identity, stale callbacks, and save and reload.
+Full corrected GUI verification is pending. The upstream contribution
+does not change CBPUT's release acceptance or publication requirements.

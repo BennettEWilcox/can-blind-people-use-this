@@ -7,6 +7,7 @@ from html import escape
 import re
 
 from cbput.analyzers.callback_behavior import investigate_control
+from cbput.analyzers.scope import ScopeIndex
 from cbput.dialog_template import trace_shared_template
 from cbput.remediation import SourceEdit
 from cbput.source_edits import preview_edits
@@ -101,6 +102,80 @@ def propose_dialog_button(source, finding, evidence, *, approved_name, imported_
     except (SyntaxError, ValueError, UnicodeError):
         return withheld("The generated edit does not preserve parseable Python source.")
     return DialogMarkupReview(edit, "Review CSS, proxy exposure, keyboard behavior, focus, and callback effects before application.")
+
+
+
+@dataclass(frozen=True)
+class DialogPairReview:
+    """All visible action edits for one independently verified literal pair."""
+
+    edits: tuple[SourceEdit, ...]
+    reason: str
+
+
+def propose_dialog_button_pair(source, selections, *, imported_bindings=None):
+    """Review both immediate actions together, leaving dialog lifecycle unchanged."""
+
+    def withheld(reason):
+        return DialogPairReview((), reason)
+
+    if len(selections) != 2:
+        return withheld("A complete dialog action pair is required.")
+    targets = {evidence.target for _, evidence, _ in selections}
+    files = {finding.file for finding, _, _ in selections}
+    names = {name.strip().casefold() for _, _, name in selections if isinstance(name, str)}
+    if len(targets) != 2 or len(files) != 1 or len(names) != 2:
+        return withheld("The actions must have distinct targets and names in one source file.")
+    if any(evidence.template_context is not None for _, evidence, _ in selections):
+        return withheld("Coordinated template specialization requires separate review.")
+
+    edits = []
+    for finding, evidence, name in selections:
+        review = propose_dialog_button(source, finding, evidence, approved_name=name,
+                                       imported_bindings=imported_bindings)
+        if review.edit is None:
+            return withheld(review.reason)
+        edits.append(review.edit)
+    first, second = sorted(edits, key=lambda edit: edit.start)
+
+    # Require the two reviewed actions to be immediate siblings and the
+    # only content in their container. Also bind them to one real literal,
+    # so matching text in comments or separate renderers cannot pair.
+    if (first.end > second.start or source[first.end:second.start].strip()
+            or not re.search(rb'<div(?: class="[A-Za-z0-9_ -]+")?>\s*$', source[:first.start])
+            or not re.match(rb'\s*</div>', source[second.end:])):
+        return withheld("The actions do not form a complete literal container.")
+    tree = ast.parse(source)
+    scope = ScopeIndex(tree, imported_bindings)
+    lines = source.splitlines(keepends=True)
+    literals = []
+    for node in ast.walk(tree):
+        if not (isinstance(node, ast.Call) and isinstance(node.func, ast.Attribute)
+                and node.func.attr == "HTML" and isinstance(node.func.value, ast.Name)
+                and scope.resolve(node.func.value.id, node) == "gradio_module"
+                and node.args and isinstance(node.args[0], ast.Constant)
+                and isinstance(node.args[0].value, str)):
+            continue
+        literal = node.args[0]
+        start = sum(map(len, lines[:literal.lineno - 1])) + literal.col_offset
+        end = sum(map(len, lines[:literal.end_lineno - 1])) + literal.end_col_offset
+        if start <= first.start and second.end <= end:
+            literals.append(literal)
+    if len(literals) != 1:
+        return withheld("A common literal passed directly to Gradio HTML could not be verified.")
+    for finding, _, _ in selections:
+        behavior = investigate_control(tree, finding, imported_bindings)
+        callbacks = [item for item in behavior.callbacks if item.event == "click"]
+        if len(callbacks) != 1 or callbacks[0].definition_line is None:
+            return withheld("Each target requires a unique source-backed click callback.")
+    try:
+        ast.parse(preview_edits(source, (first, second), file=first.file))
+    except (SyntaxError, ValueError, UnicodeError):
+        return withheld("The combined markup does not preserve parseable Python source.")
+    return DialogPairReview(
+        (first, second),
+        "Independently verify appearance, keyboard activation, focus, proxy exposure and both callback outcomes before application.",
+    )
 
 
 def _native_button(match, name):
