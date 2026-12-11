@@ -11,6 +11,13 @@ upstream audit, correction, independent validation, packaging, and
 publication work. Keep the public push hold and obtain specific approval
 for any upstream contribution or release operation.
 
+Within the correction investigation, prioritize distinguishable native
+dialog buttons and keyboard reachability. Reproduce the scroll overlap
+separately, keeping the adequate sampled hover recognition as a
+preservation requirement. Verify the Block Reset page-to-slot mismatch
+and trace the exact Upload Remove accessibility node before proposing
+name changes. See the [frozen accessibility triage](frozen-accessibility-triage.md).
+
 ## Priority 2 — Resolve the shared Deletion Cancel source relationship
 
 Estimated engineering effort is two to four days, plus supervised browser

@@ -121,9 +121,10 @@ For the frozen app run, record and verify these prerequisites:
 
 Do not grant broad execution access or remove browser security flags to
 make a test pass. Applicable browser and functional checks remain v0.2.0
-release requirements. VoiceOver behavior has not been independently
-verified. Manual VoiceOver and automated screen reader validation are
-deferred, including Guidepup installation and configuration.
+release requirements. The [targeted VoiceOver diagnostic](frozen-accessibility-triage.md)
+records observations for five controls. Comprehensive manual VoiceOver
+and automated screen reader validation remain deferred, including
+Guidepup installation and configuration.
 
 ## Safari and Playwright WebKit alternatives
 

@@ -224,7 +224,7 @@ CBPUT must distinguish source-code analysis, automated runtime testing and human
 
 ### v0.2.0 screen reader scope
 
-Manual VoiceOver and automated screen reader validation are deferred beyond v0.2.0 and are not release prerequisites. VoiceOver behavior has not been independently verified. Report browser-validated names, roles, states, keyboard behavior and pointer interaction as browser evidence. The Guidepup pilot, installation, and permissions work remain deferred. Correction eligibility and all other release requirements remain in force.
+Comprehensive manual VoiceOver and automated screen reader validation are deferred beyond v0.2.0 and are not release prerequisites. The [targeted VoiceOver diagnostic](docs/frozen-accessibility-triage.md) provides observations for five controls in a contained session. Comprehensive VoiceOver usability remains unverified. Report browser-validated names, roles, states, keyboard behavior and pointer interaction as browser evidence. The Guidepup pilot, installation, and permissions work remain deferred. Correction eligibility and all other release requirements remain in force.
 
 ## Commercial development principles
 

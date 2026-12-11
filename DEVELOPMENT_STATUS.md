@@ -426,3 +426,14 @@ acceptance work, and sequencing options. The
 [prioritized backlog](docs/backlog.md) records the Deletion Cancel
 correlation estimate and accessible local AI coding environment objective.
 Formal Agile sprints begin after publication.
+
+### Pre-v0.2.0 accessibility investigation
+
+The [frozen accessibility triage](docs/frozen-accessibility-triage.md)
+records the targeted VoiceOver evidence, modal paint and keyboard
+analysis, and real-world correction eligibility checks. Preserve sampled
+hover recognition while addressing naming and focus problems. A fresh
+source analysis withheld Block Reset and found no editable Upload Remove
+finding. Isolated frozen functions reproduced a later-page reset index
+mismatch. Release acceptance remains incomplete and existing gates
+remain in force.
