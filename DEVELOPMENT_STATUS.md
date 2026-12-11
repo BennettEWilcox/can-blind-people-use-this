@@ -179,3 +179,8 @@ without executable edits until the caller explicitly supplies that exact
 name. On approval, it invokes the existing eligibility, fingerprint, and
 differential rescan checks. Even a resulting patch candidate remains a
 source preview. No changes are applied and no runtime result is inferred.
+
+The internal review-patch API renders a validated, name-approved proposal as
+a Git diff with source, corrected-source and patch fingerprints. Tests
+apply only to a disposable copy and verify exact byte reproduction.
+See [reviewable patches](docs/review-patches.md).
