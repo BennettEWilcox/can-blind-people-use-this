@@ -126,3 +126,25 @@ module-qualified subclasses and comprehensive
 control-flow analysis remain expansion opportunities.
 
 The additional findings require runtime verification.
+
+## v0.2 checkpoint on the independent benchmark revisions
+
+The benchmark repositories listed above were cloned into disposable local
+checkouts. Originals were preserved. No application or browser was run.
+
+| Project | Python files | Findings in two normal-warning diagnostic runs | Strict scan files analyzed | Strict scan source errors |
+| --- | ---: | ---: | ---: | ---: |
+| AUTOMATIC1111 | 213 | 16 | 210 | 3 |
+| Text Generation WebUI | 97 | 15 | 96 | 1 |
+| Fooocus | 192 | 0 | 190 | 2 |
+
+The diagnostic passes were repeatable with no scan errors, and Python
+reported invalid escape warnings in the six files rejected by the strict
+passes. Strict mode was retained for CBPUT regression and correction
+validation. The strict source scans retained all 31 findings in the files
+they could analyze. No eligible patch was identified: AUTOMATIC1111's
+16 detections lacked a uniquely resolved control context for this
+workflow, Text Generation WebUI's 15 went to review, and Fooocus had no
+detected candidates. These limits prevent a demonstrated correction on the
+unmodified independent applications. No benchmark expectation or target
+source was edited to obtain a candidate.

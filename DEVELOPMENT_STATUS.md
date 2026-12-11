@@ -253,3 +253,12 @@ reviewable patch export, and exact-hash verification and application to a
 new disposable Python source copy. It never overwrites the source checkout,
 an existing patch file or an existing copy destination. Runtime-dependent
 corrections remain gated by evidence.
+
+The v0.2 roadmap statuses now distinguish completed local workflows from
+release gates. On a seeded fixture in a separate disposable checkout, the
+CLI proposed “Hide Details,” exported and verified the approved patch,
+and a strict differential rescan went from 25 findings to 24 without
+altering any original upstream observation. Rechecks of AUTOMATIC1111,
+Text Generation WebUI and Fooocus identified no eligible real correction.
+See [independent validation](docs/independent-validation.md) and the
+[upstream audit](docs/upstream-audit.md).

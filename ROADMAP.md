@@ -14,17 +14,17 @@ This roadmap describes intended development directions, not commitments to speci
 ## Version 0.2: Contextual remediation and independent validation
 
 1. Establish development baseline. (Complete)
-2. Investigate remaining real-world findings. (Initial investigation complete)
-3. Establish structured remediation architecture. (Complete)
-4. Generate contextual source corrections. (In progress)
-5. Generate reviewable Git patches.
-6. Safely apply explicitly approved corrections.
-7. Verify corrected source through rescanning.
-8. Implement differential analysis.
-9. Implement SARIF and GitHub integration.
-10. Establish independent runtime accessibility validation.
-11. Conduct a second ebook2audiobook audit and upstream contribution.
-12. Complete release validation, documentation and publication.
+2. Investigate remaining real-world findings. (Source investigation complete for the frozen and audited revisions; independent runtime triage pending)
+3. Establish structured remediation architecture. (Complete for supported source patterns)
+4. Generate contextual source corrections. (Source-backed naming and exact-name approval implemented; app corrections still require sufficient evidence)
+5. Generate reviewable Git patches. (Implemented and demonstrated)
+6. Safely apply explicitly approved corrections. (Implemented for new disposable source copies; demonstrated in an isolated checkout)
+7. Verify corrected source through rescanning. (Implemented and demonstrated with disposable source)
+8. Implement differential analysis. (Implemented for the supported static correction workflow)
+9. Implement SARIF and GitHub integration. (Local SARIF export implemented; authorized hosted ingestion pending)
+10. Establish independent runtime accessibility validation. (Supervised runner prepared and desktop offline probe passed; frozen app and VoiceOver checks pending)
+11. Conduct a second ebook2audiobook audit and upstream contribution. (Fresh source audit complete; runtime investigation and authorized contribution pending)
+12. Complete release validation, documentation and publication. (Local packaging and strict validation complete; hosted cross-platform runs and publication pending)
 
 ### Evidence-based and state-dependent naming
 

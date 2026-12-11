@@ -53,3 +53,20 @@ scanner at a separate clean checkout pinned to the commit above:
 The same source scan can be exported using `--format sarif`. Report
 generation with findings exits 1. Keep results from other revisions
 separate from this checkpoint.
+
+## Disposable end-to-end workflow demonstration
+
+In a separate clone of the pinned upstream revision, a deliberately seeded
+CBPUT validation fixture supplied a symbol-only Gradio button with one
+unambiguous supported effect: hide a panel whose explicit label is
+“Details.” This fixture is not upstream application code and does not
+resolve any of the 24 original findings.
+
+The CLI proposed “Hide Details.” After exact-name approval it exported
+a Git patch, then verified and applied it to a new disposable source copy
+after exact-hash approval. The reviewed patch was also applied to the
+seeded file in the separate clone after Git's application check. The
+edited bytes matched both copies, and the ordinary strict scan went
+from 25 to 24 findings across 136 files. All 24 original upstream
+observations were identical; only the seeded finding disappeared. The
+pinned audit checkout and all tracked upstream files stayed unchanged.
