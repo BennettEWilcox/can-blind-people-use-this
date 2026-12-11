@@ -6,6 +6,8 @@ from cbput.project_snapshot import capture_project
 from cbput.source_edits import preview_edits
 from cbput.correction_eligibility import eligible_label_node
 from cbput.analyzers.imports import ProjectImports
+from cbput.analyzers.callback_behavior import investigate_control
+from cbput.name_recommendation import recommend_name
 from cbput.correction_generator import generate_label_correction
 from cbput.project_analysis import analyze_snapshot
 from cbput.remediation import RemediationProposal
@@ -55,3 +57,44 @@ def generate_project_correction(analysis, selected, approved_name):
         return proposal
     except (OSError, SourceEditError, SyntaxError, UnicodeError, LookupError, ValueError) as error:
         return manual(f"Project correction validation failed: {error}")
+
+
+def generate_recommended_project_correction(analysis, selected, *, approved_name=None):
+    """Bridge a reproduced source recommendation to the existing preview gate."""
+
+    def manual(reason, name=""):
+        return RemediationProposal(
+            finding=selected.finding,
+            strategy="manual_review",
+            confidence="low",
+            disposition="manual_review",
+            rationale=reason,
+            proposed_name=name,
+        )
+
+    snapshot = analysis.snapshot
+    if selected not in analysis.findings:
+        return manual("Finding is not part of the project analysis.")
+    try:
+        if capture_project(snapshot.root) != snapshot:
+            return manual("Project source snapshot is stale.")
+        if analyze_snapshot(snapshot).findings != analysis.findings:
+            return manual("Project analysis could not be independently reproduced.")
+        trees = {snapshot.root / source.file: ast.parse(source.content, filename=source.file)
+                 for source in snapshot.sources}
+        path = snapshot.root / selected.finding.file
+        imports = ProjectImports(snapshot.root, trees)
+        tree = trees[path]
+        behavior = investigate_control(tree, selected.finding, imports.framework_bindings(path, tree))
+        if behavior is None:
+            return manual("Control behavior could not be established.")
+        recommendation = recommend_name(behavior)
+        if recommendation.disposition != "recommend" or recommendation.name is None:
+            return manual(recommendation.reason)
+        if capture_project(snapshot.root) != snapshot:
+            return manual("Project source changed during recommendation.")
+        if approved_name != recommendation.name:
+            return manual("Explicit approval of the current recommendation is required.", recommendation.name)
+        return generate_project_correction(analysis, selected, approved_name)
+    except (OSError, SourceEditError, SyntaxError, UnicodeError, LookupError, ValueError) as error:
+        return manual(f"Recommendation could not be reproduced: {error}")

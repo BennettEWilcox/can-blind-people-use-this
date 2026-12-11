@@ -170,3 +170,12 @@ is available. System Chrome and the signed Chrome for Testing Headless
 Shell both terminated before creating a browser context with the sandbox
 enabled. The stock frozen app launcher was left off. No browser, axe-core,
 or manual screen reader results are claimed for the five controls.
+
+## Source recommendation to correction preview
+
+The internal project API reproduces a source-backed naming recommendation
+against the current snapshot. It returns a recommendation for review
+without executable edits until the caller explicitly supplies that exact
+name. On approval, it invokes the existing eligibility, fingerprint, and
+differential rescan checks. Even a resulting patch candidate remains a
+source preview. No changes are applied and no runtime result is inferred.
