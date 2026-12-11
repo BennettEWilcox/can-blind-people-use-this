@@ -331,3 +331,12 @@ runtime run to its source fingerprint, caller and expression, bounded
 template rendering, forwarding target and callback location. Uniqueness,
 event count and observed outcome are run-specific observations. They do
 not resolve other runtime states or grant correction eligibility.
+
+### Roadmap and research checkpoint
+
+The [roadmap research checkpoint](docs/roadmap-research-checkpoint.md)
+records the pre-1.0 release convention, web and screen reader scope,
+public adoption evidence, and automation and licensing questions.
+The proposed frozen-dialog path starts with a bounded state assignment
+and renderer trace, then requires independent before-and-after evidence.
+This checkpoint adds no runtime tooling or correction behavior.

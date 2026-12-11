@@ -2,6 +2,17 @@
 
 This roadmap describes intended development directions, not commitments to specific release dates.
 
+## Pre-1.0 versioning
+
+Use `0.N.P` for published package versions and `v0.N.P` for release tags.
+`0.N` identifies a roadmap milestone. Start it at `0.N.0` and increment
+`P` for subsequent validated capability or maintenance releases within that
+milestone. For example, `0.3.1` may add a documented capability within
+the v0.3.x scope. Release notes identify capability changes, fixes, and any
+compatibility impact. Use Python prerelease notation such as `0.2.0rc1`
+for release candidates. Release-specific acceptance gates still apply.
+Version metadata is changed during release preparation.
+
 ## Version 0.1: Core command-line analyzer (published)
 
 - Framework-aware Gradio analysis.
@@ -14,7 +25,7 @@ This roadmap describes intended development directions, not commitments to speci
 ## Version 0.2: Contextual remediation and independent validation
 
 1. Establish development baseline. (Complete)
-2. Investigate remaining real-world findings. (Source investigation complete for the frozen and audited revisions; independent runtime triage pending)
+2. Investigate remaining real-world findings. (Source investigation complete for the frozen and audited revisions; supervised frozen triage complete for the documented cases)
 3. Establish structured remediation architecture. (Complete for supported source patterns)
 4. Generate contextual source corrections. (Source-backed naming and exact-name approval implemented; app corrections still require sufficient evidence)
 5. Generate reviewable Git patches. (Implemented and demonstrated)
@@ -22,8 +33,8 @@ This roadmap describes intended development directions, not commitments to speci
 7. Verify corrected source through rescanning. (Implemented and demonstrated with disposable source)
 8. Implement differential analysis. (Implemented for the supported static correction workflow)
 9. Implement SARIF and GitHub integration. (Local SARIF export implemented; authorized hosted ingestion pending)
-10. Establish independent runtime accessibility validation. (Supervised runner prepared and desktop offline probe passed; frozen app and VoiceOver checks pending)
-11. Conduct a second ebook2audiobook audit and upstream contribution. (Fresh source audit complete; runtime investigation and authorized contribution pending)
+10. Establish independent runtime accessibility validation. (Frozen Chromium behavior and hand-authored prototype comparisons recorded; generated application correction and VoiceOver checks pending)
+11. Conduct a second ebook2audiobook audit and upstream contribution. (Fresh source audit complete; independent validation of upstream corrections and authorized contribution pending)
 12. Complete release validation, documentation and publication. (Local packaging and strict validation complete; hosted cross-platform runs and publication pending)
 
 ### Evidence-based and state-dependent naming
@@ -58,14 +69,19 @@ dynamic state, and local operation. Verify actual capabilities and use the findi
 and roadmap priorities. Revisit the assessment before v0.3 framework expansion
 and before v0.9 commercial readiness.
 
-## Version 0.3: General web accessibility expansion
+## Version 0.3.x: General web accessibility expansion
 
-- HTML accessible naming and ARIA analysis.
-- JavaScript and TypeScript component analysis.
-- React and other widely adopted web frameworks.
-- Runtime-to-source correlation.
-- Accessible forms, tables and action controls.
-- Extensible framework-specific analysis architecture.
+- Dedicated support covers HTML, CSS, ARIA, JavaScript, TypeScript, React,
+  Next.js, and Angular. Preserve existing capabilities and defer dedicated
+  adapters for other frameworks.
+- Continue generalized browser assessment of rendered pages regardless
+  of their originating framework. Document limitations in source
+  correlation and correction coverage for deferred frameworks.
+- Assess accessible names, forms, tables and action controls.
+- Correlate browser findings with supported source patterns.
+
+See the [research checkpoint](docs/roadmap-research-checkpoint.md#technology-adoption-evidence)
+for adoption figures, question denominators, and limitations.
 
 ## Version 0.4: Accessibility conformance assessment
 
@@ -91,10 +107,21 @@ and before v0.9 commercial readiness.
 - Contribution preparation and pull-request tracking.
 - Integrated remediation and verification workflows.
 
-## Version 0.7: Assistive technology interoperability
+## Version 0.7.x: Assistive technology interoperability
 
-- Investigate JAWS and JAWS Inspect interoperability.
-- Investigate VoiceOver, NVDA and Narrator evidence integration.
+- Limit primary screen reader integrations to VoiceOver, NVDA, and JAWS.
+- Treat Freedom Scientific Fusion as supplemental JAWS compatibility testing.
+  Evaluate JAWS Inspect as an optional evidence tool.
+- Hands-on screen reader testing is currently available on macOS with
+  VoiceOver only. Vendor documentation informs planning for Windows.
+- An earlier, optional VoiceOver automation pilot may be evaluated separately
+  after its permissions and setup are approved. Continue manual verification
+  of screen reader experience.
+
+See the [research checkpoint](docs/roadmap-research-checkpoint.md#assistive-technology-automation)
+for tool and environment prerequisites.
+
+Additional objectives include:
 - Support vendor-neutral accessibility evidence formats.
 - Analyze dynamic accessible names and interface states.
 - Investigate native desktop accessibility assessment using macOS
