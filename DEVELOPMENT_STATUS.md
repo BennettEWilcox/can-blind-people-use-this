@@ -212,5 +212,8 @@ fixture, and VoiceOver prerequisites for the later Mac mini run.
 SafariDriver and native Safari 27.2 are present. No automation setting
 was enabled and no native session was started. The offline probe and
 surrogate support the pinned Playwright WebKit engine as a separate
-alternative. The WebKit executable is unavailable locally. These
-alternatives do not close any runtime or VoiceOver verification gate.
+alternative. The pinned WebKit 2388 binary was provisioned in isolated
+scratch storage and signature checks passed. The offline probe aborted
+before creating a context. No WebKit browser assertions, axe-core scans,
+or VoiceOver checks ran. These alternatives leave runtime verification
+gates open.

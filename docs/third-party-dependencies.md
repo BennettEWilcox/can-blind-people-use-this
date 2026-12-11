@@ -38,8 +38,11 @@ scratch inputs. FFmpeg was neither required nor downloaded.
 Native Safari 27.2 and its bundled SafariDriver are system tools. No
 additional WebDriver client was installed. Optional Playwright WebKit is
 pinned to the browser manifest for Playwright 1.65.2 (build 2388 on
-macOS 26 arm64). That browser is not installed. Review the exact binary
-notices before provisioning or redistribution. WebKit upstream includes
-LGPL- and BSD-licensed code, and the Playwright installer preview also
-listed a separate FFmpeg binary which was not provisioned.
+macOS 26 arm64). The official archive was provisioned only in an isolated
+scratch cache for local testing. Its Playwright.app and key XPC components
+passed signature verification. WebKit upstream includes LGPL- and
+BSD-licensed code. The archive includes notices for bundled components;
+retain them and review the applicable obligations before any redistribution.
+The separate FFmpeg component was not fetched. The archive and extracted
+binaries are outside the CBPUT source and distributions.
 [WebKit licensing](https://webkit.org/licensing-webkit/)

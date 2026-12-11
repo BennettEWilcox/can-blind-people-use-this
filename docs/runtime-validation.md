@@ -134,7 +134,8 @@ as separate observations.
 · [Enablement](https://developer.apple.com/documentation/safari-developer-tools/macos-enabling-webdriver)
 
 Playwright 1.65.2 pins WebKit 27.2 build 2388 for this platform. The
-binary is absent. Playwright WebKit is a patched browser build that can
+official macOS arm64 archive was installed separately from CBPUT.
+Playwright WebKit is a patched browser build that can
 reuse the Playwright probe and surrogate; successful WebKit evidence does
 not establish native Safari or VoiceOver behavior.
 [Playwright browser support](https://playwright.dev/docs/browsers#webkit)
@@ -148,3 +149,24 @@ Run the surrogate with the same environment variables and replace
 `probe.mjs` with `surrogate.mjs`. The runners leave security defaults
 intact. Use the strict suite and both original frozen benchmarks for
 source verification independently of browser availability.
+
+### Pinned WebKit launch attempt
+
+The [pinned WebKit 2388 archive](https://cdn.playwright.dev/dbazure/download/playwright/builds/webkit/2388/webkit-mac-26-arm64.zip)
+was fetched over HTTPS. Its observed SHA-256 was
+d3cc730027105a014d0cbf53925bd7eababbdf8dbccbb4a3a1713c5f631dbcaf.
+The archive was extracted as `webkit-2388` under the isolated
+`PLAYWRIGHT_BROWSERS_PATH`. Preserve the package's included notices and
+repeat signature verification on Playwright.app and the Networking,
+WebContent, and GPU XPC components before using it. No FFmpeg binary was
+downloaded.
+
+The offline Playwright probe could resolve and start the WebKit launcher,
+but the bundled Playwright process aborted before creating a context.
+The debug log reported Abort trap 6 and launcher exit code 134. This
+establishes a startup blocker in the current environment. It does not
+establish that the WebKit abort had the same cause as Chromium's explicit
+Mach-port denial. No surrogate page, axe-core scan, or frozen control was
+exercised through WebKit. Repeat the offline probe under the supervised
+desktop account before attempting the contained app run. Native Safari
+automation settings and VoiceOver testing remain deferred.
