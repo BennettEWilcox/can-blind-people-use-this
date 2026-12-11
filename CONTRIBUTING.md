@@ -77,8 +77,10 @@ manual accessibility verification.
 
 ## Licensing
 
-CBPUT v0.2.0 uses [AGPL-3.0-only](LICENSE). Existing MIT grants for
-previous releases and revisions remain in effect.
+CBPUT Core v0.2.0 and the planned CBPUT Spatial component use
+[AGPL-3.0-only](LICENSE) for public distribution. Existing MIT grants
+for previous releases and revisions remain in effect. See the README
+for the Spatial-only alternative licensing notice.
 
 You can file issues, provide accessibility observations, and discuss
 ideas. Acceptance of external contributions that require commercial

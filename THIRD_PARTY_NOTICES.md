@@ -1,6 +1,8 @@
 # CBPUT v0.2.0 notices
 
-CBPUT v0.2.0 is licensed under AGPL-3.0-only. See [LICENSE](LICENSE).
+The CBPUT v0.2.0 distribution contains CBPUT Core and is licensed under
+AGPL-3.0-only. See [LICENSE](LICENSE). The alternative licensing notice
+in the README applies only to the planned CBPUT Spatial component.
 Existing MIT grants for earlier revisions and releases remain in effect.
 The original copyright and permission notice is in
 [MIT-legacy.txt](LICENSES/MIT-legacy.txt).

@@ -343,12 +343,14 @@ This checkpoint adds no runtime tooling or correction behavior.
 
 ### Local v0.2.0 licensing transition
 
-The v0.2.0 source and package metadata use AGPL-3.0-only. Existing
-MIT grants and attribution remain in effect for earlier revisions and
-releases. Alternative commercial licensing may be available under a
-separate written agreement. The public notice grants no additional
-rights. Execution of commercial agreements and acceptance of external
-contributions requiring commercial relicensing rights are deferred.
+The v0.2.0 source and package metadata use AGPL-3.0-only for CBPUT
+Core. Existing MIT grants and attribution remain in effect for earlier
+revisions and releases. The planned CBPUT Spatial component uses
+AGPL-3.0-only for public distribution. Alternative commercial licensing
+is available for Spatial only, subject to a separate written agreement.
+The public notice grants no additional rights. Commercial agreements
+and acceptance of external contributions requiring commercial
+relicensing rights remain deferred.
 Public pushes and publication remain on hold pending approval.
 
 ### Coordinated correction transaction staging

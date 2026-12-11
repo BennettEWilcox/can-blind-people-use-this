@@ -90,8 +90,11 @@ class DistributionLicenseTests(unittest.TestCase):
 
     def test_public_commercial_notice_grants_no_rights(self):
         readme = (ROOT / "README.md").read_text(encoding="utf-8")
-        self.assertIn("subject to a separate written agreement", readme)
-        self.assertIn("This notice grants no additional rights.", readme)
+        self.assertIn("CBPUT Core v0.2.0 is licensed under the", readme)
+        notice, = [line for line in readme.splitlines() if "Alternative commercial licensing" in line]
+        self.assertIn("Alternative commercial licensing for CBPUT Spatial is available subject to a separate written agreement.", notice)
+        self.assertIn("This notice grants no additional rights.", notice)
+        self.assertIn("does not waive obligations for use or distribution of Core", notice)
         self.assertIn("LICENSES/MIT-legacy.txt", readme)
 
 

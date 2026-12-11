@@ -266,9 +266,9 @@ Bennett E. Wilcox
 
 ## License
 
-CBPUT v0.2.0 is licensed under the [GNU Affero General Public License, version 3 only](LICENSE) (AGPL-3.0-only).
+CBPUT Core v0.2.0 is licensed under the [GNU Affero General Public License, version 3 only](LICENSE) (AGPL-3.0-only). The current Python package ships Core.
 
-Alternative commercial licensing may be available subject to a separate written agreement. This notice grants no additional rights.
+CBPUT Spatial is a planned component for hitbox assessment, correction, and spatial validation. Its public license is AGPL-3.0-only. Alternative commercial licensing for CBPUT Spatial is available subject to a separate written agreement. This notice grants no additional rights. A Spatial agreement does not waive obligations for use or distribution of Core under the AGPL.
 
 The MIT permissions already granted for earlier releases and revisions remain in effect. See the [historical MIT notice](LICENSES/MIT-legacy.txt) and [third-party notices](THIRD_PARTY_NOTICES.md).
 

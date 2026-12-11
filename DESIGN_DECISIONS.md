@@ -65,3 +65,31 @@ Gradio 6.32.0 fixture verified one queued backend event per Enter or Space
 activation, proxy exclusion from Chromium's accessibility tree and focus return.
 Verify visual parity, corrected application behavior, and screen reader
 experience independently before treating an application correction as eligible.
+
+### Proposed Core and Spatial boundary
+
+Core retains accessible-label detection, functional naming, label
+correction, and shared source analysis, evidence, edit transactions,
+approval, and reporting. A label correction can use pointer or focus
+observations as safeguards without taking ownership of hitbox remediation.
+
+Spatial would own specialized hitbox analysis, spatial correction
+proposals, and spatial validation. Its evidence distinguishes browser
+hit testing and actual pointer activation from screen reader recognition
+across a target. A spatial change must preserve accessible names, roles,
+and behavior unless those changes are independently authorized.
+
+Evaluate a versioned interchange for scoped fixtures, findings, proposed
+edits, and validation results. An independently runnable Spatial
+implementation should be able to consume that interchange without loading
+Core internals. Pin schema versions, source and runtime identities, and
+evidence provenance. Leave approval and application of edits with the
+receiving workflow. Process boundaries and interchange are engineering
+choices. The applicable licenses depend on the material and how it is
+combined and distributed.
+
+Begin with ownership and dependency inventories and a synthetic contract
+fixture. Verify that existing Core entry points and validation continue
+to work without Spatial. Review the interface and distribution boundaries
+before moving implementation or creating a separate package. The existing
+v0.2 release acceptance criteria continue to apply.
