@@ -189,3 +189,15 @@ An independent disposable verifier now requires the exact patch hash,
 reproduces the proposal, checks Git application, checks every source hash,
 and runs an ordinary before-and-after scan. External application remains
 separately gated. Actual runtime verification is still blocked.
+
+## Upstream audit and release checkpoint
+
+The fresh upstream source audit at 18ad1320181bb8d46f5a430212332d860f002397
+analyzed 135 Python files, with 24 unresolved source findings and no scan
+errors. Existing upstream JavaScript naming evidence requires rendered
+verification. No upstream name or source edit was generated.
+See the [audit](docs/upstream-audit.md) and
+[v0.2 release checkpoint](docs/v0.2-release-checkpoint.md). Local validation
+stands at 432 strict tests and both original frozen benchmarks. Runtime and
+manual screen reader work, cross-platform testing, and upstream acceptance
+steps remain open.
