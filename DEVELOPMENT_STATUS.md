@@ -278,3 +278,18 @@ least-privilege upload activation, and hosted result checks. No workflow
 was activated. The source archive and wheel were rebuilt and checked
 offline with the existing build backend and scanner dependencies. The
 browser and hosted integration steps remain separate approval gates.
+
+## Dialog proxy detection follow-up
+
+Source review now identifies non-semantic forwarding markup, multiple
+forwarding sites and repeated literal element IDs. These findings support
+human review. They do not establish runtime identity or authorize automatic
+changes.
+
+Supervised Chromium on the frozen application verified pointer behavior for
+Block Reset, Deletion Cancel and Confirm, and Override Cancel. Override
+Confirm reached the editor in block-preview mode. Audio resumption and
+VoiceOver remain outstanding. A separate synthetic Gradio fixture verified
+that inert internal proxies did not appear in Chromium's accessibility tree
+or accept focus, while the visible buttons forwarded one backend event each
+and focus returned to the opener.

@@ -50,3 +50,18 @@ for the proposed workflow and evaluation plan.
 - Independently validate rendered names, roles, states, and relationships, keyboard and focus behavior, dynamic state, and functional regressions. Investigate optional, vendor-neutral integrations with Playwright, axe-core, and assistive technology. Include manual screen reader evaluation and plan appropriate assessment of CBPUT’s future GUI.
 
 See [development status](DEVELOPMENT_STATUS.md) for the provisional sequence, the [roadmap](ROADMAP.md) for product direction, and [known limitations](KNOWN_LIMITATIONS.md) for verification gaps.
+
+### Dialog forwarding review evidence
+
+A literal or templated click-forwarding relationship can identify markup for review.
+The analyzer records when a forwarding div or span has no native button semantics
+or explicit keyboard focus. It also reports multiple source matches and repeated
+literal element IDs. These observations do not establish which elements coexist at
+runtime, which element owns the accessible name, or whether a correction is safe.
+
+For a verified visible action and internal click proxy, a native button with an
+action-specific name and an inert proxy is a candidate design. A synthetic
+Gradio 6.32.0 fixture verified one queued backend event per Enter or Space
+activation, proxy exclusion from Chromium's accessibility tree and focus return.
+Verify visual parity, corrected application behavior, and screen reader
+experience independently before treating an application correction as eligible.

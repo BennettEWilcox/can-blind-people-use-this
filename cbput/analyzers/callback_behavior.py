@@ -5,7 +5,7 @@ from dataclasses import dataclass, replace
 
 from cbput.analyzers.callback_effects import BodyEffect, trace_callback_body
 from cbput.analyzers.context import ContextBindings, event_calls
-from cbput.analyzers.modal_proxy import ProxyRelationship, click_forwarding
+from cbput.analyzers.modal_proxy import ProxyRelationship, click_forwarding, duplicate_element_id
 from cbput.analyzers.remediation_context import ControlContext, collect_control_context
 
 
@@ -325,6 +325,11 @@ def investigate_control(tree, finding, imported_bindings=None):
     relationships = list(click_forwarding(tree, bindings, context.element_id))
     if relationships:
         indicators.append("Source HTML can forward a click to this event control. Rendered identity is unresolved.")
+        if len(relationships) > 1:
+            indicators.append("Multiple source forwarding sites match this ID. Verify which sites coexist and activate it.")
+        if duplicate_element_id(tree, context.element_id):
+            indicators.append("Multiple source declarations use this element ID. The runtime target may be ambiguous.")
+        indicators.extend(f"Line {link.line}: {link.markup_note}" for link in relationships if link.markup_note)
     for callback in context.callbacks:
         matches = [(event, keywords, definition) for event, keywords, definition in events
                    if control is not None and bindings.identity(event.func.value) is control

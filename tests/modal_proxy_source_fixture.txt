@@ -1,0 +1,21 @@
+"""Synthetic source fixture for a visible dialog forwarding to internal actions."""
+import gradio as gr
+
+with gr.Blocks() as app:
+    dialog = gr.HTML("""
+        <div class="actions">
+          <div class="action cancel" onclick="document.querySelector('#archive_cancel').click()">✖</div>
+          <div class="action confirm" onclick="document.querySelector('#archive_confirm').click()">✔</div>
+        </div>
+    """)
+    cancel = gr.Button("←", elem_id="archive_cancel", elem_classes=["behind-dialog"])
+    confirm = gr.Button("→", elem_id="archive_confirm", elem_classes=["behind-dialog"])
+
+    def archive(mode=None):
+        if mode is None:
+            return gr.update(visible=False)
+        return gr.update(value="Archive requested", visible=False)
+
+    mode = gr.State("archive")
+    cancel.click(archive, outputs=dialog)
+    confirm.click(archive, inputs=mode, outputs=dialog)

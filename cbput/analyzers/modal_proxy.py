@@ -13,6 +13,7 @@ class ProxyRelationship:
     expression: str
     target: str
     certainty: str
+    markup_note: str = ""
 
 
 # A deliberately narrow recognizer for a single click forwarded by ID.
@@ -31,7 +32,11 @@ class _ClickMarkup(HTMLParser):
     def handle_starttag(self, tag, attrs):
         handlers = [value for name, value in attrs if name == "onclick"]
         if len(handlers) == 1 and handlers[0]:
-            self.handlers.append((self.getpos()[0], tag, handlers[0]))
+            names = {name for name, _ in attrs}
+            note = ""
+            if tag in {"div", "span"} and names.isdisjoint({"role", "tabindex", "contenteditable"}):
+                note = "Forwarding markup has no native button semantics or explicit keyboard focus."
+            self.handlers.append((self.getpos()[0], tag, handlers[0], note))
 
 
 def _template(node, bindings, *, resolve_names=False):
@@ -93,7 +98,7 @@ def click_forwarding(tree, bindings, element_id):
             markup.close()
         except (ValueError, AssertionError):
             continue
-        for line, tag, handler in markup.handlers:
+        for line, tag, handler, note in markup.handlers:
             match = _FORWARD.fullmatch(handler)
             if match is None:
                 continue
@@ -104,6 +109,17 @@ def click_forwarding(tree, bindings, element_id):
                 certainty = "conditional template match" if dynamic else "literal source match"
                 results.append(ProxyRelationship(
                     "click forwarding", node.lineno + line - 1,
-                    f"{tag} onclick via {method}({expression})", element_id, certainty,
+                    f"{tag} onclick via {method}({expression})", element_id, certainty, note,
                 ))
     return tuple(dict.fromkeys(results))
+
+
+def duplicate_element_id(tree, element_id):
+    """Find repeated literal element IDs without assuming they coexist at runtime."""
+    return sum(
+        isinstance(node, ast.keyword)
+        and node.arg == "elem_id"
+        and isinstance(node.value, ast.Constant)
+        and node.value.value == element_id
+        for node in ast.walk(tree)
+    ) > 1
