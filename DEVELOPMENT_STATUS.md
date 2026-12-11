@@ -293,3 +293,21 @@ VoiceOver remain outstanding. A separate synthetic Gradio fixture verified
 that inert internal proxies did not appear in Chromium's accessibility tree
 or accept focus, while the visible buttons forwarded one backend event each
 and focus returned to the opener.
+
+### Review-only dialog template specialization
+
+The generator derives literal markup from the source. It can specialize a
+private, single-parameter template with directly traceable literal callers,
+simple equality branches, and a bounded interpolated fallback. The selected
+context must map to one forwarding action and source-backed callback, with
+independent outcome evidence. The guarded edit preserves the existing
+template for other contexts. Unknown arguments, aliases, repeated selected
+callers and conflicting evidence require review. The capability produces
+source edits for review outside automatic correction application.
+
+The frozen application's modal template is nested and reached through
+additional functions and external status mappings. The bounded resolver
+abstains for those controls. The separate, hand-authored prototype remains
+the source of corrected browser evidence. At the tested viewport its three
+button crops and sampled browser pointer hits matched the originals.
+VoiceOver recognition and full Override Confirm resumption remain pending.

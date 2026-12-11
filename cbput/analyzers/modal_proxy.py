@@ -63,7 +63,20 @@ def _template(node, bindings, *, resolve_names=False):
 def _selector_pattern(selector, slots, bindings):
     marker = _HOLE.fullmatch(selector)
     if marker is None:
-        return re.escape(selector), False, selector
+        embedded = list(_HOLE.finditer(selector))
+        if not embedded:
+            return re.escape(selector), False, selector
+        if len(embedded) != 1:
+            return None, False, selector
+        slot, = embedded
+        index = int(slot[1]) if len(slot[1]) < 8 else len(slots)
+        if index >= len(slots) or not isinstance(slots[index], ast.Name):
+            return None, False, selector
+        prefix, suffix = selector[:slot.start()], selector[slot.end():]
+        if not prefix or not suffix:
+            return None, False, selector
+        pattern = re.escape(prefix) + r"[A-Za-z0-9_-]+" + re.escape(suffix)
+        return pattern, True, ast.unparse(slots[index])
     index = int(marker[1]) if len(marker[1]) < 8 else len(slots)
     if index >= len(slots):
         return None, False, ""

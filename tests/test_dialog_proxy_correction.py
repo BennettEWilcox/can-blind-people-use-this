@@ -1,0 +1,106 @@
+import ast
+from dataclasses import replace
+from hashlib import sha256
+from pathlib import Path
+import unittest
+
+from cbput.analyzers.python import analyze_python
+from cbput.dialog_proxy_correction import VerifiedDialogForward, propose_dialog_button
+from cbput.source_edits import preview_edits
+
+
+class DialogProxyCorrectionTests(unittest.TestCase):
+    def setUp(self):
+        self.source = Path(__file__).with_name("modal_proxy_source_fixture.txt").read_bytes()
+        self.evidence = VerifiedDialogForward(
+            sha256(self.source).hexdigest(), "archive_cancel", 7, 1, 1, 1, True
+        )
+
+    def propose(self, source, evidence, name="Cancel archive"):
+        finding = analyze_python(ast.parse(source), Path("app.py"))[0]
+        return propose_dialog_button(source, finding, evidence, approved_name=name)
+
+    def test_generates_a_review_edit_preserving_exact_forwarding(self):
+        result = self.propose(self.source, self.evidence)
+        self.assertIsNotNone(result.edit, result.reason)
+        updated = preview_edits(self.source, (result.edit,), file="app.py").decode()
+        self.assertIn('<button type="button" aria-label="Cancel archive"', updated)
+        self.assertIn("""onclick="document.querySelector('#archive_cancel').click()" """.strip(), updated)
+        self.assertIn('<span aria-hidden="true">✖</span></button>', updated)
+        self.assertIn("""<div class="action confirm" """.strip(), updated)
+
+    def test_withholds_stale_or_incomplete_behavior_evidence(self):
+        for evidence in (replace(self.evidence, matching_targets=2),
+                         replace(self.evidence, matching_actions=2),
+                         replace(self.evidence, observed_events=2),
+                         replace(self.evidence, intended_outcome_verified=False),
+                         replace(self.evidence, source_sha256="0" * 64)):
+            with self.subTest(evidence=evidence):
+                self.assertIsNone(self.propose(self.source, evidence).edit)
+
+    def test_rejects_duplicate_source_targets(self):
+        changed = self.source.replace(b'elem_id="archive_confirm"', b'elem_id="archive_cancel"')
+        evidence = replace(self.evidence, source_sha256=sha256(changed).hexdigest())
+        self.assertIsNone(self.propose(changed, evidence).edit)
+
+    def test_withholds_a_dynamic_template_even_with_runtime_counts(self):
+        changed = self.source.replace(
+            b'dialog = gr.HTML', b"selector = f'#archive_{mode}_cancel'\n    dialog = gr.HTML",
+        ).replace(b'gr.HTML("""', b'gr.HTML(f"""').replace(
+            b"querySelector('#archive_cancel')", b"querySelector('{selector}')",
+        ).replace(b'elem_id="archive_cancel"', b'elem_id="archive_example_cancel"')
+        evidence = replace(self.evidence, source_sha256=sha256(changed).hexdigest(),
+                           target="archive_example_cancel", source_line=8)
+        result = self.propose(changed, evidence)
+        self.assertIsNone(result.edit)
+        self.assertIn("callers or the verified context", result.reason)
+
+
+class SharedDialogCorrectionTests(unittest.TestCase):
+    propose = DialogProxyCorrectionTests.propose
+
+    def setUp(self):
+        self.source = Path(__file__).with_name("dialog_template_fixture.txt").read_bytes()
+        self.evidence = VerifiedDialogForward(
+            sha256(self.source).hexdigest(), "event_archive_dismiss", 9, 1, 1, 1, True, "archive"
+        )
+
+    def test_generates_only_for_verified_context_and_preserves_other_instances(self):
+        result = self.propose(self.source, self.evidence)
+        self.assertIsNotNone(result.edit, result.reason)
+        updated = preview_edits(self.source, (result.edit,), file="app.py")
+        # Execute only the closed, synthetic template function, never target app code.
+        def renders(source):
+            definition = next(node for node in ast.parse(source).body if isinstance(node, ast.FunctionDef))
+            namespace = {}
+            exec(compile(ast.Module(body=[definition], type_ignores=[]), "fixture", "exec"), namespace)
+            return [namespace["_actions"](key) for key in ("archive", "preview", "help", "other")]
+        before, after = renders(self.source), renders(updated)
+        self.assertEqual(before[1:], after[1:])
+        self.assertIn('<button type="button" aria-label="Cancel archive"', after[0])
+        self.assertIn("'#event_archive_dismiss'", after[0])
+
+    def test_dynamic_caller_blocks_specialization(self):
+        changed = self.source.replace(b'_actions("preview")', b'_actions(dynamic)')
+        evidence = replace(self.evidence, source_sha256=sha256(changed).hexdigest())
+        self.assertIsNone(self.propose(changed, evidence).edit)
+
+    def test_conflicting_context_or_unverified_effect_blocks_specialization(self):
+        for evidence in (replace(self.evidence, template_context="preview"),
+                         replace(self.evidence, intended_outcome_verified=False)):
+            with self.subTest(evidence=evidence):
+                self.assertIsNone(self.propose(self.source, evidence).edit)
+
+    def test_alias_or_repeated_selected_caller_blocks_specialization(self):
+        for suffix in (b"\nalias = _actions\n", b'\nextra = gr.HTML(_actions("archive"))\n'):
+            with self.subTest(suffix=suffix):
+                changed = self.source + suffix
+                evidence = replace(self.evidence, source_sha256=sha256(changed).hexdigest())
+                self.assertIsNone(self.propose(changed, evidence).edit)
+
+    def test_literal_forwarding_inside_function_requires_context_review(self):
+        changed = self.source.replace(b"#event_{context}_dismiss", b"#event_archive_dismiss")
+        evidence = replace(self.evidence, source_sha256=sha256(changed).hexdigest(), template_context=None)
+        result = self.propose(changed, evidence)
+        self.assertIsNone(result.edit)
+        self.assertIn("inside a function", result.reason)

@@ -1,0 +1,28 @@
+import gradio as gr
+
+
+def _actions(context):
+    if context == "help":
+        return '<button type="button" aria-label="Close help">×</button>'
+    return f"""
+    <div class="actions">
+      <div class="dismiss" onclick="document.querySelector('#event_{context}_dismiss').click()">✖</div>
+    </div>
+    """
+
+
+def dismiss_archive():
+    return gr.update(visible=False)
+
+
+def dismiss_preview():
+    return gr.update(visible=False)
+
+
+archive = gr.HTML(_actions("archive"))
+preview = gr.HTML(_actions("preview"))
+help_panel = gr.HTML(_actions("help"))
+archive_proxy = gr.Button("←", elem_id="event_archive_dismiss")
+preview_proxy = gr.Button("←", elem_id="event_preview_dismiss")
+archive_proxy.click(dismiss_archive, outputs=archive)
+preview_proxy.click(dismiss_preview, outputs=preview)
