@@ -85,3 +85,21 @@ partial pages and intentionally empty source text. It does not establish
 how Gradio will carry and validate a render-time ID before applying an
 asynchronous callback result. Resolve that integration in a later scoped
 correction.
+
+## Current upstream and contribution status
+
+A read-only check of upstream main at
+`18ad1320181bb8d46f5a430212332d860f002397` on December 11, 2026
+found the same identity mismatch. The callback captures the local slot
+at lines 753–754, while page population uses the global offset at line
+3669. The reset handler at line 3775 still indexes the original list by
+the local slot. This is a source confirmation for upstream main. The
+browser evidence applies to the frozen revision.
+
+No correction has been implemented. Prepare an upstream contribution
+from a fresh dedicated checkout, implement the stable-ID reset guard,
+and demonstrate that the regression fails before and passes after the
+patch. Verify correct persistence and unaffected blocks through browser
+reset, preview close and reload. Keep accessibility naming work separate.
+Review upstream contribution requirements and obtain separate approval
+before publishing a branch or opening a pull request.

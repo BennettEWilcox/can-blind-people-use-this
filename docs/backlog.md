@@ -16,8 +16,11 @@ dialog buttons and keyboard reachability. Reproduce the scroll overlap
 separately, keeping the adequate sampled hover recognition as a
 preservation requirement. Address the browser-confirmed Block Reset
 [data-integrity defect](frozen-block-reset-integrity.md) before proposing
-a name change. Establish the exact Upload Remove accessibility node and
-its actionable owner. Use the existing containment profile.
+a name change. The Upload Remove follow-up was inconclusive because
+Chrome's point lookup returned no node. Earlier evidence exposed a named
+Clear button with an unnamed image descendant and verified the change
+callback. Preserve those findings and defer the settled pointer trace.
+Use the existing containment profile.
 See the [frozen accessibility triage](frozen-accessibility-triage.md).
 
 ## Priority 2 — Resolve the shared Deletion Cancel source relationship
