@@ -234,9 +234,14 @@ unchanged cancel cases from changed confirm cases and preserve a neighbor.
 Keep recipe text free of personal data and credentials.
 
 From a supervised Mac desktop Terminal, using the preserved toolchain and
-signed Headless Shell executable that passed the offline probe:
+installed desktop Chrome:
 
-    node benchmarks/runtime-tools/frozen.mjs /path/to/toolchain /path/to/recipe.json /path/to/new-runtime-report.json /path/to/chrome-headless-shell
+    node benchmarks/runtime-tools/frozen.mjs /path/to/toolchain /path/to/recipe.json /path/to/new-runtime-report.json
+
+The supervised suite requires a visible browser window for fixture setup.
+Headless Shell is for the offline probe only. Record the actual desktop
+browser version in the result. The runner also accepts a headed Chromium
+executable as its fourth argument. Keep browser security enabled.
 
 The runner uses a visible browser so the operator can set up each case in
 a fresh context. Each case first asks for readiness, verifies preconditions,

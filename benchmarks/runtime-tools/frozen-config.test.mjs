@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
 import test from 'node:test';
-import { assertListener, scenarioIds, validateConfig } from './frozen-config.mjs';
+import { assertHeadedBinary, assertListener, scenarioIds, validateConfig } from './frozen-config.mjs';
 
 const example = JSON.parse(await readFile(new URL('./frozen.example.json', import.meta.url), 'utf8'));
 function recipe() {
@@ -49,4 +49,11 @@ test('only the exact IPv4 loopback listener is accepted', () => {
     'n127.0.0.1:7860\nn*:7861']) {
     assert.throws(() => assertListener(listeners, '7860'), /exactly the configured/);
   }
+});
+
+
+test('supervised app runs reject a headless-only binary', () => {
+  assert.throws(() => assertHeadedBinary('/cache/chrome-headless-shell'), /visible browser/);
+  assert.doesNotThrow(() => assertHeadedBinary('/Applications/Google Chrome.app/Contents/MacOS/Google Chrome'));
+  assert.doesNotThrow(() => assertHeadedBinary(undefined));
 });

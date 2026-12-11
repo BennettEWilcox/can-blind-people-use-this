@@ -262,3 +262,8 @@ altering any original upstream observation. Rechecks of AUTOMATIC1111,
 Text Generation WebUI and Fooocus identified no eligible real correction.
 See [independent validation](docs/independent-validation.md) and the
 [upstream audit](docs/upstream-audit.md).
+
+The supervised frozen-app runner rejects an explicit Headless Shell
+binary. Use installed desktop Chrome or the pinned headed WebKit build
+so an operator can set up each fixture in a visible browser. The offline
+probe remains a separate check.

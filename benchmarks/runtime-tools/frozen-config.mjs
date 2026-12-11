@@ -1,4 +1,10 @@
 /** Validate the supervised scenario contract before a browser can be opened. */
+export function assertHeadedBinary(binary) {
+  if (binary && /headless[_-]shell/i.test(binary)) {
+    throw new Error('The supervised app runner needs a visible browser. Use installed Chrome or headed Playwright WebKit.');
+  }
+}
+
 export const frozenRevision = '86fb20825155265411f8314bc85cdf2cf0ad9f10';
 export const frozenSha256 = 'e56049273cbb9c8364375528e1c771f57cda928d45bd667f546008ce5db5a3b8';
 export const scenarioIds = [

@@ -8,12 +8,13 @@ import { createInterface } from 'node:readline/promises';
 import { createRequire } from 'node:module';
 
 import { browserLaunch } from './browser.mjs';
-import { assertListener, frozenRevision, frozenSha256, scenarioIds, validateConfig } from './frozen-config.mjs';
+import { assertHeadedBinary, assertListener, frozenRevision, frozenSha256, scenarioIds, validateConfig } from './frozen-config.mjs';
 
 const [toolchain, recipe, output, binary] = process.argv.slice(2);
 if (!toolchain || !recipe || !output || !process.stdin.isTTY || !process.stdout.isTTY) {
-  throw new Error('Usage (supervised Terminal only): node frozen.mjs TOOLCHAIN RECIPE NEW-REPORT.json [CHROMIUM-BINARY]');
+  throw new Error('Usage (supervised Terminal only): node frozen.mjs TOOLCHAIN RECIPE NEW-REPORT.json [HEADED-CHROMIUM-BINARY]');
 }
+assertHeadedBinary(binary);
 const config = JSON.parse(await readFile(recipe, 'utf8'));
 const url = validateConfig(config);
 const checkout = await realpath(config.checkout);
