@@ -485,3 +485,10 @@ in the shared markup helper. The correction preserves the tag boundary,
 and the regression parses both buttons and verifies their native type,
 accessible names, click forwarding and decorative child attributes.
 Earlier source-only assertions did not establish valid HTML.
+
+Paired dialog review now verifies that both action offsets belong to
+parsed HTML outside comments, inert templates, raw text and unsupported
+contexts. The direct-literal path requires an exact mapping back to source
+bytes. Both direct and shared-template review abstain when active markup
+cannot be established. This source check leaves rendered verification
+and automatic correction eligibility requirements in place.

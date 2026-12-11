@@ -126,6 +126,20 @@ class DialogPairCorrectionTests(unittest.TestCase):
                 self.assertNotEqual(source, self.source)
                 self.assertEqual(propose_dialog_button_pair(source, self.selections(source)).edits, ())
 
+    def test_withholds_pair_in_comment_or_inert_element(self):
+        for opening, closing in (
+            (b"<!--", b"-->"),
+            (b"<template>", b"</template>"),
+            (b"<textarea>", b"</textarea>"),
+            (b"<script>", b"</script>"),
+        ):
+            with self.subTest(opening=opening):
+                source = self.source.replace(
+                    b'        <div class="actions">', b'        ' + opening + b'<div class="actions">',
+                ).replace(b'    """)', b'    ' + closing + b'""")', 1)
+                result = propose_dialog_button_pair(source, self.selections(source))
+                self.assertEqual(result.edits, (), result.reason)
+
     def test_withholds_entire_pair_if_one_action_is_unverified(self):
         first, (finding, evidence, name) = self.selections(self.source)
         self.assertEqual(propose_dialog_button_pair(
@@ -287,4 +301,11 @@ archive_accept.click(dismiss_archive, outputs=archive)
 
     def test_withholds_pair_if_selected_actions_do_not_share_container(self):
         changed = self.source.replace(b'      <div class="accept"', b'    </div><div>\n      <div class="accept"')
+        self.assertFalse(self.proposed(changed).edits)
+
+    def test_withholds_specialized_pair_inside_inert_template(self):
+        start = b'    <div class="actions">'
+        self.assertIn(start, self.source)
+        changed = self.source.replace(start, b'    <template>' + start)
+        changed = changed.replace(b'\n    </div>', b'\n    </div></template>')
         self.assertFalse(self.proposed(changed).edits)

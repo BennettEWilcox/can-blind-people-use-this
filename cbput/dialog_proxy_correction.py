@@ -4,6 +4,7 @@ import ast
 from dataclasses import dataclass
 from hashlib import sha256
 from html import escape
+from html.parser import HTMLParser
 import re
 
 from cbput.analyzers.callback_behavior import investigate_control
@@ -164,9 +165,19 @@ def propose_dialog_button_pair(source, selections, *, imported_bindings=None):
         start = sum(map(len, lines[:literal.lineno - 1])) + literal.col_offset
         end = sum(map(len, lines[:literal.end_lineno - 1])) + literal.end_col_offset
         if start <= first.start and second.end <= end:
-            literals.append(literal)
+            literals.append((literal.value, start, end))
     if len(literals) != 1:
         return withheld("A common literal passed directly to Gradio HTML could not be verified.")
+    (markup, start, end), = literals
+    # Only map the parsed HTML back to source when the literal spelling
+    # contains its complete decoded value directly.
+    encoded = markup.encode("utf-8")
+    segment = source[start:end]
+    offset = segment.find(encoded)
+    if offset < 0 or segment.count(encoded) != 1 or not _active_html_actions(
+        markup, first.start - start - offset, second.start - start - offset
+    ):
+        return withheld("Both actions must occur in active HTML content.")
     for finding, _, _ in selections:
         behavior = investigate_control(tree, finding, imported_bindings)
         callbacks = [item for item in behavior.callbacks if item.event == "click"]
@@ -179,6 +190,51 @@ def _complete_pair_container(markup, first, second):
     return (first[1] <= second[0] and not markup[first[1]:second[0]].strip()
             and re.search(rb'<div(?: class="[A-Za-z0-9_ -]+")?>\s*$', markup[:first[0]])
             and re.match(rb'\s*</div>', markup[second[1]:]))
+
+
+class _ActiveHTMLActions(HTMLParser):
+    inactive = frozenset((
+        "template", "textarea", "script", "style", "noscript", "title", "xmp",
+        "iframe", "noembed", "noframes", "plaintext", "svg", "math", "select",
+    ))
+    void = frozenset("area base br col embed hr img input link meta param source track wbr".split())
+
+    def __init__(self, markup):
+        super().__init__()
+        self.lines = markup.split("\n")
+        self.line_offsets = [0]
+        for line in self.lines[:-1]:
+            self.line_offsets.append(self.line_offsets[-1] + len(line.encode("utf-8")) + 1)
+        self.stack = []
+        self.active_divs = set()
+        self.balanced = True
+
+    def handle_starttag(self, tag, attrs):
+        if tag == "div" and self.inactive.isdisjoint(self.stack):
+            line, column = self.getpos()
+            self.active_divs.add(self.line_offsets[line - 1] + len(self.lines[line - 1][:column].encode("utf-8")))
+        if tag not in self.void:
+            self.stack.append(tag)
+
+    def handle_startendtag(self, tag, attrs):
+        # HTML does not honor a self-closing slash on ordinary elements.
+        self.handle_starttag(tag, attrs)
+
+    def handle_endtag(self, tag):
+        if not self.stack or self.stack[-1] != tag:
+            self.balanced = False
+        else:
+            self.stack.pop()
+
+
+def _active_html_actions(markup, *offsets):
+    parser = _ActiveHTMLActions(markup)
+    try:
+        parser.feed(markup)
+        parser.close()
+    except AssertionError:
+        return False
+    return parser.balanced and not parser.stack and parser.active_divs.issuperset(offsets)
 
 
 def _verify_pair_preview(source, edits):
@@ -214,7 +270,8 @@ def _propose_specialized_pair(source, selections, edits, context):
     def span(match):
         return tuple(len(markup[:index].encode("utf-8")) for index in match.span())
 
-    if not _complete_pair_container(encoded, span(first), span(second)):
+    if not (_complete_pair_container(encoded, span(first), span(second))
+            and _active_html_actions(markup, span(first)[0], span(second)[0])):
         return DialogPairReview((), "The verified template actions do not form a complete literal container.")
     updated = markup
     for match in reversed(matches):
