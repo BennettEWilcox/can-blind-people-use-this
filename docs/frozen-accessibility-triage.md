@@ -148,6 +148,10 @@ can apply the profile. No browser result is inferred from preflight.
 
 ### Functional defect confirmed in source replay
 
+The [separate data-integrity report](frozen-block-reset-integrity.md)
+traces the stable UUID through SQLite save and reload and describes the
+scope of the demonstrated wrong-record write.
+
 With 31 distinct synthetic blocks, the source replay used the actual
 registered Reset lambda and the frozen page navigation, render, reset
 and save functions. The first row of pages 0, 1 and 2 showed Block 0,
@@ -155,7 +159,7 @@ Block 15 and Block 30 respectively. All three Reset invocations returned
 original Block 0 text. Feeding that result to the frozen save function
 wrote it into the current Block 30 state while preserving the stored
 original Block 30 text. This establishes a functional data-mapping defect
-in the isolated source path, with browser reproduction still pending.
+in the isolated source path, with browser reproduction confirmed separately.
 It is distinct from the accessible-name deficiency observed on Block 0.
 
 A small framework-neutral next step is to compare how a paged component
@@ -166,28 +170,45 @@ A naming change cannot resolve the index mismatch.
 
 ### Unverified overlap and Upload Remove identity
 
-The browser probe records intersection points, actionable centers and
-insets, hit-test stacks, actual scroll candidates and computed ancestor
-properties. It compares warning accessibility snapshots before and after
-scrolling. It never activates Override Confirm. The responsible occluding
-element, stacking context, scroll owner, blocked pointer points, and
-accessibility-tree effect remain unknown. The reported visual overlap
-and established keyboard problem remain separate findings.
+Supervised Chromium 159.0.8154.59 and Chrome 158.0.8127.109 ran
+without changing containment. Across viewports of 1200 × 760,
+1440 × 900 and 1024 × 700, the tests sampled 36, 29 and 39 scroll
+positions respectively. The document's HTML element was the scroll
+owner in these runs. The row and warning intersected three times.
+The fixed warning at z-index 9999 stayed above the audiobook row at
+the sampled points. Warning text and glyph accessibility snapshots
+matched before and after scrolling. The pointer samples found no
+obstruction at the tested action centers and insets. Override Confirm
+was never activated.
 
-The version-pinned Gradio File bundle's named row button removes a row
-from state and emits delete followed by change in source replay. A
-separate clear path sets the value to null and emits change followed by
-clear. In the application, the File component's change handler owns the
-subsequent application update. Neither replay shows which rendered node
-VoiceOver announced as “image,” or which event a given pointer location
-would trigger. The browser probe matches the hit-tested DOM node to its
-native button ancestor and Chrome accessibility-tree node and records
-the actual queued callback after one synthetic removal.
+The automated runs did not reproduce the owner-observed obstruction.
+The specific occluding node and stacking relationship in that observed
+state remain unknown. The reported visual overlap and established
+keyboard problem remain separate findings.
 
-These traces leave both generated correction decisions unchanged.
-Block Reset also needs a proven later-page functional correction.
-Upload Remove still needs precise accessibility-name ownership evidence.
-No generated or manual patch was applied.
+Chrome 158.0.8127.109 exposed the single-file upload's native button
+as “Clear” with an independently exposed, unnamed image descendant.
+The upper-right clear icon differs from the “Remove this file” button
+on a multi-file row. The row button is only rendered when there is
+more than one file. The frozen Gradio single-file clear source sets
+the value to null, emits change and clear, and the application has a
+queued handler for change. A browser click removed the synthetic file
+and queued exactly that app handler. The first pointer sample hit a
+transient initialization mask. The browser and owner-led VoiceOver
+evidence both support investigating the separately exposed SVG, while
+the first sample does not identify its settled pointer boundary.
+
+This separates a named actionable owner from a decorative image that
+the browser still exposes. An application-wide button rename or an
+edit to the File constructor would target the wrong layer. Retain
+manual review until a versioned, narrow framework correction can
+preserve the native button, the visual glyph, the single-file clear
+behavior and the separate multi-file row-removal path.
+
+No generated patch was produced. Block Reset naming remains ineligible
+pending correction of the browser-confirmed data-integrity defect.
+Override Confirm remains ineligible pending full audio resumption
+verification.
 
 ## Pre-release sprint retrospective
 
@@ -197,9 +218,9 @@ investigation, candidate assessment and validation. Existing diagnostic
 evidence and the frozen checkout made the initial investigation faster
 than estimated. The sprint continued through the contained browser
 attempt, expanded source replays, probe preparation and validation.
-The remaining browser evidence requires a runner that can apply the
-existing containment profile. Estimates for browser-driven work should
-account for runner availability separately from engineering effort.
+The approved desktop Terminal route applied the existing containment
+profile successfully. Estimates for browser-driven work should account
+for runner availability separately from engineering effort.
 
 Validation passed 478 tests with warnings treated as errors, both
 original frozen benchmarks, and the functional naming benchmark. The

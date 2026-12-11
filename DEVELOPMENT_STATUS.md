@@ -440,3 +440,13 @@ distinguished Gradio's row delete and clear paths. The contained browser
 follow-up stopped before Chromium launch because the host rejected the
 sandbox profile. Release acceptance remains incomplete and existing
 gates remain in force.
+
+The [Block Reset integrity replay](docs/frozen-block-reset-integrity.md)
+extended the page trace through the frozen SQLite save and reload path.
+It verified that a reset result can replace current text under another
+block's stable ID. The stored original and neighboring records were
+preserved. This is a functional defect independent of the observed
+accessible naming problem. The supervised browser follow-up reproduced
+the wrong reset and confirmed the wrong text persisted after preview
+close. Supervised Terminal applied the existing containment profile
+without changes.
