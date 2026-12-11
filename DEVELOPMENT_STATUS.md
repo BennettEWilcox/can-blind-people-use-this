@@ -311,3 +311,13 @@ abstains for those controls. The separate, hand-authored prototype remains
 the source of corrected browser evidence. At the tested viewport its three
 button crops and sampled browser pointer hits matched the originals.
 VoiceOver recognition and full Override Confirm resumption remain pending.
+
+The template argument tracer also follows bounded direct wrapper calls in a
+shared lexical scope, including nested definitions, single-use stable
+string bindings and parameter forwarding. Its source trace records call,
+assignment, parameter and literal locations. Cycles, unsupported branches,
+ambiguous bindings, and exhausted traversal limits cause abstention. A
+generated fixture edit preserved the other rendered contexts byte for byte.
+The fresh frozen checkout still produced no edits. Its mutable session
+lookups and multi-argument rendering calls remain outside the trace, and
+Override Confirm still lacks verified audio resumption.

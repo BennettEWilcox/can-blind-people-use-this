@@ -3,6 +3,8 @@
 import ast
 from dataclasses import dataclass
 
+from cbput.template_arguments import ArgumentStep, trace_template_arguments
+
 
 @dataclass(frozen=True)
 class TemplateInstance:
@@ -10,6 +12,7 @@ class TemplateInstance:
     caller_line: int
     markup: str
     uses_fallback: bool
+    provenance: tuple[ArgumentStep, ...]
 
 
 @dataclass(frozen=True)
@@ -20,13 +23,13 @@ class SharedDialogTemplate:
 
 
 def trace_shared_template(tree, forwarding_line):
-    """Resolve local direct calls to one simple context-dependent HTML return.
+    """Resolve bounded local call paths to a context-dependent HTML return.
 
     Unknown call sites, aliases, complex branches and external entry points are outside
     this closed subset. This trace is source evidence, independent of rendering.
     """
     definitions = [
-        node for node in tree.body
+        node for node in ast.walk(tree)
         if isinstance(node, ast.FunctionDef) and node.name.startswith("_")
         and isinstance(node.body[-1], ast.Return)
         and isinstance(node.body[-1].value, ast.JoinedStr)
@@ -66,35 +69,18 @@ def trace_shared_template(tree, forwarding_line):
         for part in parts
     ):
         return None
-    parents = {child: node for node in ast.walk(tree) for child in ast.iter_child_nodes(node)}
-    # Any same-name binding or string reflection makes the entry points uncertain.
-    for node in ast.walk(tree):
-        if node is definition:
-            continue
-        if (isinstance(node, (ast.FunctionDef, ast.AsyncFunctionDef, ast.ClassDef))
-                and node.name == definition.name
-                or isinstance(node, ast.arg) and node.arg == definition.name
-                or isinstance(node, ast.alias) and (node.asname or node.name.split('.')[0]) == definition.name
-                or isinstance(node, ast.Constant) and node.value == definition.name
-                or isinstance(node, ast.Attribute) and node.attr == definition.name
-                or isinstance(node, (ast.ExceptHandler, ast.MatchAs, ast.MatchStar)) and node.name == definition.name
-                or isinstance(node, ast.MatchMapping) and node.rest == definition.name):
-            return None
+    arguments = trace_template_arguments(tree, definition)
+    if arguments is None:
+        return None
     instances = []
-    for node, parent in parents.items():
-        if not isinstance(node, ast.Name) or node.id != definition.name:
-            continue
-        if (not isinstance(node.ctx, ast.Load) or not isinstance(parent, ast.Call)
-                or parent.func is not node or len(parent.args) != 1 or parent.keywords
-                or not isinstance(parent.args[0], ast.Constant)
-                or not isinstance(parent.args[0].value, str)):
-            return None
-        value = parent.args[0].value
+    for argument in arguments:
+        value = argument.value
         uses_fallback = value not in branches
         markup = branches.get(value)
         if uses_fallback:
             markup = "".join(part.value if isinstance(part, ast.Constant) else value for part in parts)
-        instances.append(TemplateInstance(value, parent.lineno, markup, uses_fallback))
+        instances.append(TemplateInstance(value, argument.caller_line, markup, uses_fallback,
+                                          argument.provenance))
     if len({instance.value for instance in instances}) < 2:
         return None
     return SharedDialogTemplate(parameter, body.lineno, tuple(sorted(instances, key=lambda item: item.caller_line)))

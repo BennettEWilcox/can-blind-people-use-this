@@ -104,3 +104,29 @@ class SharedDialogCorrectionTests(unittest.TestCase):
         result = self.propose(changed, evidence)
         self.assertIsNone(result.edit)
         self.assertIn("inside a function", result.reason)
+
+    def test_generates_through_wrapper_and_preserves_adequate_branch(self):
+        changed = self.source.replace(b'archive = gr.HTML(_actions("archive"))', b'''
+def _wrapper(context):
+    value = context
+    return f"<section>{_actions(value)}</section>"
+
+selected = "archive"
+archive = gr.HTML(_wrapper(selected))''').replace(
+            b'preview = gr.HTML(_actions("preview"))', b'preview = gr.HTML(_wrapper("preview"))',
+        ).replace(b'help_panel = gr.HTML(_actions("help"))', b'help_panel = gr.HTML(_wrapper("help"))')
+        evidence = replace(self.evidence, source_sha256=sha256(changed).hexdigest())
+        review = self.propose(changed, evidence)
+        self.assertIsNotNone(review.edit, review.reason)
+        updated = preview_edits(changed, (review.edit,), file="app.py")
+
+        def render(source):
+            definitions = [node for node in ast.parse(source).body
+                           if isinstance(node, ast.FunctionDef) and node.name.startswith("_")]
+            namespace = {}
+            exec(compile(ast.Module(body=definitions, type_ignores=[]), "fixture", "exec"), namespace)
+            return [namespace["_wrapper"](value) for value in ("archive", "preview", "help")]
+
+        original, corrected = render(changed), render(updated)
+        self.assertIn('aria-label="Cancel archive"', corrected[0])
+        self.assertEqual(original[1:], corrected[1:])
