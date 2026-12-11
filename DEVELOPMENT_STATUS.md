@@ -434,6 +434,9 @@ records the targeted VoiceOver evidence, modal paint and keyboard
 analysis, and real-world correction eligibility checks. Preserve sampled
 hover recognition while addressing naming and focus problems. A fresh
 source analysis withheld Block Reset and found no editable Upload Remove
-finding. Isolated frozen functions reproduced a later-page reset index
-mismatch. Release acceptance remains incomplete and existing gates
-remain in force.
+finding. A follow-up isolated replay confirmed the later-page reset
+mismatch through navigation, callback and save. A separate replay
+distinguished Gradio's row delete and clear paths. The contained browser
+follow-up stopped before Chromium launch because the host rejected the
+sandbox profile. Release acceptance remains incomplete and existing
+gates remain in force.

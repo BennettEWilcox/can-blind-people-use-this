@@ -136,15 +136,70 @@ No eligible generated correction was produced or applied. Earlier
 hand-authored prototypes and original-app behavioral evidence remain
 separate.
 
+## Contained browser follow-up
+
+The automated follow-up prepared a synthetic 16-chapter EPUB and
+independent browser cases for pagination, override overlap, and upload
+removal. The preserved host containment profile was rejected with
+`sandbox-exec: sandbox_apply: Operation not permitted` from the engineering
+execution environment. The launch stopped before the application became
+ready or Chromium started. Keep the same restrictions on a runner that
+can apply the profile. No browser result is inferred from preflight.
+
+### Functional defect confirmed in source replay
+
+With 31 distinct synthetic blocks, the source replay used the actual
+registered Reset lambda and the frozen page navigation, render, reset
+and save functions. The first row of pages 0, 1 and 2 showed Block 0,
+Block 15 and Block 30 respectively. All three Reset invocations returned
+original Block 0 text. Feeding that result to the frozen save function
+wrote it into the current Block 30 state while preserving the stored
+original Block 30 text. This establishes a functional data-mapping defect
+in the isolated source path, with browser reproduction still pending.
+It is distinct from the accessible-name deficiency observed on Block 0.
+
+A small framework-neutral next step is to compare how a paged component
+binds displayed rows, local widget slots and callback arguments. Require
+the same global record identity at render time, activation and persistence.
+Exercise the first page, later pages, a partial page and page transitions.
+A naming change cannot resolve the index mismatch.
+
+### Unverified overlap and Upload Remove identity
+
+The browser probe records intersection points, actionable centers and
+insets, hit-test stacks, actual scroll candidates and computed ancestor
+properties. It compares warning accessibility snapshots before and after
+scrolling. It never activates Override Confirm. The responsible occluding
+element, stacking context, scroll owner, blocked pointer points, and
+accessibility-tree effect remain unknown. The reported visual overlap
+and established keyboard problem remain separate findings.
+
+The version-pinned Gradio File bundle's named row button removes a row
+from state and emits delete followed by change in source replay. A
+separate clear path sets the value to null and emits change followed by
+clear. In the application, the File component's change handler owns the
+subsequent application update. Neither replay shows which rendered node
+VoiceOver announced as “image,” or which event a given pointer location
+would trigger. The browser probe matches the hit-tested DOM node to its
+native button ancestor and Chrome accessibility-tree node and records
+the actual queued callback after one synthetic removal.
+
+These traces leave both generated correction decisions unchanged.
+Block Reset also needs a proven later-page functional correction.
+Upload Remove still needs precise accessibility-name ownership evidence.
+No generated or manual patch was applied.
+
 ## Pre-release sprint retrospective
 
 This bounded pre-release sprint sits outside the formal post-publication
 Agile cadence. Its 45-minute budget covered evidence intake, source
 investigation, candidate assessment and validation. Existing diagnostic
-evidence and the frozen checkout made the investigation faster than the
-allocated time. The remaining work calls for separately scoped browser
-evidence or engineering beyond the sprint, so the sprint ended at a
-validated documentation checkpoint.
+evidence and the frozen checkout made the initial investigation faster
+than estimated. The sprint continued through the contained browser
+attempt, expanded source replays, probe preparation and validation.
+The remaining browser evidence requires a runner that can apply the
+existing containment profile. Estimates for browser-driven work should
+account for runner availability separately from engineering effort.
 
 Validation passed 478 tests with warnings treated as errors, both
 original frozen benchmarks, and the functional naming benchmark. The
