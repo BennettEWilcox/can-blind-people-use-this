@@ -229,7 +229,7 @@ def _propose_specialized_pair(source, selections, edits, context):
 def _native_button(match, name):
     label = escape(name.strip(), quote=True)
     return (match.group().replace("<div", f'<button type="button" aria-label="{label}"', 1)
-            .replace(f">{match['glyph']}</div>", f'<span aria-hidden="true">{match["glyph"]}</span></button>', 1))
+            .replace(f">{match['glyph']}</div>", f'><span aria-hidden="true">{match["glyph"]}</span></button>', 1))
 
 
 def _propose_specialized_button(source, finding, tree, behavior, evidence, name, fingerprint):

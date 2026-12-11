@@ -479,3 +479,9 @@ ineligible. Runtime validation still governs approval of a real edit.
 Literal paired review also accepts the explicit Gradio HTML `value`
 argument. Its source check still rejects duplicate argument sources,
 expanded keyword arguments, and dynamic markup.
+
+The offline dialog fixture review exposed a malformed opening button tag
+in the shared markup helper. The correction preserves the tag boundary,
+and the regression parses both buttons and verifies their native type,
+accessible names, click forwarding and decorative child attributes.
+Earlier source-only assertions did not establish valid HTML.

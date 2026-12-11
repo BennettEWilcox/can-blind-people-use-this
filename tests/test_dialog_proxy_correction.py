@@ -1,6 +1,7 @@
 import ast
 from dataclasses import replace
 from hashlib import sha256
+from html.parser import HTMLParser
 from pathlib import Path
 import unittest
 
@@ -86,6 +87,33 @@ class DialogPairCorrectionTests(unittest.TestCase):
             self.assertEqual(updated.count(forwarding), self.source.count(forwarding))
         self.assertEqual(updated[updated.index(b"    cancel ="):],
                          self.source[self.source.index(b"    cancel ="):])
+
+    def test_generated_actions_parse_as_buttons_with_hidden_glyph_children(self):
+        class Elements(HTMLParser):
+            def __init__(self):
+                super().__init__()
+                self.tags = []
+
+            def handle_starttag(self, tag, attrs):
+                self.tags.append((tag, dict(attrs)))
+
+            def handle_endtag(self, tag):
+                self.tags.append((tag, None))
+
+        review = propose_dialog_button_pair(self.source, self.selections(self.source))
+        self.assertEqual(len(review.edits), 2, review.reason)
+        for edit, target, action in zip(review.edits, ("archive_cancel", "archive_confirm"), ("Cancel", "Confirm")):
+            parser = Elements()
+            parser.feed(edit.replacement.decode("utf-8"))
+            parser.close()
+            self.assertEqual(parser.tags, [
+                ("button", {"type": "button", "aria-label": f"{action} archive",
+                            "class": f"action {action.lower()}",
+                            "onclick": f"document.querySelector('#{target}').click()"}),
+                ("span", {"aria-hidden": "true"}),
+                ("span", None),
+                ("button", None),
+            ])
 
     def test_accepts_explicit_html_value_and_rejects_ambiguous_arguments(self):
         value = self.source.replace(b'dialog = gr.HTML("""', b'dialog = gr.HTML(value="""')
