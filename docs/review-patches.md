@@ -17,3 +17,13 @@ including CRLF and a missing final newline. The patch is source evidence.
 Runtime behavior, rendered semantics, and actual screen reader experience
 still require independent validation. No patch is proposed for the five
 frozen controls while their runtime evidence is unresolved.
+
+## Independent disposable verification
+
+`verify_patch_in_copy(..., approved_patch_sha256=...)` requires approval of
+the exact patch bytes and regenerates the patch from the current analysis.
+It runs Git's application check and applies only in a temporary copy, checks
+all resulting file hashes, then runs the ordinary scanner before and after.
+It requires the selected finding to disappear and unrelated observations to
+remain. This static verification does not write to the original project
+and does not establish runtime behavior or authorize external application.

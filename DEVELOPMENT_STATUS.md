@@ -184,3 +184,8 @@ The internal review-patch API renders a validated, name-approved proposal as
 a Git diff with source, corrected-source and patch fingerprints. Tests
 apply only to a disposable copy and verify exact byte reproduction.
 See [reviewable patches](docs/review-patches.md).
+
+An independent disposable verifier now requires the exact patch hash,
+reproduces the proposal, checks Git application, checks every source hash,
+and runs an ordinary before-and-after scan. External application remains
+separately gated. Actual runtime verification is still blocked.
