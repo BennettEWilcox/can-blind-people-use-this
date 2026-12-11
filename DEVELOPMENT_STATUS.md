@@ -475,3 +475,7 @@ one closed shared-template branch. It uses the existing source trace,
 requires the entire two-action container and preserves every other
 rendered context. Unknown callers and the frozen nested renderer remain
 ineligible. Runtime validation still governs approval of a real edit.
+
+Literal paired review also accepts the explicit Gradio HTML `value`
+argument. Its source check still rejects duplicate argument sources,
+expanded keyword arguments, and dynamic markup.

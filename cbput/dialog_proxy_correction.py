@@ -155,10 +155,12 @@ def propose_dialog_button_pair(source, selections, *, imported_bindings=None):
         if not (isinstance(node, ast.Call) and isinstance(node.func, ast.Attribute)
                 and node.func.attr == "HTML" and isinstance(node.func.value, ast.Name)
                 and scope.resolve(node.func.value.id, node) == "gradio_module"
-                and node.args and isinstance(node.args[0], ast.Constant)
-                and isinstance(node.args[0].value, str)):
+                and all(keyword.arg is not None for keyword in node.keywords)):
             continue
-        literal = node.args[0]
+        values = [*node.args, *(keyword.value for keyword in node.keywords if keyword.arg == "value")]
+        if len(values) != 1 or not isinstance(values[0], ast.Constant) or not isinstance(values[0].value, str):
+            continue
+        literal, = values
         start = sum(map(len, lines[:literal.lineno - 1])) + literal.col_offset
         end = sum(map(len, lines[:literal.end_lineno - 1])) + literal.end_col_offset
         if start <= first.start and second.end <= end:

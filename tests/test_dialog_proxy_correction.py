@@ -87,6 +87,17 @@ class DialogPairCorrectionTests(unittest.TestCase):
         self.assertEqual(updated[updated.index(b"    cancel ="):],
                          self.source[self.source.index(b"    cancel ="):])
 
+    def test_accepts_explicit_html_value_and_rejects_ambiguous_arguments(self):
+        value = self.source.replace(b'dialog = gr.HTML("""', b'dialog = gr.HTML(value="""')
+        self.assertNotEqual(value, self.source)
+        review = propose_dialog_button_pair(value, self.selections(value))
+        self.assertEqual(len(review.edits), 2, review.reason)
+        for tail in (b', **kwargs)', b', value="duplicate")', b', "extra positional")'):
+            with self.subTest(tail=tail):
+                source = self.source.replace(b'    """)', b'    """' + tail, 1)
+                self.assertNotEqual(source, self.source)
+                self.assertEqual(propose_dialog_button_pair(source, self.selections(source)).edits, ())
+
     def test_withholds_entire_pair_if_one_action_is_unverified(self):
         first, (finding, evidence, name) = self.selections(self.source)
         self.assertEqual(propose_dialog_button_pair(
