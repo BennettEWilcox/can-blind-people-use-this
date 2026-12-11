@@ -229,3 +229,8 @@ The source distribution includes the optional browser harness source and
 its npm manifest and lockfile. The wheel remains a Python distribution
 without browser tooling. Local packaging was checked offline using the
 existing build backend and pinned Python dependencies.
+
+The existing GitHub CI matrix now invokes the strict regression command
+and carries warning and bytecode settings into test subprocesses. The
+matrix and action versions are unchanged. This configuration was reviewed
+locally and has not been run on hosted workers at this revision.
