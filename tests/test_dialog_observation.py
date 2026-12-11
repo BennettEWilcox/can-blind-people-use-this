@@ -47,3 +47,22 @@ class DialogObservationTests(unittest.TestCase):
         ):
             with self.subTest(observation=observation):
                 self.assertIsNone(corroborate_dialog_observation(self.source, self.finding, observation))
+
+    def test_corroborates_source_write_and_rejects_contradictory_runtime_claim(self):
+        self.source = self.source.replace(
+            b'archive = gr.HTML(_actions(session["mode"]))',
+            b'session["mode"] = "archive"\narchive_markup = _actions(session["mode"])\narchive = gr.HTML(archive_markup)',
+        )
+        tree = ast.parse(self.source)
+        finding = next(item for item in analyze_python(tree, Path("app.py"))
+                       if item.element_id == "event_archive_dismiss")
+        observed = replace(self.observed, source_sha256=sha256(self.source).hexdigest(), caller_line=23)
+        result = corroborate_dialog_observation(self.source, finding, observed)
+        self.assertIsNotNone(result)
+        self.assertEqual((result.state_assignment.line, result.state_assignment.value), (22, "archive"))
+
+        contradictory = self.source.replace(b'session["mode"] = "archive"', b'session["mode"] = "preview"')
+        changed_finding = next(item for item in analyze_python(ast.parse(contradictory), Path("app.py"))
+                               if item.element_id == "event_archive_dismiss")
+        observed = replace(observed, source_sha256=sha256(contradictory).hexdigest())
+        self.assertIsNone(corroborate_dialog_observation(contradictory, changed_finding, observed))

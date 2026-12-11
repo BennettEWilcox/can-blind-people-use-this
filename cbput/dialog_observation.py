@@ -8,6 +8,7 @@ import re
 from cbput.analyzers.callback_behavior import investigate_control
 from cbput.analyzers.context import ContextBindings
 from cbput.analyzers.modal_proxy import click_forwarding
+from cbput.dialog_state import StateAssignment, trace_state_assignment
 from cbput.dialog_template import find_template_definition, template_renderer
 from cbput.template_arguments import ArgumentStep, trace_template_arguments
 
@@ -36,6 +37,7 @@ class DialogCorroboration:
     observation: DialogObservation
     argument_provenance: tuple[ArgumentStep, ...]
     forwarding_line: int
+    state_assignment: StateAssignment | None = None
 
 
 def corroborate_dialog_observation(source, finding, observation, *, imported_bindings=None):
@@ -88,4 +90,10 @@ def corroborate_dialog_observation(source, finding, observation, *, imported_bin
     if len(matching) != 1:
         return None
     argument, = matching
-    return DialogCorroboration(observation, argument.provenance, link.line)
+    read = argument.provenance[-1]
+    assignment = trace_state_assignment(
+        tree, read_line=read.line, expression=read.expression, caller_line=argument.caller_line,
+    )
+    if assignment is not None and assignment.value != observation.observed_value:
+        return None
+    return DialogCorroboration(observation, argument.provenance, link.line, assignment)

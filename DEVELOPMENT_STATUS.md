@@ -370,3 +370,22 @@ audiobook cases. Existing independent behavior evidence establishes
 audiobook cancellation only. A complete generated correction must either
 prove and preserve all affected contexts or introduce a proven,
 context-specific guard. Override Confirm remains ineligible.
+
+### Bounded dialog state correlation
+
+The dialog observation correlator can now identify the last literal write
+before a matching renderer read in the same lexical block. It retains
+write, read and caller provenance and rejects observations that contradict
+that literal. Unsupported state flows still require independent evidence.
+
+In a fresh checkout of the frozen source, all three Deletion Cancel contexts
+remained ineligible. The status value comes from an imported mutable mapping.
+Localized message formatting intervenes between the write and the renderer
+call. The nested renderer uses that state in a conditional branch to build
+the forwarding selector. CBPUT cannot yet prove this complete chain or bound
+the impact on other dialog contexts. The review generator withheld the edit.
+
+Strict validation passed 478 tests and both original frozen benchmarks.
+A strict source scan of the independent AUTOMATIC1111, Text Generation WebUI
+and Fooocus checkouts found no eligible alternative correction. Existing
+source parse errors remain visible in those scans.
