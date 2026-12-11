@@ -217,3 +217,15 @@ scratch storage and signature checks passed. The offline probe aborted
 before creating a context. No WebKit browser assertions, axe-core scans,
 or VoiceOver checks ran. These alternatives leave runtime verification
 gates open.
+
+Further browser launches are deferred after macOS displayed unexpected-quit
+notifications. Installed browser tools and diagnostic logs were copied to
+private durable workspace storage outside the repository. The
+[supervised troubleshooting procedure](docs/runtime-validation.md#supervised-troubleshooting-quick-procedure)
+covers SafariDriver, a controlled desktop versus Codex comparison, and
+the unchanged runtime release gates.
+
+The source distribution includes the optional browser harness source and
+its npm manifest and lockfile. The wheel remains a Python distribution
+without browser tooling. Local packaging was checked offline using the
+existing build backend and pinned Python dependencies.

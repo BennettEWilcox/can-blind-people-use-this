@@ -170,3 +170,41 @@ Mach-port denial. No surrogate page, axe-core scan, or frozen control was
 exercised through WebKit. Repeat the offline probe under the supervised
 desktop account before attempting the contained app run. Native Safari
 automation settings and VoiceOver testing remain deferred.
+
+## Supervised troubleshooting quick procedure
+
+Further browser launches are paused after macOS displayed unexpected-quit
+notifications. The approved toolchain, browser archives, extracted builds,
+and original diagnostic logs are preserved outside Git. Start only when a
+desktop supervisor is available.
+
+1. Recheck tool versions, archive hashes and browser signatures against the
+   [dependency register](third-party-dependencies.md). Use a dedicated test
+   account or isolated desktop and disposable app data. Keep browser and
+   OS protections enabled.
+2. From the Mac desktop login session, run the offline probe once with a
+   pinned browser. It starts no app, serves no network content and uses a
+   fresh browser context. If it quits, stop that path and retain the timestamp,
+   exit, and browser crash report. Do not retry repeatedly.
+3. If the desktop probe passes, compare it with the same binary, arguments
+   and environment inside Codex only while supervised. Compare the browser
+   exit and macOS diagnostic messages for the two processes. The existing
+   Chromium Mach bootstrap denial is evidence of a process-boundary failure.
+   A desktop pass and a Codex failure would strengthen that diagnosis.
+   Keep WebKit's abort separate unless its crash report establishes a common
+   cause. Do not expand sandbox permissions to force either process to pass.
+4. For native Safari, have the supervisor review and explicitly enable only
+   Safari WebDriver automation in the dedicated test account if needed.
+   Verify SafariDriver listens only on loopback, use its isolated automation
+   window, and restore the prior automation setting when done. First use an
+   offline probe. Do not disable local file restrictions, cross-origin
+   restrictions, or other Safari security settings.
+5. After an offline probe passes, run the disposable surrogate, then the
+   isolated, checksum-matched app under the requirements above. Record
+   browser, axe-core, and behavioral results separately. Schedule VoiceOver
+   observations with the owner for all five controls. If the frozen app or a
+   control cannot be exercised safely, mark that check pending.
+
+Runtime and manual screen reader verification remain release acceptance
+requirements. A browser configuration test, launch probe, or surrogate
+result does not satisfy the frozen app checks.

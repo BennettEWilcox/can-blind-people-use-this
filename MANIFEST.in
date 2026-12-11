@@ -7,3 +7,10 @@ recursive-include docs *.md
 recursive-include benchmarks *.py
 recursive-include tests *.py
 global-exclude *.py[cod]
+include benchmarks/runtime-tools/browser.mjs
+include benchmarks/runtime-tools/browser.test.mjs
+include benchmarks/runtime-tools/package.json
+include benchmarks/runtime-tools/package-lock.json
+include benchmarks/runtime-tools/probe.mjs
+include benchmarks/runtime-tools/surrogate.html
+include benchmarks/runtime-tools/surrogate.mjs

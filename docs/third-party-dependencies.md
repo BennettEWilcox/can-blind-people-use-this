@@ -5,8 +5,8 @@ Package and license review must precede new adoption or redistribution.
 
 | Component | Scope | Version or status | License |
 | --- | --- | --- | --- |
-| tree-sitter | Existing CBPUT runtime dependency | 0.27.0 | MIT, verify against the distributed artifact during release review |
-| tree-sitter-javascript | Existing CBPUT runtime dependency | 0.25.0 | MIT, verify against the distributed artifact during release review |
+| tree-sitter | Existing CBPUT runtime dependency | 0.27.0 | MIT license confirmed in the locally installed artifact |
+| tree-sitter-javascript | Existing CBPUT runtime dependency | 0.25.0 | MIT license confirmed in the locally installed artifact |
 | Playwright and browser tooling | Optional independent runtime validation | Playwright 1.65.2 with playwright-core 1.65.2 | Apache-2.0, retain both LICENSE and NOTICE when redistributing |
 | axe-core | Optional independent runtime validation | 4.14.0 | MPL-2.0, retain notices and preserve covered source availability if redistributing |
 
