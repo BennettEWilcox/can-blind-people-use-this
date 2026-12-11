@@ -7,7 +7,7 @@ accessibility analysis tool.
 
 ## Install from a wheel
 
-After obtaining the release wheel:
+For the published MIT-licensed v0.1.0 wheel:
 
     python -m pip install cbput-0.1.0-py3-none-any.whl
 
@@ -71,3 +71,8 @@ Static source analysis cannot certify accessibility.
 
 Review findings and verify rendered controls using
 appropriate screen readers.
+
+Verify the v0.2 distribution license metadata and bundled notices from the
+repository root. Pass the actual source archive and wheel paths:
+
+    python -m tests.test_distribution_license dist/cbput-0.2.0.tar.gz dist/cbput-0.2.0-py3-none-any.whl

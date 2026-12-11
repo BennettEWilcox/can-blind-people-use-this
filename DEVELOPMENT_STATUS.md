@@ -340,3 +340,13 @@ public adoption evidence, and automation and licensing questions.
 The proposed frozen-dialog path starts with a bounded state assignment
 and renderer trace, then requires independent before-and-after evidence.
 This checkpoint adds no runtime tooling or correction behavior.
+
+### Local v0.2.0 licensing transition
+
+The v0.2.0 source and package metadata use AGPL-3.0-only. Existing
+MIT grants and attribution remain in effect for earlier revisions and
+releases. Alternative commercial licensing may be available under a
+separate written agreement. The public notice grants no additional
+rights. Execution of commercial agreements and acceptance of external
+contributions requiring commercial relicensing rights are deferred.
+Public pushes and publication remain on hold pending approval.

@@ -2,7 +2,7 @@
 
 ## Scope and ownership
 
-These instructions apply throughout the repository. CBPUT is an MIT-licensed source-aware accessibility project. The project owner sets product direction and requirements, approves architecture, evaluates accessibility, and authorizes releases. Codex implements approved objectives, investigates code, writes and runs tests, and prepares changes for review. Record approved decisions and enough development context for a new session to resume independently.
+These instructions apply throughout the repository. CBPUT is a source-aware accessibility project. See the README for the current license and historical permissions. The project owner sets product direction and requirements, approves architecture, evaluates accessibility, and authorizes releases. Codex implements approved objectives, investigates code, writes and runs tests, and prepares changes for review. Record approved decisions and enough development context for a new session to resume independently.
 
 Read [Development status](DEVELOPMENT_STATUS.md) before resuming work. Use [Roadmap](ROADMAP.md) for product direction and release criteria, [Design decisions](DESIGN_DECISIONS.md) for architecture, [Known limitations](KNOWN_LIMITATIONS.md) for verification gaps, and [Contributing](CONTRIBUTING.md) for contribution procedures.
 

@@ -49,7 +49,7 @@ Automated accessibility analysis should be informed by the experiences of people
 
 ## Development status
 
-Version 0.1.0 is an alpha-stage command-line application.
+CBPUT is an alpha-stage command-line application. Version 0.2.0 is in development.
 
 Initial analysis focuses on Python applications using
 Gradio, with experimental cross-language analysis of
@@ -82,7 +82,7 @@ From the repository root:
     python -m pip install .
 
 Alternatively, install a locally built or downloaded
-release wheel:
+release wheel. For the published MIT-licensed v0.1.0 release, use:
 
     python -m pip install cbput-0.1.0-py3-none-any.whl
 
@@ -266,7 +266,11 @@ Bennett E. Wilcox
 
 ## License
 
-CBPUT is distributed under the [MIT License](LICENSE).
+CBPUT v0.2.0 is licensed under the [GNU Affero General Public License, version 3 only](LICENSE) (AGPL-3.0-only).
+
+Alternative commercial licensing may be available subject to a separate written agreement. This notice grants no additional rights.
+
+The MIT permissions already granted for earlier releases and revisions remain in effect. See the [historical MIT notice](LICENSES/MIT-legacy.txt) and [third-party notices](THIRD_PARTY_NOTICES.md).
 
 Copyright (c) 2026 Bennett E. Wilcox.
 

@@ -11,8 +11,8 @@ Package and license review must precede new adoption or redistribution.
 | axe-core | Optional independent runtime validation | 4.14.0 | MPL-2.0, retain notices and preserve covered source availability if redistributing |
 
 Record exact distributions, transitive dependencies, notices, and any
-redistribution obligations before adoption. The runtime investigation does
-not change CBPUT's MIT license or make these candidate tools mandatory.
+redistribution obligations before adoption. The runtime investigation leaves these tools optional. See
+[third-party notices](../THIRD_PARTY_NOTICES.md) for the v0.2 distribution scope.
 
 - [Playwright license](https://github.com/microsoft/playwright/blob/main/LICENSE)
 - [axe-core repository and license](https://github.com/dequelabs/axe-core)
@@ -49,7 +49,7 @@ binaries are outside the CBPUT source and distributions.
 
 For the local distribution check, uv 0.13.13 used the previously cached
 setuptools 84.2.1 backend in an offline scratch build. The built wheel's
-metadata retained MIT and only the two existing pinned Tree-sitter
+metadata at that checkpoint retained MIT and only the two existing pinned Tree-sitter
 runtime dependencies. The source archive included the optional Node
 harness sources and lockfiles. Neither archive contained installed Node
 packages or browser binaries. License notices for separately distributed

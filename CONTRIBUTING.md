@@ -77,9 +77,11 @@ manual accessibility verification.
 
 ## Licensing
 
-CBPUT is distributed under the MIT License.
+CBPUT v0.2.0 uses [AGPL-3.0-only](LICENSE). Existing MIT grants for
+previous releases and revisions remain in effect.
 
-By submitting a contribution, you agree to license
-that contribution under the project's MIT License
-and confirm that you have the necessary rights to
-submit it.
+You can file issues, provide accessibility observations, and discuss
+ideas. Acceptance of external contributions that require commercial
+relicensing rights is deferred while contribution terms are reviewed.
+Submitting code or documentation during this period grants no
+additional commercial relicensing rights under this policy.
