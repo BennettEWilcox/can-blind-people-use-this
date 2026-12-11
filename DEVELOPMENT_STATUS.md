@@ -201,3 +201,10 @@ See the [audit](docs/upstream-audit.md) and
 stands at 432 strict tests and both original frozen benchmarks. Runtime and
 manual screen reader work, cross-platform testing, and upstream acceptance
 steps remain open.
+
+The headless browser failed before rendering even when launched directly on
+a data URL. Chromium's Mach-port bootstrap check-in was denied. This
+supports an execution-boundary diagnosis pending a supervised desktop
+comparison. The [runtime handoff](docs/runtime-validation.md) records an
+offline browser probe and the exact isolation, dependency, listener,
+fixture, and VoiceOver prerequisites for the later Mac mini run.

@@ -70,3 +70,50 @@ HTML. It does not use ebook2audiobook source, files, or a live service.
 A future successful surrogate run will validate the harness and fixture
 only. JavaScript syntax was checked locally; browser assertions and scans
 are pending.
+
+## Browser diagnosis and supervised Mac mini run
+
+The signed Headless Shell also aborted when invoked directly on a network-free
+data URL, outside Playwright but inside the same Codex execution environment.
+The direct process returned 133 without rendering. Chromium reported
+`bootstrap_check_in ... MachPortRendezvousServer: Permission denied (1100)`.
+This isolates the failure to browser startup or the host execution boundary.
+It is consistent with the Codex process sandbox. A comparison run from the
+Mac desktop login session is still needed to establish the cause conclusively.
+
+From the Mac mini desktop, use the pinned scratch toolchain to run:
+
+    node benchmarks/runtime-tools/probe.mjs /path/to/toolchain /path/to/chrome-headless-shell
+
+Keep the Chromium sandbox enabled. The probe must pass before running the
+surrogate. The probe and surrogate do not require an app or network service.
+For the frozen app run, record and verify these prerequisites:
+
+1. Use a disposable checkout at the frozen after revision with an exact
+   lib/gradio.py checksum match. Use a separate macOS account or equivalent
+   filesystem containment if app configuration cannot guarantee that all
+   writable paths point into disposable storage. Do not share live sessions,
+   model caches, credentials, or generated audiobook directories.
+2. Prepare a separate Python environment before launching. Record an exact
+   package inventory and how it was provisioned. Review the launch entry point
+   so it does not invoke device, Python, model, or voice installers. Keep
+   outbound network blocked for the app and browser except browser access to
+   the loopback test service. If a preflight dependency is missing, stop and
+   document it. Preserve the frozen gradio.py and document any launcher-only
+   adaptation separately.
+3. Bind the service explicitly to 127.0.0.1 on an unused port with sharing
+   disabled. Verify the actual listener address and process before opening
+   the browser. The stock launcher does not meet this requirement as-is.
+4. Seed separate disposable targets and neighbors for reset, deletion and
+   override. Start each case from a known state. Confirm which node is
+   keyboard reachable, which node appears in the accessibility snapshot, and
+   which activation reaches the behavior. Keep scoped axe-core results
+   separate from the before-and-after state assertions.
+5. When the owner returns, record VoiceOver announcements, keyboard
+   activation, focus return, and any divergence from Playwright's evidence.
+   Mark unperformed or inconclusive checks explicitly and retain the exact
+   browser, app revision, fixture setup and state for reproduction.
+
+Do not grant broad execution access or remove browser security flags to
+make a test pass. The runtime and VoiceOver checks are release gates that
+remain open.
