@@ -321,3 +321,13 @@ generated fixture edit preserved the other rendered contexts byte for byte.
 The fresh frozen checkout still produced no edits. Its mutable session
 lookups and multi-argument rendering calls remain outside the trace, and
 Override Confirm still lacks verified audio resumption.
+
+The caller trace tracks one selected positional parameter through bounded
+multi-argument templates and wrappers. It leaves sibling values
+uninterpreted and refuses sibling expressions that may perform work at the
+call site. Plain mutable reads with literal keys may be recorded as unresolved
+source evidence. A separate corroboration API can match a controlled
+runtime run to its source fingerprint, caller and expression, bounded
+template rendering, forwarding target and callback location. Uniqueness,
+event count and observed outcome are run-specific observations. They do
+not resolve other runtime states or grant correction eligibility.

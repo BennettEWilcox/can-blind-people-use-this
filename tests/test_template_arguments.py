@@ -76,3 +76,14 @@ archive = _action("archive")
         )
         source = _NESTED.replace('    archive_mode = "archive"', wrappers + '\n    archive_mode = "archive"')
         self.assertIsNone(self.trace(source.replace('_upper(alias)', '_hop12(alias)')))
+
+    def test_multi_argument_wrappers_track_only_the_selected_slot(self):
+        source = _NESTED.replace('_action(mode)', '_action(message, mode)').replace(
+            '_wrapper(context)', '_wrapper(context, caption)',
+        ).replace('_action(selected)', '_action(caption, selected)').replace(
+            '_wrapper(key)', '_wrapper(key, "unused")',
+        )
+        trace = self.trace(source)
+        self.assertIsNotNone(trace)
+        self.assertEqual([instance.value for instance in trace.instances], ["archive", "help"])
+        self.assertIsNone(self.trace(source.replace('_wrapper(key, "unused")', '_wrapper(key, pending())')))

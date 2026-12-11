@@ -17,18 +17,18 @@ class ArgumentStep:
 
 @dataclass(frozen=True)
 class TemplateArgument:
-    value: str
+    value: str | None
     caller_line: int
     provenance: tuple[ArgumentStep, ...]
 
 
-def _parameter(function):
+def template_parameters(function):
     args = function.args
-    if (function.decorator_list or function.returns or len(args.args) != 1
-            or args.args[0].annotation or args.posonlyargs or args.defaults
+    if (function.decorator_list or function.returns or not args.args
+            or any(item.annotation for item in args.args) or args.posonlyargs or args.defaults
             or args.kwonlyargs or args.vararg or args.kwarg):
-        return None
-    return args.args[0].arg
+        return ()
+    return tuple(item.arg for item in args.args)
 
 
 def _shadowed(node, name):
@@ -43,11 +43,12 @@ def _shadowed(node, name):
     )
 
 
-def trace_template_arguments(tree, target):
+def trace_template_arguments(tree, target, parameter=None, *, record_state_reads=False):
     """Resolve direct call chains and retain source locations for every hop.
 
-    Wrapper functions are private siblings with one parameter and a terminal
-    return. Conditional wrappers and dynamic bindings remain unresolved.
+    Wrapper functions are private siblings with positional parameters and a
+    terminal return. Track one selected argument without interpreting its
+    siblings. Mutable reads can be recorded without resolving their values.
     """
     nodes = []
     for node in ast.walk(tree):
@@ -57,6 +58,11 @@ def trace_template_arguments(tree, target):
     parents = {child: node for node in nodes for child in ast.iter_child_nodes(node)}
     host = parents.get(target)
     if not isinstance(host, (ast.Module, ast.FunctionDef)) or target not in host.body:
+        return None
+    parameters = template_parameters(target)
+    if parameter is None and len(parameters) == 1:
+        parameter, = parameters
+    if parameter not in parameters:
         return None
     names = {}
     steps = _MAX_STEPS
@@ -72,7 +78,8 @@ def trace_template_arguments(tree, target):
                 continue
             parent = parents.get(node)
             if (not isinstance(node.ctx, ast.Load) or not isinstance(parent, ast.Call)
-                    or parent.func is not node or len(parent.args) != 1 or parent.keywords):
+                    or parent.func is not node or len(parent.args) != len(template_parameters(function))
+                    or any(isinstance(arg, ast.Starred) for arg in parent.args) or parent.keywords):
                 return None
             found.append(parent)
         names[function] = found
@@ -103,9 +110,9 @@ def trace_template_arguments(tree, target):
         function = parents.get(node)
         if (not isinstance(function, ast.FunctionDef) or parents.get(function) is not host
                 or function.body[-1] is not node or not function.name.startswith("_")
-                or _parameter(function) is None):
+                or not template_parameters(function)):
             return None
-        known = {_parameter(function)}
+        known = set(template_parameters(function))
         for statement in function.body[:-1]:
             if (not isinstance(statement, ast.Assign) or len(statement.targets) != 1
                     or not isinstance(statement.targets[0], ast.Name)
@@ -126,14 +133,20 @@ def trace_template_arguments(tree, target):
         if isinstance(expression, ast.Constant) and isinstance(expression.value, str):
             step = ArgumentStep("literal", expression.lineno, repr(expression.value))
             return [TemplateArgument(expression.value, call.lineno, provenance + (step,))]
+        if (record_state_reads and isinstance(expression, ast.Subscript)
+                and isinstance(expression.value, ast.Name)
+                and isinstance(expression.slice, ast.Constant)
+                and isinstance(expression.slice.value, str)):
+            step = ArgumentStep("mutable read", expression.lineno, ast.unparse(expression))
+            return [TemplateArgument(None, call.lineno, provenance + (step,))]
         if not isinstance(expression, ast.Name):
             return None
-        if wrapper is not None and expression.id == _parameter(wrapper):
+        if wrapper is not None and expression.id in template_parameters(wrapper):
             if any(isinstance(node, ast.Name) and node.id == expression.id
                    and isinstance(node.ctx, (ast.Store, ast.Del)) for node in ast.walk(wrapper)):
                 return None
             step = ArgumentStep("parameter", expression.lineno, expression.id)
-            return collect(wrapper, chain, provenance + (step,))
+            return collect(wrapper, expression.id, chain, provenance + (step,))
         body = wrapper.body if wrapper is not None else host.body
         # At a root call, only a name bound in that lexical body is usable.
         if wrapper is None:
@@ -151,7 +164,7 @@ def trace_template_arguments(tree, target):
         step = ArgumentStep("assignment", assignment.lineno, expression.id)
         return resolve(assignment.value, call, chain, provenance + (step,), wrapper)
 
-    def collect(function, chain, provenance):
+    def collect(function, tracked, chain, provenance):
         if function in chain or len(provenance) >= _MAX_DEPTH:
             return None
         sites = calls(function)
@@ -159,8 +172,12 @@ def trace_template_arguments(tree, target):
             return None
         results = []
         for call in sites:
+            slot = template_parameters(function).index(tracked)
             step = ArgumentStep("call", call.lineno, function.name)
-            argument = call.args[0]
+            argument = call.args[slot]
+            if any(not isinstance(other, (ast.Constant, ast.Name))
+                   for index, other in enumerate(call.args) if index != slot):
+                return None
             wrapper = wrapper_for(call)
             if wrapper is None:
                 scope = parents.get(call)
@@ -177,4 +194,4 @@ def trace_template_arguments(tree, target):
             results.extend(resolved)
         return results
 
-    return collect(target, (), ())
+    return collect(target, parameter, (), ())

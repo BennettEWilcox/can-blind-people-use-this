@@ -130,3 +130,15 @@ archive = gr.HTML(_wrapper(selected))''').replace(
         original, corrected = render(changed), render(updated)
         self.assertIn('aria-label="Cancel archive"', corrected[0])
         self.assertEqual(original[1:], corrected[1:])
+
+    def test_generates_for_selected_slot_in_multi_argument_template(self):
+        changed = self.source.replace(b'_actions(context)', b'_actions(caption, context)').replace(
+            b'_actions("archive")', b'_actions("ignored", "archive")',
+        ).replace(b'_actions("preview")', b'_actions("other", "preview")').replace(
+            b'_actions("help")', b'_actions("reference", "help")',
+        )
+        evidence = replace(self.evidence, source_sha256=sha256(changed).hexdigest())
+        result = self.propose(changed, evidence)
+        self.assertIsNotNone(result.edit, result.reason)
+        self.assertIn(b"if context == 'archive':", result.edit.replacement)
+        self.assertNotIn(b"ignored", result.edit.replacement)
