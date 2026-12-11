@@ -46,3 +46,11 @@ retain them and review the applicable obligations before any redistribution.
 The separate FFmpeg component was not fetched. The archive and extracted
 binaries are outside the CBPUT source and distributions.
 [WebKit licensing](https://webkit.org/licensing-webkit/)
+
+For the local distribution check, uv 0.13.13 used the previously cached
+setuptools 84.2.1 backend in an offline scratch build. The built wheel's
+metadata retained MIT and only the two existing pinned Tree-sitter
+runtime dependencies. The source archive included the optional Node
+harness sources and lockfiles. Neither archive contained installed Node
+packages or browser binaries. License notices for separately distributed
+third-party binaries would need their own review.

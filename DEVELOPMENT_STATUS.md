@@ -272,3 +272,9 @@ The independent eligibility follow-up recovered project-import evidence
 for AUTOMATIC1111 and mutable registry event hints for Text Generation
 WebUI. The hints improve triage only; correction eligibility is unchanged.
 All real findings remain withheld. See [independent validation](docs/independent-validation.md#correction-eligibility-follow-up).
+
+The local GitHub SARIF handoff documents complete-scan exit handling,
+least-privilege upload activation, and hosted result checks. No workflow
+was activated. The source archive and wheel were rebuilt and checked
+offline with the existing build backend and scanner dependencies. The
+browser and hosted integration steps remain separate approval gates.

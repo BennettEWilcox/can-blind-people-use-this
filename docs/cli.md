@@ -74,3 +74,7 @@ The command reports one finding's recommendation or reason for abstention.
 See [reviewable patches](review-patches.md) for exact name and patch-hash
 approval, export, and source-only verification. Scan reports and local
 remediation commands do not submit changes to GitHub.
+
+For an approved repository workflow, see the
+[GitHub code-scanning handoff](github-code-scanning.md), including exit-code
+handling and the pre-upload review.
