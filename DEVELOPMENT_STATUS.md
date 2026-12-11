@@ -464,3 +464,14 @@ The upstream Block Reset correction was prepared separately. Its focused
 tests exercise stable identity, stale callbacks, and save and reload.
 Full corrected GUI verification is pending. The upstream contribution
 does not change CBPUT's release acceptance or publication requirements.
+
+The upstream correction then passed contained Chromium validation.
+Sequential keyboard focus reached Reset, Space restored Block 15, and
+closing the preview preserved the original persisted text for Blocks 0,
+14 and 15. Audio synthesis and other platforms were outside that check.
+
+A second review increment can join two independently verified edits in
+one closed shared-template branch. It uses the existing source trace,
+requires the entire two-action container and preserves every other
+rendered context. Unknown callers and the frozen nested renderer remain
+ineligible. Runtime validation still governs approval of a real edit.

@@ -104,10 +104,9 @@ def propose_dialog_button(source, finding, evidence, *, approved_name, imported_
     return DialogMarkupReview(edit, "Review CSS, proxy exposure, keyboard behavior, focus, and callback effects before application.")
 
 
-
 @dataclass(frozen=True)
 class DialogPairReview:
-    """All visible action edits for one independently verified literal pair."""
+    """Coordinated edits for one independently verified action pair."""
 
     edits: tuple[SourceEdit, ...]
     reason: str
@@ -126,8 +125,10 @@ def propose_dialog_button_pair(source, selections, *, imported_bindings=None):
     names = {name.strip().casefold() for _, _, name in selections if isinstance(name, str)}
     if len(targets) != 2 or len(files) != 1 or len(names) != 2:
         return withheld("The actions must have distinct targets and names in one source file.")
-    if any(evidence.template_context is not None for _, evidence, _ in selections):
-        return withheld("Coordinated template specialization requires separate review.")
+    contexts = {evidence.template_context for _, evidence, _ in selections}
+    if len(contexts) != 1:
+        return withheld("Both actions must belong to the same template context.")
+    context, = contexts
 
     edits = []
     for finding, evidence, name in selections:
@@ -136,14 +137,15 @@ def propose_dialog_button_pair(source, selections, *, imported_bindings=None):
         if review.edit is None:
             return withheld(review.reason)
         edits.append(review.edit)
+    if context is not None:
+        return _propose_specialized_pair(source, selections, edits, context)
+
     first, second = sorted(edits, key=lambda edit: edit.start)
 
     # Require the two reviewed actions to be immediate siblings and the
     # only content in their container. Also bind them to one real literal,
     # so matching text in comments or separate renderers cannot pair.
-    if (first.end > second.start or source[first.end:second.start].strip()
-            or not re.search(rb'<div(?: class="[A-Za-z0-9_ -]+")?>\s*$', source[:first.start])
-            or not re.match(rb'\s*</div>', source[second.end:])):
+    if not _complete_pair_container(source, (first.start, first.end), (second.start, second.end)):
         return withheld("The actions do not form a complete literal container.")
     tree = ast.parse(source)
     scope = ScopeIndex(tree, imported_bindings)
@@ -168,14 +170,58 @@ def propose_dialog_button_pair(source, selections, *, imported_bindings=None):
         callbacks = [item for item in behavior.callbacks if item.event == "click"]
         if len(callbacks) != 1 or callbacks[0].definition_line is None:
             return withheld("Each target requires a unique source-backed click callback.")
+    return _verify_pair_preview(source, (first, second))
+
+
+def _complete_pair_container(markup, first, second):
+    return (first[1] <= second[0] and not markup[first[1]:second[0]].strip()
+            and re.search(rb'<div(?: class="[A-Za-z0-9_ -]+")?>\s*$', markup[:first[0]])
+            and re.match(rb'\s*</div>', markup[second[1]:]))
+
+
+def _verify_pair_preview(source, edits):
     try:
-        ast.parse(preview_edits(source, (first, second), file=first.file))
+        ast.parse(preview_edits(source, edits, file=edits[0].file))
     except (SyntaxError, ValueError, UnicodeError):
-        return withheld("The combined markup does not preserve parseable Python source.")
+        return DialogPairReview((), "The combined markup does not preserve parseable Python source.")
     return DialogPairReview(
-        (first, second),
+        edits,
         "Independently verify appearance, keyboard activation, focus, proxy exposure and both callback outcomes before application.",
     )
+
+
+def _propose_specialized_pair(source, selections, edits, context):
+    # Each individual proposal already establishes unique source and runtime
+    # evidence. Join them only if their guards target the same renderer.
+    tree = ast.parse(source)
+    traces = [trace_shared_template(tree, evidence.source_line) for _, evidence, _ in selections]
+    first_edit, second_edit = edits
+    if traces[0] is None or traces[0] != traces[1] or first_edit.start != second_edit.start:
+        return DialogPairReview((), "The actions do not share one verified template return.")
+    trace = traces[0]
+    instance, = (item for item in trace.instances if item.value == context)
+    markup = instance.markup
+    names = {evidence.target: name for _, evidence, name in selections}
+    matches = [match for match in _LITERAL_ACTION.finditer(markup)
+               if (match["selector"] or match["element"]) in names]
+    if len(matches) != 2:
+        return DialogPairReview((), "Both forwarding actions must occur once in the verified instance.")
+    first, second = matches
+    encoded = markup.encode("utf-8")
+
+    def span(match):
+        return tuple(len(markup[:index].encode("utf-8")) for index in match.span())
+
+    if not _complete_pair_container(encoded, span(first), span(second)):
+        return DialogPairReview((), "The verified template actions do not form a complete literal container.")
+    updated = markup
+    for match in reversed(matches):
+        name = names[match["selector"] or match["element"]]
+        updated = updated[:match.start()] + _native_button(match, name) + updated[match.end():]
+    edit = _template_guard_edit(source, first_edit.file, trace, context, updated, first_edit.source_sha256)
+    if edit is None:
+        return DialogPairReview((), "The template return indentation is unsupported.")
+    return _verify_pair_preview(source, (edit,))
 
 
 def _native_button(match, name):
@@ -206,18 +252,24 @@ def _propose_specialized_button(source, finding, tree, behavior, evidence, name,
         return withheld("The selected context does not uniquely own the verified forwarding target.")
     match, = matches
     updated = markup[:match.start()] + _native_button(match, name) + markup[match.end():]
-    lines = source.splitlines(keepends=True)
-    return_line = lines[trace.return_line - 1]
-    indent = return_line[:len(return_line) - len(return_line.lstrip(b" \t"))]
-    if not indent or b"\t" in indent or b"\r" in return_line:
+    edit = _template_guard_edit(source, finding.file, trace, evidence.template_context, updated, fingerprint)
+    if edit is None:
         return withheld("The template return indentation is unsupported.")
-    guard = (f"if {trace.parameter} == {evidence.template_context!r}:\n"
-             f"    return {updated!r}\n").encode("utf-8")
-    replacement = b"".join(indent + line for line in guard.splitlines(keepends=True))
-    offset = sum(map(len, lines[:trace.return_line - 1]))
-    edit = SourceEdit(finding.file, offset, offset, b"", replacement, fingerprint)
     try:
         ast.parse(preview_edits(source, (edit,), file=finding.file))
     except (SyntaxError, ValueError, UnicodeError):
         return withheld("The generated context guard does not preserve parseable Python source.")
     return DialogMarkupReview(edit, "Review the selected instance and all unchanged template contexts independently before application.")
+
+
+def _template_guard_edit(source, file, trace, context, updated, fingerprint):
+    lines = source.splitlines(keepends=True)
+    return_line = lines[trace.return_line - 1]
+    indent = return_line[:len(return_line) - len(return_line.lstrip(b" \t"))]
+    if not indent or b"\t" in indent or b"\r" in return_line:
+        return None
+    guard = (f"if {trace.parameter} == {context!r}:\n"
+             f"    return {updated!r}\n").encode("utf-8")
+    replacement = b"".join(indent + line for line in guard.splitlines(keepends=True))
+    offset = sum(map(len, lines[:trace.return_line - 1]))
+    return SourceEdit(file, offset, offset, b"", replacement, fingerprint)

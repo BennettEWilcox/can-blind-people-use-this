@@ -193,3 +193,59 @@ archive = gr.HTML(_wrapper(selected))''').replace(
         self.assertIsNotNone(result.edit, result.reason)
         self.assertIn(b"if context == 'archive':", result.edit.replacement)
         self.assertNotIn(b"ignored", result.edit.replacement)
+
+
+class SharedDialogPairCorrectionTests(unittest.TestCase):
+    def setUp(self):
+        fixture = Path(__file__).with_name("dialog_template_fixture.txt").read_bytes()
+        self.source = fixture.replace(
+            b'    </div>',
+            b'      <div class="accept" onclick="document.querySelector(\'#event_{context}_accept\').click()">\xe2\x9c\x94</div>\n'
+            b'    </div>',
+        ) + b'''
+archive_accept = gr.Button("->", elem_id="event_archive_accept")
+archive_accept.click(dismiss_archive, outputs=archive)
+'''
+
+    def proposed(self, source, *, other_context="archive", count=1):
+        findings = {finding.element_id: finding for finding in analyze_python(ast.parse(source), Path("app.py"))}
+        lines = source.splitlines()
+        pairs = []
+        for suffix, context, name, events in (
+            ("dismiss", "archive", "Cancel archive", 1),
+            ("accept", other_context, "Confirm archive", count),
+        ):
+            target = f"event_archive_{suffix}"
+            line, = (index for index, value in enumerate(lines, 1)
+                     if f"#event_{{context}}_{suffix}".encode() in value)
+            evidence = VerifiedDialogForward(sha256(source).hexdigest(), target, line, 1, 1, events, True, context)
+            pairs.append((findings[target], evidence, name))
+        return propose_dialog_button_pair(source, pairs)
+
+    def test_combines_verified_actions_in_one_context_guard(self):
+        review = self.proposed(self.source)
+        self.assertEqual(len(review.edits), 1, review.reason)
+        updated = preview_edits(self.source, review.edits, file="app.py")
+
+        def render(source):
+            definition = next(node for node in ast.parse(source).body if isinstance(node, ast.FunctionDef))
+            namespace = {}
+            exec(compile(ast.Module(body=[definition], type_ignores=[]), "synthetic template", "exec"), namespace)
+            return [namespace["_actions"](value) for value in ("archive", "preview", "help", "unknown")]
+
+        before, after = render(self.source), render(updated)
+        self.assertEqual(after[1:], before[1:])
+        self.assertIn('aria-label="Cancel archive"', after[0])
+        self.assertIn('aria-label="Confirm archive"', after[0])
+        for target in ("event_archive_dismiss", "event_archive_accept"):
+            self.assertEqual(after[0].count(target), before[0].count(target))
+
+    def test_withholds_pair_with_distinct_context_missing_evidence_or_unknown_caller(self):
+        self.assertFalse(self.proposed(self.source, other_context="preview").edits)
+        self.assertFalse(self.proposed(self.source, count=0).edits)
+        changed = self.source + b'\nother = gr.HTML(_actions(unverified_state))\n'
+        self.assertFalse(self.proposed(changed).edits)
+
+    def test_withholds_pair_if_selected_actions_do_not_share_container(self):
+        changed = self.source.replace(b'      <div class="accept"', b'    </div><div>\n      <div class="accept"')
+        self.assertFalse(self.proposed(changed).edits)
