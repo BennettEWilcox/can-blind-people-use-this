@@ -7,8 +7,8 @@ Package and license review must precede new adoption or redistribution.
 | --- | --- | --- | --- |
 | tree-sitter | Existing CBPUT runtime dependency | 0.27.0 | MIT, verify against the distributed artifact during release review |
 | tree-sitter-javascript | Existing CBPUT runtime dependency | 0.25.0 | MIT, verify against the distributed artifact during release review |
-| Playwright and browser tooling | Optional independent runtime validation | Candidate, pending approval and a locked dependency review | Playwright Apache-2.0, browser and bundled notices require separate review |
-| axe-core | Optional independent runtime validation | Candidate, pending approval and a locked dependency review | MPL-2.0 |
+| Playwright and browser tooling | Optional independent runtime validation | Playwright 1.65.2 with playwright-core 1.65.2 | Apache-2.0, retain both LICENSE and NOTICE when redistributing |
+| axe-core | Optional independent runtime validation | 4.14.0 | MPL-2.0, retain notices and preserve covered source availability if redistributing |
 
 Record exact distributions, transitive dependencies, notices, and any
 redistribution obligations before adoption. The runtime investigation does
@@ -16,3 +16,21 @@ not change CBPUT's MIT license or make these candidate tools mandatory.
 
 - [Playwright license](https://github.com/microsoft/playwright/blob/main/LICENSE)
 - [axe-core repository and license](https://github.com/dequelabs/axe-core)
+
+The reviewed lockfile resolves exactly three development packages:
+Playwright 1.65.2, playwright-core 1.65.2, and axe-core 4.14.0. A local
+installation used Node 26.14.0, npm 11.21.3, and skipped lifecycle scripts
+and optional packages. npm reported zero known vulnerabilities in the
+resolved graph at review time. CBPUT does not bundle or redistribute
+these packages.
+
+Browser candidates tested for launch were installed Google Chrome
+158.0.8127.109 and the official macOS arm64 Chrome for Testing Headless
+Shell 159.0.8154.59. The latter archive's SHA-256 was
+ecc6d4de24a3b0319fd1c6b7c284d05c6798ce4649c4b74a7d657fd6ad1b4c3b.
+The browser signature was verified, and the bundled LICENSE.headless_shell
+contains Chromium and third-party notices. Retain those notices if
+redistribution is ever considered and review applicable browser terms
+separately. The Chrome archives and installed binaries are untracked
+scratch inputs. FFmpeg was neither required nor downloaded.
+[Chrome for Testing availability](https://googlechromelabs.github.io/chrome-for-testing/)

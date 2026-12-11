@@ -161,3 +161,12 @@ CBPUT can export SARIF 2.1.0 for downstream GitHub code scanning using
 the local CLI. Source locations use relative URIs and line locations.
 The exporter preserves scan failure status. No GitHub workflow, upload,
 or hosted code-scanning result has been enabled or verified.
+
+## Runtime harness and browser launch blocker
+
+The optional Playwright and axe-core toolchain is locked and was installed
+outside CBPUT after dependency and license review. The surrogate runner
+is available. System Chrome and the signed Chrome for Testing Headless
+Shell both terminated before creating a browser context with the sandbox
+enabled. The stock frozen app launcher was left off. No browser, axe-core,
+or manual screen reader results are claimed for the five controls.

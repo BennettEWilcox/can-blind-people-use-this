@@ -42,6 +42,31 @@ separately from behavioral assertions and actual screen reader experience.
 
 The existing local ebook2audiobook checkout matches the frozen revision and
 file checksum. It contains application data and is unsuitable for this
-investigation as-is. Playwright and axe-core were unavailable in the checked
-toolchain. Rendered semantics, behavior, and automated scans have not run.
+investigation as-is. The optional Node wrappers are now available in an isolated scratch directory.
+Both sandbox-enabled browser launches terminated before a browser context
+was created. The frozen app's stock launcher can install packages, can use
+existing data, and binds to all interfaces by default. It was not run.
+Rendered semantics, behavior, and automated scans have not run.
 Manual screen reader checks are pending for all five controls.
+
+## Optional surrogate runner
+
+Copy only the package manifest and lockfile from
+benchmarks/runtime-tools to an isolated scratch directory. In that
+directory run:
+
+    npm ci --ignore-scripts --omit=optional --no-fund
+
+Use a separately provisioned browser whose version, origin, and notices
+have been recorded. From the CBPUT checkout, run:
+
+    node benchmarks/runtime-tools/surrogate.mjs /path/to/toolchain /path/to/chrome-headless-shell
+
+The runner uses a new browser context per case, blocks network requests,
+and leaves Chromium's sandbox enabled. It records Playwright accessibility
+snapshots, keyboard focus, source-proxy forwarding from pointer activation,
+separate scoped axe-core findings, and behavior in disposable in-memory
+HTML. It does not use ebook2audiobook source, files, or a live service.
+A future successful surrogate run will validate the harness and fixture
+only. JavaScript syntax was checked locally; browser assertions and scans
+are pending.

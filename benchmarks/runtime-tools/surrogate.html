@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<title>Disposable runtime surrogate</title>
+<main>
+<h1>Runtime validation surrogate</h1>
+<section aria-label="Blocks" id="blocks">
+<label>Active block <input id="active" value="Edited"></label>
+<label>Adjacent block <input id="adjacent" value="Keep"></label>
+<button id="reset">Reset active block</button>
+</section>
+<button id="delete">Open deletion</button>
+<button id="override">Open override</button>
+<p id="target">Disposable item</p>
+<p id="neighbor">Neighbor item</p>
+<p id="operation">Pending operation</p>
+<dialog aria-labelledby="heading" id="modal">
+<h2 id="heading"></h2>
+<div id="cancel" onclick="document.getElementById('cancel-proxy').click()">✖</div>
+<div id="confirm" onclick="document.getElementById('confirm-proxy').click()">✔</div>
+</dialog>
+<button hidden id="cancel-proxy">Cancel proxy</button>
+<button hidden id="confirm-proxy">Confirm proxy</button>
+</main>
+<script>
+const byId = id => document.getElementById(id);
+const modal = byId('modal');
+let opener;
+byId('reset').onclick = () => { byId('active').value = 'Original'; };
+for (const mode of ['delete', 'override']) {
+  byId(mode).onclick = () => {
+    opener = byId(mode);
+    byId('heading').textContent = mode === 'delete' ? 'Confirm deletion' : 'Confirm override';
+    modal.showModal();
+  };
+}
+function close() {
+  modal.close();
+  opener.focus();
+}
+byId('cancel-proxy').onclick = close;
+byId('confirm-proxy').onclick = () => {
+  if (opener.id === 'delete') byId('target').remove();
+  else byId('operation').textContent = 'Override accepted';
+  close();
+};
+</script>
+</html>
