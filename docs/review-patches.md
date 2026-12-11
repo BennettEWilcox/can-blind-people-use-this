@@ -27,3 +27,30 @@ all resulting file hashes, then runs the ordinary scanner before and after.
 It requires the selected finding to disappear and unrelated observations to
 remain. This static verification does not write to the original project
 and does not establish runtime behavior or authorize external application.
+
+## Local CLI review and disposable application
+
+Select one finding by project-relative file and line. Pass `--column`
+with the one-based byte column if the line has several findings.
+
+    cbput review-correction /path/to/project --file app.py --line 3
+
+Review the source-backed name and approve the exact wording before
+exporting a patch:
+
+    cbput review-correction /path/to/project --file app.py --line 3 --approve-name 'Hide Details' --patch-output /path/to/new-review.patch
+
+After inspecting the patch, supply its exact reported SHA-256 to apply
+and verify it in scratch and export a new disposable Python source copy:
+
+    cbput review-correction /path/to/project --file app.py --line 3 --approve-name 'Hide Details' --approve-patch-sha256 HASH --apply-to-copy /path/to/new-copy
+
+The export must be outside the input checkout. Its parent must exist and
+the destination must be new. It contains only the captured Python source
+files, without Git metadata, app assets, installed dependencies or user
+data. A copy error may leave partial files at the new destination. Treat
+an export as verified only when the command reports success. The input
+checkout and any existing outputs are preserved. Use forward slashes in
+project-relative paths. The result identifies source-only validation and
+does not authorize or perform deployment, runtime checks, or external
+submissions.

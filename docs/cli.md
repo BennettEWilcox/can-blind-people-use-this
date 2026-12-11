@@ -65,3 +65,12 @@ GitHub code scanning can consume SARIF in a separately approved workflow
 with the required repository permissions. CBPUT exports locally and does
 not authenticate or upload. These entries describe potential source-level
 accessibility barriers. [GitHub SARIF support](https://docs.github.com/en/code-security/reference/code-scanning/sarif-files/sarif-support)
+
+## Review a source correction
+
+    cbput review-correction /path/to/project --file app.py --line 3
+
+The command reports one finding's recommendation or reason for abstention.
+See [reviewable patches](review-patches.md) for exact name and patch-hash
+approval, export, and source-only verification. Scan reports and local
+remediation commands do not submit changes to GitHub.

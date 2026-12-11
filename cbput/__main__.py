@@ -11,6 +11,8 @@ from cbput.reporters.json import render_json
 from cbput.reporters.markdown import render_markdown
 from cbput.reporters.sarif import render_sarif
 from cbput.reporters.filters import filter_result
+from cbput.review_command import review_correction
+from cbput.source_edits import SourceEditError
 
 
 def positive_integer(value):
@@ -100,7 +102,27 @@ def main():
         help="Maximum source-file size in MiB. Default: 10.",
     )
 
+    review = commands.add_parser(
+        "review-correction", help="Review one source-backed correction and optionally verify an approved patch in a new copy."
+    )
+    review.add_argument("path", help="Root of the source project.")
+    review.add_argument("--file", required=True, help="Project-relative Python file, using forward slashes.")
+    review.add_argument("--line", required=True, type=positive_integer)
+    review.add_argument("--column", type=positive_integer, help="Optional one-based UTF-8 byte column.")
+    review.add_argument("--approve-name", help="Explicitly approve the exact recommendation for source review.")
+    output = review.add_mutually_exclusive_group()
+    output.add_argument("--patch-output", type=Path, help="Write the patch to a new file for review.")
+    output.add_argument("--apply-to-copy", type=Path, help="Export a new verified, disposable Python source copy.")
+    review.add_argument("--approve-patch-sha256", help="Approve the exact patch hash before applying in a copy.")
+
     args = parser.parse_args()
+
+    if args.command == "review-correction":
+        try:
+            return review_correction(args)
+        except (OSError, SyntaxError, UnicodeError, LookupError, SourceEditError) as error:
+            print(f"Correction review error: {error}", file=sys.stderr)
+            return 2
 
     if args.command != "scan":
         parser.print_help()

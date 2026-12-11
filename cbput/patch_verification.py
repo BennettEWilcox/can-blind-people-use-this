@@ -4,6 +4,7 @@ from collections import Counter
 from dataclasses import dataclass
 from hashlib import sha256
 import os
+import shutil
 from pathlib import Path
 import subprocess
 from tempfile import TemporaryDirectory
@@ -36,12 +37,22 @@ def _scan(root):
     return result
 
 
-def verify_patch_in_copy(analysis, selected, patch: ReviewPatch, *, approved_patch_sha256):
-    """Require exact patch approval, apply in scratch, and independently rescan."""
+def verify_patch_in_copy(analysis, selected, patch: ReviewPatch, *, approved_patch_sha256, destination=None):
+    """Apply in scratch, independently rescan, and optionally export a new source copy."""
     if approved_patch_sha256 != patch.sha256:
         raise SourceEditError("Explicit approval of the exact review patch hash is required.")
     if generate_review_patch(analysis, selected, approved_name=patch.name) != patch:
         raise SourceEditError("The reviewed patch could not be reproduced from the current analysis.")
+
+    if destination is not None:
+        destination = Path(destination).expanduser()
+        if destination.exists() or destination.is_symlink():
+            raise SourceEditError("The disposable destination must not already exist.")
+        destination = destination.resolve()
+        if destination.is_relative_to(analysis.snapshot.root.resolve()):
+            raise SourceEditError("The disposable destination must be outside the source checkout.")
+        if not destination.parent.is_dir():
+            raise SourceEditError("The disposable destination parent must already exist.")
 
     env = {key: value for key, value in os.environ.items() if not key.startswith("GIT_")}
     env.update({"GIT_CONFIG_NOSYSTEM": "1", "GIT_CONFIG_GLOBAL": os.devnull})
@@ -86,6 +97,8 @@ def verify_patch_in_copy(analysis, selected, patch: ReviewPatch, *, approved_pat
                                       for item in after.findings)
             if expected_findings != actual_findings:
                 raise SourceEditError("Independent rescan detected an unexpected change to findings.")
+            if destination is not None:
+                shutil.copytree(root, destination)
             return PatchVerification(patch.sha256, len(before.findings), len(after.findings), len(actual_files))
     except (OSError, subprocess.SubprocessError) as error:
         raise SourceEditError(f"Disposable verification failed: {error}") from error

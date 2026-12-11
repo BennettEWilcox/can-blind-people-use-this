@@ -247,3 +247,9 @@ scope and before-state, requires case-specific activation confirmation,
 and records browser semantics, axe-core findings, focus and before/after
 behavior separately. Configuration and syntax checks passed; no live
 frozen app execution or VoiceOver result is claimed.
+
+The local `review-correction` CLI exposes the approved-name preview,
+reviewable patch export, and exact-hash verification and application to a
+new disposable Python source copy. It never overwrites the source checkout,
+an existing patch file or an existing copy destination. Runtime-dependent
+corrections remain gated by evidence.
