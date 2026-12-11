@@ -350,3 +350,21 @@ separate written agreement. The public notice grants no additional
 rights. Execution of commercial agreements and acceptance of external
 contributions requiring commercial relicensing rights are deferred.
 Public pushes and publication remain on hold pending approval.
+
+### Coordinated correction transaction staging
+
+The experimental transaction API previews fingerprinted byte edits across an
+explicit file scope, including auxiliary JavaScript and CSS. It reuses the
+single-file overlap and Python validation logic. The approved manifest binds
+the before and after bytes, modes, and required validation checks. The API
+stages privately, rechecks baseline and candidate bytes, and publishes a
+completion record only after the supplied validators pass. A failure
+discards the owned stage and leaves the baseline untouched. This API is not
+connected to automatic correction or the existing single-file CLI.
+
+Deletion Cancel is still blocked for generated application correction. The
+frozen source uses the shared deletion dialog for voice, custom-model and
+audiobook cases. Existing independent behavior evidence establishes
+audiobook cancellation only. A complete generated correction must either
+prove and preserve all affected contexts or introduce a proven,
+context-specific guard. Override Confirm remains ineligible.
