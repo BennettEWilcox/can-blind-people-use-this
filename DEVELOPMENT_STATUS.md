@@ -240,3 +240,10 @@ session on December 10, 2026. Chromium 159.0.8154.59 rendered the probe and
 exited 0 with its sandbox enabled. This supports the execution-boundary
 diagnosis for the Codex-side failure. The surrogate, frozen app, axe-core
 checks, and VoiceOver verification have not run.
+
+The supervised frozen-app runner is ready for a prepared loopback instance
+and a completed fixture recipe. It verifies source identity, process
+scope and before-state, requires case-specific activation confirmation,
+and records browser semantics, axe-core findings, focus and before/after
+behavior separately. Configuration and syntax checks passed; no live
+frozen app execution or VoiceOver result is claimed.

@@ -14,3 +14,7 @@ include benchmarks/runtime-tools/package-lock.json
 include benchmarks/runtime-tools/probe.mjs
 include benchmarks/runtime-tools/surrogate.html
 include benchmarks/runtime-tools/surrogate.mjs
+include benchmarks/runtime-tools/frozen.mjs
+include benchmarks/runtime-tools/frozen-config.mjs
+include benchmarks/runtime-tools/frozen-config.test.mjs
+include benchmarks/runtime-tools/frozen.example.json

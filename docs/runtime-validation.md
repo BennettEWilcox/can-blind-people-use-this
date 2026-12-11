@@ -211,3 +211,45 @@ desktop supervisor is available.
 Runtime and manual screen reader verification remain release acceptance
 requirements. A browser configuration test, launch probe, or surrogate
 result does not satisfy the frozen app checks.
+
+## Supervised frozen-app runner
+
+The runner attaches to a separately prepared app. It never starts the
+stock launcher or installs packages. Before creating a browser context
+and before activating a control, it checks the frozen revision and file
+hash, clean tracked source, the listener PID's checkout working directory,
+and its exclusive TCP listener on the configured IPv4 loopback port.
+It blocks non-origin requests and WebSocket connections in the browser
+context. App process egress containment and disposable storage must
+already be verified by the supervisor.
+
+Copy `benchmarks/runtime-tools/frozen.example.json` to private scratch
+storage. Complete all five fixture recipes from the disposable app, using
+unique selectors for the actual rendered triggers and a focusable start
+point for keyboard traversal. Set the checkout, loopback URL and actual
+listener PID and attest to containment only after verifying it. For the
+modals, record an expected focus-return target and an observable state or
+item representing the effect. Fixture expectations must distinguish
+unchanged cancel cases from changed confirm cases and preserve a neighbor.
+Keep recipe text free of personal data and credentials.
+
+From a supervised Mac desktop Terminal, using the preserved toolchain and
+signed Headless Shell executable that passed the offline probe:
+
+    node benchmarks/runtime-tools/frozen.mjs /path/to/toolchain /path/to/recipe.json /path/to/new-runtime-report.json /path/to/chrome-headless-shell
+
+The runner uses a visible browser so the operator can set up each case in
+a fresh context. Each case first asks for readiness, verifies preconditions,
+captures ARIA and scoped axe-core observations, and checks keyboard focus
+through up to twelve Tab presses. It requires a second, case-specific
+confirmation before a single activation. If keyboard reachability was not
+observed, it exercises the configured rendered trigger by pointer and
+records that limitation. It checks the before and after fixture state,
+focus return for dialogs, and before and after accessibility evidence.
+
+The report is private and written to a new file only. It preserves partial
+results and stops after a failed assertion. Review the report for actual
+behavior and accessibility failures; a captured case is not a conformance
+claim. VoiceOver observations must be collected separately. Configuration
+tests and JavaScript syntax checks passed locally. This full runner has not
+yet been exercised against the frozen app.

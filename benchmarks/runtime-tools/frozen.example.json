@@ -1,0 +1,146 @@
+{
+  "checkout": "REPLACE_ME_FROZEN_CHECKOUT",
+  "url": "http://127.0.0.1:7860/",
+  "listenerPid": 0,
+  "isolation": {
+    "disposableData": false,
+    "offlineExceptLoopback": false,
+    "noInstallers": false,
+    "sharingDisabled": false
+  },
+  "cases": {
+    "block-reset": {
+      "setup": "REPLACE_ME_INSTRUCTIONS_FOR_block-reset",
+      "trigger": "REPLACE_ME_RENDERED_TRIGGER_SELECTOR",
+      "keyboardStart": "REPLACE_ME_FOCUSABLE_START_SELECTOR",
+      "scope": "REPLACE_ME_BEFORE_SNAPSHOT_SCOPE",
+      "afterScope": "REPLACE_ME_AFTER_SNAPSHOT_SCOPE",
+      "checks": {
+        "target": {
+          "selector": "REPLACE_ME_ACTIVE_BLOCK",
+          "kind": "value",
+          "before": "Edited fixture text",
+          "after": "Original fixture text"
+        },
+        "neighbor": {
+          "selector": "REPLACE_ME_ADJACENT_BLOCK",
+          "kind": "value",
+          "before": "Keep this adjacent block",
+          "after": "Keep this adjacent block"
+        }
+      }
+    },
+    "deletion-cancel": {
+      "setup": "REPLACE_ME_INSTRUCTIONS_FOR_deletion-cancel",
+      "trigger": "REPLACE_ME_RENDERED_TRIGGER_SELECTOR",
+      "keyboardStart": "REPLACE_ME_FOCUSABLE_START_SELECTOR",
+      "scope": "REPLACE_ME_BEFORE_SNAPSHOT_SCOPE",
+      "afterScope": "REPLACE_ME_AFTER_SNAPSHOT_SCOPE",
+      "checks": {
+        "dialog": {
+          "selector": "#custom-gr_modal",
+          "kind": "visible",
+          "before": true,
+          "after": false
+        },
+        "neighbor": {
+          "selector": "REPLACE_ME_NEIGHBORING_ITEM",
+          "kind": "present",
+          "before": true,
+          "after": true
+        },
+        "target": {
+          "selector": "REPLACE_ME_DISPOSABLE_SELECTED_ITEM",
+          "kind": "present",
+          "before": true,
+          "after": true
+        }
+      },
+      "returnFocus": "REPLACE_ME_EXPECTED_FOCUS_RETURN_SELECTOR"
+    },
+    "deletion-confirm": {
+      "setup": "REPLACE_ME_INSTRUCTIONS_FOR_deletion-confirm",
+      "trigger": "REPLACE_ME_RENDERED_TRIGGER_SELECTOR",
+      "keyboardStart": "REPLACE_ME_FOCUSABLE_START_SELECTOR",
+      "scope": "REPLACE_ME_BEFORE_SNAPSHOT_SCOPE",
+      "afterScope": "REPLACE_ME_AFTER_SNAPSHOT_SCOPE",
+      "checks": {
+        "dialog": {
+          "selector": "#custom-gr_modal",
+          "kind": "visible",
+          "before": true,
+          "after": false
+        },
+        "neighbor": {
+          "selector": "REPLACE_ME_NEIGHBORING_ITEM",
+          "kind": "present",
+          "before": true,
+          "after": true
+        },
+        "target": {
+          "selector": "REPLACE_ME_DISPOSABLE_SELECTED_ITEM",
+          "kind": "present",
+          "before": true,
+          "after": false
+        }
+      },
+      "returnFocus": "REPLACE_ME_EXPECTED_FOCUS_RETURN_SELECTOR"
+    },
+    "override-cancel": {
+      "setup": "REPLACE_ME_INSTRUCTIONS_FOR_override-cancel",
+      "trigger": "REPLACE_ME_RENDERED_TRIGGER_SELECTOR",
+      "keyboardStart": "REPLACE_ME_FOCUSABLE_START_SELECTOR",
+      "scope": "REPLACE_ME_BEFORE_SNAPSHOT_SCOPE",
+      "afterScope": "REPLACE_ME_AFTER_SNAPSHOT_SCOPE",
+      "checks": {
+        "dialog": {
+          "selector": "#custom-gr_modal",
+          "kind": "visible",
+          "before": true,
+          "after": false
+        },
+        "neighbor": {
+          "selector": "REPLACE_ME_NEIGHBORING_ITEM",
+          "kind": "present",
+          "before": true,
+          "after": true
+        },
+        "target": {
+          "selector": "REPLACE_ME_OPERATION_INDICATOR",
+          "kind": "text",
+          "before": "REPLACE_ME_OPERATION_BEFORE",
+          "after": "REPLACE_ME_OPERATION_BEFORE"
+        }
+      },
+      "returnFocus": "REPLACE_ME_EXPECTED_FOCUS_RETURN_SELECTOR"
+    },
+    "override-confirm": {
+      "setup": "REPLACE_ME_INSTRUCTIONS_FOR_override-confirm",
+      "trigger": "REPLACE_ME_RENDERED_TRIGGER_SELECTOR",
+      "keyboardStart": "REPLACE_ME_FOCUSABLE_START_SELECTOR",
+      "scope": "REPLACE_ME_BEFORE_SNAPSHOT_SCOPE",
+      "afterScope": "REPLACE_ME_AFTER_SNAPSHOT_SCOPE",
+      "checks": {
+        "dialog": {
+          "selector": "#custom-gr_modal",
+          "kind": "visible",
+          "before": true,
+          "after": false
+        },
+        "neighbor": {
+          "selector": "REPLACE_ME_NEIGHBORING_ITEM",
+          "kind": "present",
+          "before": true,
+          "after": true
+        },
+        "target": {
+          "selector": "REPLACE_ME_OPERATION_INDICATOR",
+          "kind": "text",
+          "before": "REPLACE_ME_OPERATION_BEFORE",
+          "after": "REPLACE_ME_OPERATION_AFTER"
+        }
+      },
+      "returnFocus": "REPLACE_ME_EXPECTED_FOCUS_RETURN_SELECTOR"
+    }
+  }
+}
