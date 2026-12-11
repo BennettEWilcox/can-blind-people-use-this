@@ -267,3 +267,8 @@ The supervised frozen-app runner rejects an explicit Headless Shell
 binary. Use installed desktop Chrome or the pinned headed WebKit build
 so an operator can set up each fixture in a visible browser. The offline
 probe remains a separate check.
+
+The independent eligibility follow-up recovered project-import evidence
+for AUTOMATIC1111 and mutable registry event hints for Text Generation
+WebUI. The hints improve triage only; correction eligibility is unchanged.
+All real findings remain withheld. See [independent validation](docs/independent-validation.md#correction-eligibility-follow-up).

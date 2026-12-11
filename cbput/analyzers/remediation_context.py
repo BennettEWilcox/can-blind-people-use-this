@@ -24,6 +24,13 @@ class CallbackContext:
 
 
 @dataclass(frozen=True)
+class RegistryEventHint:
+    event: str
+    line: int
+    callback: str
+
+
+@dataclass(frozen=True)
 class ControlContext:
     finding: Finding
     constructor: str
@@ -36,6 +43,8 @@ class ControlContext:
     callbacks: tuple[CallbackContext, ...] = ()
     naming_evidence: str = ""
     uncertainties: tuple[str, ...] = ()
+    registry_target: str = ""
+    registry_event_hints: tuple[RegistryEventHint, ...] = ()
 
 
 def expression(node):
@@ -65,6 +74,42 @@ def callback_signature(callback, bindings):
     return result
 
 
+def _registry_key(node, bindings):
+    """Match a literal registry slot under a shared lexical root."""
+    if not isinstance(node, ast.Subscript) or not isinstance(node.slice, ast.Constant):
+        return None
+    if not isinstance(node.slice.value, str):
+        return None
+    root = node.value
+    attributes = []
+    while isinstance(root, ast.Attribute):
+        attributes.append(root.attr)
+        root = root.value
+    identity = bindings.identity(root)
+    if identity is None:
+        return None
+    return identity, tuple(reversed(attributes)), node.slice.value
+
+
+def _registry_hints(tree, target, bindings):
+    key = _registry_key(target, bindings)
+    if key is None:
+        return ()
+    if any(
+        isinstance(node, ast.Subscript) and node is not target
+        and isinstance(node.ctx, (ast.Store, ast.Del)) and _registry_key(node, bindings) == key
+        for node in ast.walk(tree)
+    ):
+        return ()
+    hints = []
+    for event, arguments in event_calls(tree):
+        if _registry_key(event.func.value, bindings) != key:
+            continue
+        callback = arguments.get("fn", event.args[0] if event.args else None)
+        hints.append(RegistryEventHint(event.func.attr, event.lineno, expression(callback)))
+    return tuple(sorted(hints, key=lambda hint: (hint.line, hint.event, hint.callback)))
+
+
 def collect_control_context(tree, finding, imported_bindings=None):
     """Collect evidence without inferring control intent."""
     if finding.rule_id != "CBPUT-GR001":
@@ -81,11 +126,15 @@ def collect_control_context(tree, finding, imported_bindings=None):
     uncertainties = []
     if any(item.arg is None for item in call.keywords) or any(isinstance(item, ast.Starred) for item in call.args):
         uncertainties.append("Expanded constructor arguments are unresolved.")
-    targets = [node.targets[0] for node in ast.walk(tree) if isinstance(node, ast.Assign) and node.value is call and len(node.targets) == 1 and isinstance(node.targets[0], ast.Name)]
-    variable = targets[0].id if len(targets) == 1 else ""
-    identity = bindings.identity(targets[0]) if len(targets) == 1 else None
-    if identity is not None and identity is not targets[0]:
+    targets = [node.targets[0] for node in ast.walk(tree)
+               if isinstance(node, ast.Assign) and node.value is call and len(node.targets) == 1]
+    target = targets[0] if len(targets) == 1 else None
+    variable = target.id if isinstance(target, ast.Name) else ""
+    identity = bindings.identity(target)
+    if identity is not None and identity is not target:
         identity = None
+    registry_target = expression(target) if _registry_key(target, bindings) is not None else ""
+    registry_event_hints = _registry_hints(tree, target, bindings) if registry_target else ()
     if identity is None:
         uncertainties.append("Unique control binding not established.")
     label_node = keywords.get("value", call.args[0] if call.args else None)
@@ -119,4 +168,4 @@ def collect_control_context(tree, finding, imported_bindings=None):
                     **signature,
                 ))
     callbacks.sort(key=lambda item: (item.line, item.event, item.expression))
-    return ControlContext(finding=finding, constructor=expression(call.func), variable=variable, label=label, element_id=element_id, element_id_expression=expression(id_node), css_classes=css_classes, visibility_expression=expression(keywords.get("visible")), callbacks=tuple(callbacks), naming_evidence=finding.evidence, uncertainties=tuple(uncertainties))
+    return ControlContext(finding=finding, constructor=expression(call.func), variable=variable, label=label, element_id=element_id, element_id_expression=expression(id_node), css_classes=css_classes, visibility_expression=expression(keywords.get("visible")), callbacks=tuple(callbacks), naming_evidence=finding.evidence, uncertainties=tuple(uncertainties), registry_target=registry_target, registry_event_hints=registry_event_hints)

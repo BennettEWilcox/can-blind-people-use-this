@@ -43,6 +43,8 @@ def _interpret(behavior, evidence):
         return "conflicting", "Source paths can produce opposite visibility effects on the same target."
     if len(behavior.callbacks) > 1 or len(evidence) > 1:
         return "ambiguous", "Several callbacks or effects need to be distinguished."
+    if behavior.context.registry_target:
+        return "ambiguous", "A mutable control registry needs independent binding and behavior verification."
     if behavior.proxy_indicators or behavior.context.uncertainties:
         return "ambiguous", "The applicable control or its context needs independent review."
     if (len(behavior.callbacks) != 1 or behavior.callbacks[0].event != "click"

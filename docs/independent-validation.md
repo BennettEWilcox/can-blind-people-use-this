@@ -148,3 +148,26 @@ workflow, Text Generation WebUI's 15 went to review, and Fooocus had no
 detected candidates. These limits prevent a demonstrated correction on the
 unmodified independent applications. No benchmark expectation or target
 source was edited to obtain a candidate.
+
+### Correction eligibility follow-up
+
+A separate diagnostic used project import bindings from the files that
+parsed successfully under strict settings. The omitted files still block
+a complete correction snapshot. This diagnostic did not emit patches.
+
+- All 16 AUTOMATIC1111 findings failed the direct Gradio constructor
+  requirement. Project context recovered 15 review dispositions and one
+  abstention. The earlier diagnostic without project import bindings
+  could not establish their control contexts.
+- Thirteen Text Generation WebUI controls require CSS and layout review,
+  and two have hidden or unresolved visibility. Fourteen are assigned to
+  literal slots in a mutable widget registry. Nine had a matching
+  same-file registration. For example, the character-delete icon's
+  registered expression reveals a visibility update, which is distinct
+  from the eventual deletion action. These hints do not establish
+  runtime binding, callback behavior or rendered identity.
+- Fooocus still had zero in-scope findings.
+
+The context analyzer now retains the literal slot and those event
+registration hints for human review. It keeps them separate from proven
+callback bindings. No independent application patch was eligible.
