@@ -234,3 +234,9 @@ The existing GitHub CI matrix now invokes the strict regression command
 and carries warning and bytecode settings into test subprocesses. The
 matrix and action versions are unchanged. This configuration was reviewed
 locally and has not been run on hosted workers at this revision.
+
+The supervised Chromium offline probe passed in the Mac desktop login
+session on December 10, 2026. Chromium 159.0.8154.59 rendered the probe and
+exited 0 with its sandbox enabled. This supports the execution-boundary
+diagnosis for the Codex-side failure. The surrogate, frozen app, axe-core
+checks, and VoiceOver verification have not run.

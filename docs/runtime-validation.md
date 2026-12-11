@@ -78,8 +78,13 @@ data URL, outside Playwright but inside the same Codex execution environment.
 The direct process returned 133 without rendering. Chromium reported
 `bootstrap_check_in ... MachPortRendezvousServer: Permission denied (1100)`.
 This isolates the failure to browser startup or the host execution boundary.
-It is consistent with the Codex process sandbox. A comparison run from the
-Mac desktop login session is still needed to establish the cause conclusively.
+A supervised Mac desktop probe of the same preserved Headless Shell build
+passed on December 10, 2026 at about 7:28 p.m. Eastern. Playwright 1.65.2
+rendered the offline document in Chromium 159.0.8154.59, and both browser
+and probe exited 0 with the Chromium sandbox enabled. That comparison
+supports a Codex execution boundary explanation for the Chromium failure.
+It does not isolate the exact permission or explain WebKit's separate
+abort. The original desktop diagnostics are preserved outside Git.
 
 From the Mac mini desktop, use the pinned scratch toolchain to run:
 
@@ -186,13 +191,11 @@ desktop supervisor is available.
    pinned browser. It starts no app, serves no network content and uses a
    fresh browser context. If it quits, stop that path and retain the timestamp,
    exit, and browser crash report. Do not retry repeatedly.
-3. If the desktop probe passes, compare it with the same binary, arguments
-   and environment inside Codex only while supervised. Compare the browser
-   exit and macOS diagnostic messages for the two processes. The existing
-   Chromium Mach bootstrap denial is evidence of a process-boundary failure.
-   A desktop pass and a Codex failure would strengthen that diagnosis.
-   Keep WebKit's abort separate unless its crash report establishes a common
-   cause. Do not expand sandbox permissions to force either process to pass.
+3. Use the recorded Chromium desktop pass and Codex-side Mach bootstrap
+   denial as the initial comparison. Do not repeat the Codex launch unless
+   a supervised investigation needs more evidence. Keep WebKit's abort
+   separate unless its crash report establishes a common cause. Do not
+   expand sandbox permissions to force a launch.
 4. For native Safari, have the supervisor review and explicitly enable only
    Safari WebDriver automation in the dedicated test account if needed.
    Verify SafariDriver listens only on loopback, use its isolated automation
