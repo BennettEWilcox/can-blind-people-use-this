@@ -364,12 +364,22 @@ completion record only after the supplied validators pass. A failure
 discards the owned stage and leaves the baseline untouched. This API is not
 connected to automatic correction or the existing single-file CLI.
 
-Deletion Cancel is still blocked for generated application correction. The
-frozen source uses the shared deletion dialog for voice, custom-model and
-audiobook cases. Existing independent behavior evidence establishes
-audiobook cancellation only. A complete generated correction must either
-prove and preserve all affected contexts or introduce a proven,
-context-specific guard. Override Confirm remains ineligible.
+The frozen deletion dialog shares Cancel across audiobook, voice and
+custom-model contexts. Supervised Chromium runs verified all three with
+synthetic fixtures. Each Cancel closed its dialog, forwarded one event,
+and preserved the target and neighboring fixtures byte for byte. The
+voice and custom-model runs used normal session restoration, with the
+exact synthetic selection verified in the UI before activation.
+
+A fresh disposable checkout reproduced the conditional forwarding
+candidate and shared deletion callback. CBPUT's observation correlator
+could not bind the three observed outcomes to the nested renderer and its
+mutable session contexts. The generator withheld the edit. A coordinated
+correction still needs a source-backed mapping for all affected contexts
+or a proven context-specific guard. No generated transaction was staged
+and no corrected browser result is claimed. The earlier hand-authored
+prototype remains separate evidence. VoiceOver and Guidepup remain
+deferred for v0.2.0. Override Confirm remains ineligible.
 
 ### Bounded dialog state correlation
 
@@ -389,3 +399,30 @@ Strict validation passed 478 tests and both original frozen benchmarks.
 A strict source scan of the independent AUTOMATIC1111, Text Generation WebUI
 and Fooocus checkouts found no eligible alternative correction. Existing
 source parse errors remain visible in those scans.
+
+### Product workflow requirements
+
+The [product workflow requirements](docs/product-workflow-requirements.md)
+record independently selectable operations, resumable checkpoints, correction
+review, application and publication approvals, and screenshot evidence.
+They leave current release acceptance and Core/Spatial boundaries in place.
+
+### Revised v0.2.0 validation scope
+
+Manual VoiceOver and automated screen reader validation are deferred and
+are not v0.2.0 release prerequisites. VoiceOver behavior has not been
+independently verified. The Guidepup research and separate approval plan
+are retained for later development. Continue requiring applicable source,
+browser accessibility tree, keyboard, pointer, visual, callback and
+functional regression evidence. The browser results do not establish
+screen reader usability. Existing correction eligibility and all other
+release acceptance requirements remain in force.
+
+### Release readiness and planning
+
+The [release readiness checkpoint](docs/v0.2-release-checkpoint.md)
+records the bounded four-application Gradio investigation, outstanding
+acceptance work, and sequencing options. The
+[prioritized backlog](docs/backlog.md) records the Deletion Cancel
+correlation estimate and accessible local AI coding environment objective.
+Formal Agile sprints begin after publication.

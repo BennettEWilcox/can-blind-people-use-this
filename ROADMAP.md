@@ -2,6 +2,9 @@
 
 This roadmap describes intended development directions, not commitments to specific release dates.
 
+The [Agile development operating model](docs/development-operating-model.md)
+starts after v0.2.0 publication.
+
 ## Pre-1.0 versioning
 
 Use `0.N.P` for published package versions and `v0.N.P` for release tags.
@@ -33,7 +36,7 @@ Version metadata is changed during release preparation.
 7. Verify corrected source through rescanning. (Implemented and demonstrated with disposable source)
 8. Implement differential analysis. (Implemented for the supported static correction workflow)
 9. Implement SARIF and GitHub integration. (Local SARIF export implemented; authorized hosted ingestion pending)
-10. Establish independent runtime accessibility validation. (Frozen Chromium behavior and hand-authored prototype comparisons recorded; generated application correction and VoiceOver checks pending)
+10. Establish independent runtime accessibility validation. (Frozen Chromium behavior and hand-authored prototype comparisons recorded; generated application correction pending; VoiceOver verification deferred)
 11. Conduct a second ebook2audiobook audit and upstream contribution. (Fresh source audit complete; independent validation of upstream corrections and authorized contribution pending)
 12. Complete release validation, documentation and publication. (Local packaging and strict validation complete; hosted cross-platform runs and publication pending)
 
@@ -193,7 +196,9 @@ CBPUT must distinguish source-code analysis, automated runtime testing and human
 - Investigate Playwright and axe-core as independent validation tools.
 - Inspect rendered accessible names, roles, states and relationships.
 - Evaluate keyboard operation, focus management and dynamic interface changes.
-- Conduct manual screen reader testing of affected functionality.
+- Conduct manual screen reader testing of affected functionality according to
+  the applicable milestone. Record screen reader usability separately
+  from automated browser accessibility evidence.
 - Preserve application behavior and verify functional regressions.
 - Record application revisions, test environments and validation results.
 - Report unsupported, untested and inconclusive conditions explicitly.
@@ -208,11 +213,18 @@ CBPUT must distinguish source-code analysis, automated runtime testing and human
 - Eliminate false positives and unnecessary naming changes.
 - Generate and review contextual source corrections.
 - Apply approved corrections on a dedicated contribution branch.
-- Rescan corrected source and perform independent runtime and manual screen reader testing.
+- Rescan corrected source and independently validate applicable browser
+  accessibility-tree properties, keyboard navigation and activation,
+  pointer interaction, focus, visual preservation, callback behavior,
+  and functional regressions.
 - Submit an upstream accessibility pull request before publication.
 - Address substantive reviewer concerns before release.
 - Upstream acceptance is preferred but is not a mandatory release condition.
 - Publish a reproducible case study documenting results and limitations.
+
+### v0.2.0 screen reader scope
+
+Manual VoiceOver and automated screen reader validation are deferred beyond v0.2.0 and are not release prerequisites. VoiceOver behavior has not been independently verified. Report browser-validated names, roles, states, keyboard behavior and pointer interaction as browser evidence. The Guidepup pilot, installation, and permissions work remain deferred. Correction eligibility and all other release requirements remain in force.
 
 ## Commercial development principles
 

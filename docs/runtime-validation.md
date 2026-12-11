@@ -114,14 +114,16 @@ For the frozen app run, record and verify these prerequisites:
    keyboard reachable, which node appears in the accessibility snapshot, and
    which activation reaches the behavior. Keep scoped axe-core results
    separate from the before-and-after state assertions.
-5. When the owner returns, record VoiceOver announcements, keyboard
-   activation, focus return, and any divergence from Playwright's evidence.
+5. In a later approved screen reader session, record VoiceOver announcements,
+   keyboard activation, focus return, and any divergence from browser evidence.
    Mark unperformed or inconclusive checks explicitly and retain the exact
    browser, app revision, fixture setup and state for reproduction.
 
 Do not grant broad execution access or remove browser security flags to
-make a test pass. The runtime and VoiceOver checks are release gates that
-remain open.
+make a test pass. Applicable browser and functional checks remain v0.2.0
+release requirements. VoiceOver behavior has not been independently
+verified. Manual VoiceOver and automated screen reader validation are
+deferred, including Guidepup installation and configuration.
 
 ## Safari and Playwright WebKit alternatives
 
@@ -204,13 +206,14 @@ desktop supervisor is available.
    restrictions, or other Safari security settings.
 5. After an offline probe passes, run the disposable surrogate, then the
    isolated, checksum-matched app under the requirements above. Record
-   browser, axe-core, and behavioral results separately. Schedule VoiceOver
-   observations with the owner for all five controls. If the frozen app or a
+   browser, axe-core, and behavioral results separately. Retain the manual
+   VoiceOver procedure for later approved work. If the frozen app or a
    control cannot be exercised safely, mark that check pending.
 
-Runtime and manual screen reader verification remain release acceptance
-requirements. A browser configuration test, launch probe, or surrogate
-result does not satisfy the frozen app checks.
+Applicable runtime browser and functional verification remain v0.2.0
+release requirements. A browser configuration test, launch probe, or
+surrogate result does not satisfy the frozen app checks. Screen reader
+observations, when collected later, are a separate evidence record.
 
 ## Supervised frozen-app runner
 
