@@ -136,3 +136,30 @@ If that revision already gives both states adequate names, preserve it.
 If a defect remains, require independently verified rendered evidence
 and let CBPUT propose an edit only where its own source trace establishes
 ownership and eligibility.
+
+## Supervised Play/Pause validation
+
+Contained Chromium 159.0.8154.59 verified the native button and active
+playback on both the pinned upstream revision and the separate
+contributor revision. On pinned upstream
+`18ad1320181bb8d46f5a430212332d860f002397`, the browser continued to
+expose “Play the selected voice” during playback, when activation
+would pause it. On the contributor's
+`db79f1f2ef8488eae1860a74de323552df6ee8e6`, the browser exposed
+“Pause the selected voice” while the sample played and restored
+“Play the selected voice” on pause or when another block took over.
+
+Both revisions supported keyboard and pointer activation, with focus
+on the action in the recorded activation samples. Actual media time
+advanced, the active sample transferred to another block, and the
+first slot on page two retained the appropriate behavior for Block 15.
+The independent comparison used separate disposable stages and the
+same synthetic document and voice sample. These observations cover
+the tested browser, controls and states.
+
+CBPUT's source review at the original button declaration returned
+manual review with no proposed name. The existing contributor change
+uses the application's naming mechanism, and the tested revision
+already provides adequate names in these states. No duplicate naming
+mechanism or generated edit was introduced. The contributor result
+does not satisfy the separate CBPUT-generated correction requirement.

@@ -526,3 +526,10 @@ fork. The approved disposable application runtime could not be restored
 from the remaining local material. No real application or browser ran.
 The [upstream audit](docs/upstream-audit.md#playpause-source-comparison)
 records the evidence boundary. No generated correction was eligible.
+
+B006 independently confirmed stale Play naming during actual playback
+on the pinned upstream revision. The existing contributor revision
+exposed Play and Pause appropriately in the same contained Chromium
+procedure, including the reused slot on page two. The result is
+attributed to the contributor change. CBPUT returned manual review and
+generated no edit. See the [upstream audit](docs/upstream-audit.md#supervised-playpause-validation).
