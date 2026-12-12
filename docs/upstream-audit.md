@@ -112,3 +112,27 @@ produced 24 equivalent findings and zero scan errors in each revision.
 The unpacked CBPUT wheel also exported 24 SARIF results with
 repository-relative locations for the pinned base. This recheck leaves
 the fresh release-candidate audit and rendered validation outstanding.
+
+## Play/Pause source comparison
+
+The pinned upstream naming function reapplies a fixed Play label when the
+chapter voice button's glyph changes to Pause. The separate collaborator
+fork commit `db79f1f2ef8488eae1860a74de323552df6ee8e6` adds localized Pause
+labels and selects the label from the glyph using the existing naming
+and tooltip mechanism. The same change covers the general voice preview.
+This fork change predates the CBPUT comparison.
+
+An offline Node replay of the exact naming functions with a synthetic DOM
+interface confirmed the baseline's fixed Play attribute. The fork's
+function assigned Pause to the active button, restored Play when it was
+inactive or remounted, and preserved an unrelated control's name.
+The replay supplied glyph changes and invoked the observer callback.
+Browser scheduling, Gradio mounting, playback, keyboard and pointer
+activation, and the accessibility tree remain unverified.
+
+Prefer the existing naming mechanism if the real-app evidence confirms
+a defect. First compare the final audit revision with this fork change.
+If that revision already gives both states adequate names, preserve it.
+If a defect remains, require independently verified rendered evidence
+and let CBPUT propose an edit only where its own source trace establishes
+ownership and eligibility.

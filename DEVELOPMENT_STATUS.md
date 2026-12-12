@@ -517,3 +517,12 @@ checks. The extracted source distribution passed all 491 strict tests,
 and the unpacked wheel reported version 0.2.0 and generated local SARIF
 for the pinned upstream source. The [upstream audit](docs/upstream-audit.md)
 records the release-candidate evidence checklist and playback naming lead.
+
+The overnight release-critical block compared Play/Pause naming at the
+pinned upstream revision with a separate contributor change. The exact
+JavaScript replayed with a synthetic DOM reproduced the fixed Play
+attribute on the pinned revision and the Play/Pause transition on the
+fork. The approved disposable application runtime could not be restored
+from the remaining local material. No real application or browser ran.
+The [upstream audit](docs/upstream-audit.md#playpause-source-comparison)
+records the evidence boundary. No generated correction was eligible.
