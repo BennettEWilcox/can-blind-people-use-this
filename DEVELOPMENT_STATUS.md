@@ -533,3 +533,11 @@ exposed Play and Pause appropriately in the same contained Chromium
 procedure, including the reused slot on page two. The result is
 attributed to the contributor change. CBPUT returned manual review and
 generated no edit. See the [upstream audit](docs/upstream-audit.md#supervised-playpause-validation).
+
+B007 rechecked correction eligibility across all 24 findings in the
+pinned upstream audit. Eighteen IDs are covered by an existing naming
+map, and no finding passed the supported recommendation and literal
+edit path. Existing dialog evidence did not resolve the shared renderer
+boundary. The [upstream audit](docs/upstream-audit.md#eligibility-recheck-for-the-pinned-audit)
+records the disposition. No correction was generated and no additional
+browser run was needed for this eligibility screen.

@@ -163,3 +163,24 @@ uses the application's naming mechanism, and the tested revision
 already provides adequate names in these states. No duplicate naming
 mechanism or generated edit was introduced. The contributor result
 does not satisfy the separate CBPUT-generated correction requirement.
+
+## Eligibility recheck for the pinned audit
+
+The current recommendation and literal-edit checks were evaluated on
+all 24 findings at the pinned upstream revision. Eighteen IDs appear in
+the application's existing naming map, including the general Play
+control. Map membership identifies a potential naming owner. Rendered
+evidence determines whether each name is adequate. None of the 24
+findings yielded an actionable name recommendation, and none passed
+the direct, unconditional framework-import requirement for literal
+label edits.
+
+The four dialog proxies require source-to-rendered-action correlation
+and remain outside the supported correction path. Block Reset has an
+independent data-integrity correction; its naming needs separate
+evaluation. The per-block Play/Pause deficiency has a verified
+contributor correction on a separate revision. Other source-only
+leads do not establish a rendered defect. CBPUT withheld correction
+generation without widening eligibility, and the release gate remains
+open. First use the final candidate's fresh upstream audit to find a
+simpler eligible case before revisiting broader renderer work.
