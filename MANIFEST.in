@@ -3,12 +3,14 @@ include LICENSES/MIT-legacy.txt
 include THIRD_PARTY_NOTICES.md
 include README.md
 include CONTRIBUTING.md
+include AGENTS.md
 include ROADMAP.md
 include MANIFEST.in
 recursive-include docs *.md
 recursive-include benchmarks *.py
 recursive-include tests *.py
 include tests/dialog_template_fixture.txt tests/modal_proxy_source_fixture.txt
+include tests/nested_dialog_state_fixture.txt
 global-exclude *.py[cod]
 include benchmarks/runtime-tools/browser.mjs
 include benchmarks/runtime-tools/browser.test.mjs

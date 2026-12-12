@@ -508,3 +508,12 @@ branch assignments. Even corroborated state leaves the correction
 withheld. The strict suite passed 491 tests, both original frozen
 benchmarks, and the functional naming benchmark. See the
 [release checkpoint](docs/v0.2-release-checkpoint.md) for remaining gates.
+
+A later December 12 packaging check found two source distribution inputs
+missing from the archive. The nested dialog fixture and the policy test's
+AGENTS.md are now explicitly included. Distribution verification checks
+test inputs byte for byte alongside the existing license and metadata
+checks. The extracted source distribution passed all 491 strict tests,
+and the unpacked wheel reported version 0.2.0 and generated local SARIF
+for the pinned upstream source. The [upstream audit](docs/upstream-audit.md)
+records the release-candidate evidence checklist and playback naming lead.

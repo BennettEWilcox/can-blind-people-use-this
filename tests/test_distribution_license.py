@@ -1,4 +1,4 @@
-"""Check source metadata and verify licenses in an explicit sdist/wheel pair."""
+"""Check metadata, licenses and source test inputs in an explicit sdist/wheel pair."""
 
 import argparse
 import ast
@@ -15,6 +15,12 @@ import zipfile
 ROOT = Path(__file__).resolve().parents[1]
 LICENSE_FILES = ("LICENSE", "LICENSES/MIT-legacy.txt", "THIRD_PARTY_NOTICES.md")
 LEGACY_MIT_SHA256 = "90c766984517a0071f6fc9eb2c9cd5b15f4b89b43902eadcbb478459717eaa05"
+SOURCE_TEST_INPUTS = (
+    "tests/dialog_template_fixture.txt",
+    "tests/modal_proxy_source_fixture.txt",
+    "tests/nested_dialog_state_fixture.txt",
+    "AGENTS.md",
+)
 DEPENDENCIES = {"tree-sitter==0.27.0", "tree-sitter-javascript==0.25.0"}
 
 
@@ -67,6 +73,13 @@ def verify_distributions(sdist, wheel):
                     or binary.read(f"{dist_info}/licenses/{path}") != expected):
                 raise ValueError(f"Distribution notice differs from source: {path}")
 
+        for path in SOURCE_TEST_INPUTS:
+            member = f"{archive_root}/{path}"
+            if member not in source_names:
+                raise ValueError(f"Source distribution omits test input: {path}")
+            if read_source(member) != (ROOT / path).read_bytes():
+                raise ValueError(f"Source distribution test input differs from source: {path}")
+
 
 class DistributionLicenseTests(unittest.TestCase):
     def test_license_metadata_and_package_version(self):
@@ -104,4 +117,4 @@ if __name__ == "__main__":
     parser.add_argument("wheel", type=Path)
     args = parser.parse_args()
     verify_distributions(args.sdist, args.wheel)
-    print("Wheel and source distribution licensing verified.")
+    print("Distribution licensing and source test inputs verified.")

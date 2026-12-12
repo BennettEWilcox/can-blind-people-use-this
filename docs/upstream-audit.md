@@ -81,3 +81,34 @@ applies accessible names from that map. This makes an existing rendered
 name plausible. The evidence does not establish whether the name
 updates between play and pause. Verify the rendered name and action
 in both states before treating this as a defect or generating an edit.
+
+## Evidence checklist for the release candidate
+
+1. Record the candidate package version, build identity, exact upstream
+   revision, source scope, Python environment, and scan exit status.
+   Use a clean disposable checkout. Retain JSON and SARIF separately
+   and reconcile finding identities and scan errors. Keep the frozen
+   benchmark and any functional-patch comparison separate.
+2. For the block voice control, record the current block and visible
+   slot, the selected synthetic voice sample, the rendered button's
+   accessible name and role, and the playback state before and after
+   each activation. Compare idle, playing, paused, ended, and another
+   block taking over. Check keyboard activation and whether a reused
+   slot retains the wrong name after pagination. Use only approved
+   containment and disposable assets.
+3. Withhold a correction if the rendered name already communicates the
+   current action, the sample cannot play in containment, or source
+   ownership and effects remain unresolved. If a stale name is
+   reproduced, first locate the owner of the name and its state updates.
+   Any proposed edit must preserve playback, focus, appearance, and
+   unrelated blocks. Verify the result independently against the
+   original via a dedicated contribution checkout.
+4. Retain source, browser accessibility-tree, pointer and behavior
+   records at their respective evidence levels. Require separate
+   authorization before any hosted operation or upstream submission.
+
+A source-only recheck of the pinned base and separate Block Reset fix
+produced 24 equivalent findings and zero scan errors in each revision.
+The unpacked CBPUT wheel also exported 24 SARIF results with
+repository-relative locations for the pinned base. This recheck leaves
+the fresh release-candidate audit and rendered validation outstanding.
