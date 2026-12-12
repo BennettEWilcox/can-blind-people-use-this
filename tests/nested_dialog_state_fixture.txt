@@ -1,0 +1,35 @@
+import gradio as gr
+
+
+def _actions(context):
+    if context in ("archive", "preview"):
+        return f"""
+        <div class="actions">
+          <div class="dismiss" onclick="document.querySelector('#event_{context}_dismiss').click()">✖</div>
+        </div>
+        """
+    return '<button type="button" aria-label="Close help">×</button>'
+
+
+def _panel(context):
+    return f"<section>{_actions(context)}</section>"
+
+
+def dismiss_archive():
+    return gr.update(visible=False)
+
+
+def dismiss_preview():
+    return gr.update(visible=False)
+
+
+session = {}
+session["mode"] = "archive"
+archive_markup = _panel(session["mode"])
+archive = gr.HTML(archive_markup)
+preview = gr.HTML(_panel("preview"))
+help_panel = gr.HTML(_panel("help"))
+archive_proxy = gr.Button("←", elem_id="event_archive_dismiss")
+preview_proxy = gr.Button("←", elem_id="event_preview_dismiss")
+archive_proxy.click(dismiss_archive, outputs=archive)
+preview_proxy.click(dismiss_preview, outputs=preview)

@@ -96,10 +96,12 @@ at lines 753–754, while page population uses the global offset at line
 the local slot. This is a source confirmation for upstream main. The
 browser evidence applies to the frozen revision.
 
-No correction has been implemented. Prepare an upstream contribution
-from a fresh dedicated checkout, implement the stable-ID reset guard,
-and demonstrate that the regression fails before and passes after the
-patch. Verify correct persistence and unaffected blocks through browser
-reset, preview close and reload. Keep accessibility naming work separate.
-Review upstream contribution requirements and obtain separate approval
-before publishing a branch or opening a pull request.
+A correction was subsequently implemented in a separate contribution
+checkout. It binds the reused slot to the rendered stable block ID and
+rejects stale reset callbacks. The same focused regression failed before
+the patch and passed after it. In contained Chromium, keyboard activation
+restored Block 15, and closing the preview preserved its ID and correct
+text in the database. Neighboring records remained intact. A separate
+source-level check exercised the Confirm save path. Full synthesis and
+cross-platform behavior remain unverified, and submission still requires
+approval. The frozen benchmark remains unchanged.

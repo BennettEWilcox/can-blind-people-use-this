@@ -70,3 +70,14 @@ edited bytes matched both copies, and the ordinary strict scan went
 from 25 to 24 findings across 136 files. All 24 original upstream
 observations were identical; only the seeded finding disappeared. The
 pinned audit checkout and all tracked upstream files stayed unchanged.
+
+## Source-only follow-up on block voice playback
+
+At the audited revision, the chapter editor creates a symbol-only
+voice sample button for each reused slot. A JavaScript click handler
+plays or pauses the slot's sample based on which sample is active.
+The Python tooltip map includes these button IDs, and JavaScript
+applies accessible names from that map. This makes an existing rendered
+name plausible. The evidence does not establish whether the name
+updates between play and pause. Verify the rendered name and action
+in both states before treating this as a defect or generating an edit.

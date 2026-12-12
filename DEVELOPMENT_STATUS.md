@@ -492,3 +492,19 @@ contexts. The direct-literal path requires an exact mapping back to source
 bytes. Both direct and shared-template review abstain when active markup
 cannot be established. This source check leaves rendered verification
 and automatic correction eligibility requirements in place.
+
+## December 12 pre-release evidence checkpoint
+
+The paired synthetic Chromium probe verified native button naming,
+keyboard activation, seven pointer samples per action, pixel parity, and
+one forwarded event per action. Focus entry, isolation and restoration
+were verified with an existing native dialog in a separate synthetic
+fixture. The frozen real-application correction remains ineligible.
+
+Three nested-renderer regressions cover a supported wrapper that
+corroborates one observed state, a conditional markup return that
+prevents source binding despite a direct assignment, and competing
+branch assignments. Even corroborated state leaves the correction
+withheld. The strict suite passed 491 tests, both original frozen
+benchmarks, and the functional naming benchmark. See the
+[release checkpoint](docs/v0.2-release-checkpoint.md) for remaining gates.
