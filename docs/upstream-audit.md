@@ -184,3 +184,31 @@ leads do not establish a rendered defect. CBPUT withheld correction
 generation without widening eligibility, and the release gate remains
 open. First use the final candidate's fresh upstream audit to find a
 simpler eligible case before revisiting broader renderer work.
+
+## Release-candidate audit on December 12, 2026
+
+Read-only Git retrieval resolved upstream main to
+`18ad1320181bb8d46f5a430212332d860f002397`, the same revision as the
+previous pinned audit. The CBPUT wheel built from
+`86e5f62e7ee71b33c1a2d0259db91405bde0f49e` reported version 0.2.0.
+Its scan of a clean detached upstream checkout analyzed 135 source
+files and reported 24 findings and zero scan errors. JSON and SARIF
+each exited 1 for a completed scan with findings. SARIF reported
+successful execution and all finding locations were repository-relative.
+
+The source-only archive and clean Git checkout agreed with the prior
+finding identities, including lines, columns, rule IDs, control IDs
+and remediation status. The reviewed Gradio source fingerprint also
+matched. The previous eligibility screen still applies to these
+exact findings. No generated correction qualified, and no browser
+run was needed to validate a generated patch. The existing contained
+Play/Pause comparison remains separate from this audit.
+
+Use one nominated source revision for final distribution checks and
+the configured macOS, Linux and Windows matrix across Python 3.12,
+3.13 and 3.14. Record per-platform test skips, especially for coordinated
+transactions that require descriptor-relative file access. Preserve
+the macOS browser evidence and local SARIF handoff separately from
+hosted ingestion. The local build and audit are evidence for this
+checkpoint. Reaudit the current upstream revision with the final
+candidate before publication.

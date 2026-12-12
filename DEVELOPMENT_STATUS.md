@@ -541,3 +541,11 @@ edit path. Existing dialog evidence did not resolve the shared renderer
 boundary. The [upstream audit](docs/upstream-audit.md#eligibility-recheck-for-the-pinned-audit)
 records the disposition. No correction was generated and no additional
 browser run was needed for this eligibility screen.
+
+B008 retrieved upstream main read-only and repeated the audit from the
+0.2.0 wheel built at the accepted CBPUT checkpoint. The upstream SHA,
+24 finding identities and zero scan errors matched the prior audit.
+The wheel, source archive, and extracted strict suite passed locally.
+No eligible generated correction was found. See the
+[upstream audit](docs/upstream-audit.md#release-candidate-audit-on-december-12-2026)
+for exact revisions and remaining platform qualification.
