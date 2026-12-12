@@ -549,3 +549,9 @@ The wheel, source archive, and extracted strict suite passed locally.
 No eligible generated correction was found. See the
 [upstream audit](docs/upstream-audit.md#release-candidate-audit-on-december-12-2026)
 for exact revisions and remaining platform qualification.
+
+B009 repeated the alternative application screen from read-only,
+source-only Whisper-WebUI and Voice-Pro checkouts. The folder controls
+and refresh factory remain outside current correction eligibility.
+No application ran and no patch was generated. See the
+[release checkpoint](docs/v0.2-release-checkpoint.md#source-only-follow-up-on-two-alternative-applications).
