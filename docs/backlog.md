@@ -1,15 +1,17 @@
 # Prioritized development backlog
 
-This backlog informs owner-approved planning. Formal daily sprints begin
-after v0.2.0 publication under the [Agile operating model](development-operating-model.md).
+This backlog informs owner-approved capacity-based sprint planning,
+including pre-publication development, under the
+[Agile operating model](development-operating-model.md).
 Release gates remain in the [roadmap](../ROADMAP.md).
 
 ## Priority 1 — Complete the v0.2.0 release gates
 
 Use the [release checkpoint](v0.2-release-checkpoint.md) to track remaining
 upstream audit, correction, independent validation, packaging, and
-publication work. Keep the public push hold and obtain specific approval
-for any upstream contribution or release operation.
+publication work. Development branch pushes require applicable owner
+authorization. Upstream contributions and formal releases require
+separate explicit approval.
 
 Within the correction investigation, prioritize distinguishable native
 dialog buttons and keyboard reachability. Reproduce the scroll overlap
@@ -24,6 +26,20 @@ Earlier evidence exposed a named Clear button with an unnamed image descendant a
 callback. Preserve those findings and defer the settled pointer trace.
 Use the existing containment profile.
 See the [frozen accessibility triage](frozen-accessibility-triage.md).
+
+## External contribution qualification
+
+S02 qualified a bounded generated Block Reset naming-map
+transaction on a pinned ebook2audiobook revision.
+
+Before submitting the planned Reset accessibility pull request:
+
+- Qualify the Mobius correction as cross-application evidence.
+- Revalidate the generated Reset correction against fresh upstream source.
+- Preserve independent acceptance and exact approval requirements.
+
+Mobius qualification and upstream submission are not v0.2.0
+release prerequisites. BirdNET-Analyzer qualification is deferred.
 
 ## Priority 2 — Resolve the shared Deletion Cancel source relationship
 
@@ -53,3 +69,55 @@ Keep this objective separate from CBPUT's deterministic scanner and its
 runtime dependencies. Target release and effort are to be established in
 owner-approved sprint planning. Installation, external AI services, and
 permission changes require their applicable approvals.
+
+
+## Candidate backlog — CLI usability
+
+Identified during independent P06-P09 practical validation.
+Priorities and target releases require owner approval.
+
+- UX001: Evaluate a human-readable correction review format
+  while retaining machine-readable JSON.
+- UX002: Clearly distinguish successful command execution
+  from correction eligibility and manual-review outcomes.
+  Preserve existing exit-code compatibility unless an
+  explicit interface change is approved.
+- UX003: Provide more specific explanations of missing
+  functional or source evidence when corrections are withheld.
+- UX004: Evaluate including an actionable review command
+  in suitable scan findings.
+
+These are usability improvement candidates, not newly
+established v0.2.0 release blockers.
+
+## Candidate backlog — supervised remediation workflow
+
+Investigate a bounded dual-feedback-loop remediation architecture.
+The first loop supports preliminary validation and candidate
+refinement. The second supports independent acceptance and
+controlled refinement following rejection.
+
+- LOOP001: Automated preliminary candidate validation.
+- LOOP002: Bounded refinement following preliminary failure.
+- LOOP003: Structured independent verification results.
+- LOOP004: Controlled refinement following independent rejection.
+- LOOP005: Retry limits, failure classification and abstention.
+- LOOP006: Renewed fingerprints and approvals after candidate changes.
+- UX005: Concise machine-readable acceptance summaries.
+- GUI001: Optional accessible audible progress notifications.
+
+Maintain separation between candidate generation and independent
+acceptance. Changed candidates invalidate affected prior evidence
+and approvals. Preserve transaction integrity, rollback,
+functional behavior and explicit publication authorization.
+
+These are proposed future capabilities, not claims of implemented
+autonomous remediation or additional v0.2.0 release requirements.
+
+## Deferred engineering resource investigation
+
+Alternative AI engineering and orchestration experiments
+remain separate from the CBPUT release critical path.
+
+Preserve existing experiment evidence. Further qualification
+and implementation require owner-approved capacity allocation.

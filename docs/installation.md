@@ -76,3 +76,27 @@ Verify the v0.2 distribution license metadata and bundled notices from the
 repository root. Pass the actual source archive and wheel paths:
 
     python -m tests.test_distribution_license dist/cbput-0.2.0.tar.gz dist/cbput-0.2.0-py3-none-any.whl
+
+## Version 0.2.0 development candidate
+
+The v0.2.0 development branch declares AGPL-3.0-only
+licensing. Earlier MIT-licensed releases retain their
+existing permissions.
+
+For an authorized local v0.2.0 wheel build, install the
+actual generated wheel into a separate Python environment.
+
+    python -m pip install /path/to/cbput-0.2.0-py3-none-any.whl
+
+Verify the installed commands:
+
+    cbput --version
+    cbput --help
+    cbput scan --help
+    cbput review-correction --help
+
+A successful local installation does not establish
+publication or final cross-platform compatibility.
+
+Complete distribution licensing, dependency, and
+installation checks before release.

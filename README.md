@@ -116,6 +116,29 @@ Existing output files are not overwritten.
 
 See [Command-line usage](docs/cli.md) for more options.
 
+## Reviewable source corrections
+CBPUT can investigate supported controls and recommend
+accessible names based on established functional intent.
+
+Review a finding:
+
+    cbput review-correction /path/to/project --file app.py --line 3
+
+When sufficient evidence exists, explicitly approve the
+recommended name before exporting a reviewable Git patch.
+
+Application requires separate approval of the exact patch
+SHA-256 fingerprint and takes place in a disposable source
+copy. The original project remains unchanged.
+
+Unsupported or ambiguous corrections are withheld.
+
+See [reviewable patches](docs/review-patches.md) for the
+complete approval and verification workflow.
+
+Source verification does not establish runtime accessibility
+or authorize deployment or upstream submission.
+
 ## Example
 
 Given this source code:

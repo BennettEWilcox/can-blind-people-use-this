@@ -425,7 +425,8 @@ records the bounded four-application Gradio investigation, outstanding
 acceptance work, and sequencing options. The
 [prioritized backlog](docs/backlog.md) records the Deletion Cancel
 correlation estimate and accessible local AI coding environment objective.
-Formal Agile sprints begin after publication.
+Capacity-based Agile sprints apply immediately, including
+development preceding publication.
 
 ### Pre-v0.2.0 accessibility investigation
 
@@ -577,3 +578,24 @@ confirmed pointer and keyboard activation, visual preservation and
 stable logical records across pagination. Play and Reset share the
 application's existing tooltip persistence after keyboard collapse.
 The pinned qualification is separate from the final fresh upstream audit.
+
+## Independent support checkpoint — December 12, 2026
+
+Owner-operated Terminal procedures independently reproduced
+the existing single-file source-correction workflow.
+
+The synthetic fixture produced two unresolved findings.
+CBPUT recommended Hide Details from the callback effect.
+After explicit name and patch-hash approval, disposable
+application reduced findings to one.
+
+Four invalid correction requests were rejected. Original
+and corrected source fingerprints were independently
+verified.
+
+No production source changes were made during this exercise.
+
+This checkpoint establishes source-level reproduction,
+not final release acceptance. Rendered behavior, visual
+preservation, spoken accessibility, and coordinated
+transaction rollback were outside its scope.

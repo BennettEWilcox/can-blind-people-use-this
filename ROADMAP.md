@@ -225,10 +225,29 @@ CBPUT must distinguish source-code analysis, automated runtime testing and human
   accessibility-tree properties, keyboard navigation and activation,
   pointer interaction, focus, visual preservation, callback behavior,
   and functional regressions.
-- Submit an upstream accessibility pull request before publication.
-- Address substantive reviewer concerns before release.
-- Upstream acceptance is preferred but is not a mandatory release condition.
-- Publish a reproducible case study documenting results and limitations.
+- Complete final regression, distribution, dependency and licensing
+  qualification for the release candidate.
+- Document a reproducible case study with results and limitations.
+- Obtain explicit owner authorization before formal publication.
+- Second-application correction qualification is not a v0.2.0
+  release prerequisite.
+
+### External contribution qualification
+
+The planned ebook2audiobook Reset accessibility pull request
+requires successful Mobius correction qualification as evidence
+of cross-application reproducibility.
+
+Revalidate the generated Reset correction against fresh upstream
+source before submission. Preserve exact approval, source
+fingerprinting, independent runtime acceptance and functional
+regression safeguards.
+
+Address substantive reviewer concerns through the contribution
+workflow. Upstream submission and acceptance are separate from
+formal v0.2.0 release authorization.
+
+BirdNET-Analyzer qualification remains deferred.
 
 ### v0.2.0 screen reader scope
 

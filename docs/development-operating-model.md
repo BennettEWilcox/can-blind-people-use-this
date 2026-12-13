@@ -1,14 +1,16 @@
 # Agile development operating model
 
-This operating model takes effect immediately after v0.2.0 is published.
-The first formal sprint begins on the first development day after publication.
-Current v0.2.0 work continues under the existing plan and release gates.
+Capacity-based sprint planning applies immediately, including
+development preceding v0.2.0 publication. Existing technical acceptance,
+authorization, licensing, and publication requirements remain in effect.
 
-## Daily sprint planning
+## Capacity-based sprint planning
 
-Use one capacity-based, release-oriented sprint per development day. At the
-start of the day, the owner and Codex establish available owner and engineering
-capacity separately. Include the owner's review, approval and supervised
+Plan bounded, release-oriented sprints according to available engineering
+capacity, provider usage limits, owner availability, dependencies, and
+release priorities. Multiple sprints may occur during a development day.
+
+Establish available owner and engineering capacity separately. Include the owner's review, approval and supervised
 testing availability. Reserve time for validation and documentation as part
 of engineering capacity.
 
@@ -25,6 +27,73 @@ a smaller, verifiable outcome. Stretch objectives are optional and fit only
 within approved scope and remaining capacity. Update the plan when capacity,
 dependencies, or evidence change. The owner approves material changes to
 sprint scope, roadmap sequencing, or incremental release scope.
+
+## Sprint execution modes
+
+- Parallel (P): concurrent owner-operated procedures and delegated
+  engineering, with defined time and capacity boundaries.
+- Manual (M): owner-operated procedures and planning assistance,
+  without consumption of the designated engineering provider quota.
+- Autonomous (A): delegated engineering within approved scope,
+  capacity limits and a defined stopping condition.
+- Hybrid (H): deliberate sequencing of multiple execution modes.
+
+Owner availability is a separate capacity constraint.
+Autonomous execution does not remove independent acceptance
+or owner authorization requirements.
+
+Time limits and resource limits are established for each sprint.
+Provider exhaustion or a planned capacity cutoff stops the
+affected resource, not necessarily all productive work.
+Manual activities may continue when suitable.
+
+Use a default engineering capacity reserve of ten percent
+of the applicable short-window allowance unless the owner
+explicitly approves an exception. Record any exception.
+
+## Engineering resource allocation
+
+Use specialized AI engineering resources for complex implementation,
+architectural investigation, and independent technical acceptance.
+
+Prefer deterministic owner-operated procedures for suitable regression
+execution, documentation, evidence preservation, practical accessibility
+testing, and distribution preparation.
+
+Alternative AI engineering resources require qualification before their
+outputs can be accepted. Candidate implementation and independent
+acceptance remain separate responsibilities.
+
+Record elapsed time, available token usage, provider quota consumption,
+validation results, rework, and delivered outcomes. Distinguish measured
+resource savings from estimates.
+
+Provider interruptions require documented checkpoints and do not
+authorize relaxation of technical safeguards.
+
+## Engineering performance measurement
+
+Record accepted objectives separately from attempted work.
+Where practical, measure:
+
+- Accepted objectives per elapsed hour.
+- Accepted objectives per active owner hour.
+- Accepted objectives per unit of engineering quota.
+- First-pass acceptance and rework.
+- Owner interventions and unattended completion.
+- Preparation, execution, review and integration overhead.
+
+Define objective scope and complexity before comparing results.
+Distinguish product engineering, process development and
+experimental qualification.
+
+Record unavailable measurements as unknown rather than zero.
+Do not infer productivity improvements solely from concurrent
+execution, elapsed-time compression or reduced quota usage.
+
+Maintain persistent handoffs containing exact revisions,
+completed objectives, validation evidence, remaining work,
+blockers and authorization boundaries.
 
 ## Living records
 

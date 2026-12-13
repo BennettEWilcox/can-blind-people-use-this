@@ -34,7 +34,7 @@ on an Apple Silicon Mac using Python 3.12.16.
 
 At the component expansion checkpoint:
 
-- 210 automated tests passed.
+- 210 automated tests passed at this historical checkpoint.
 - Four real-world applications were analyzed.
 - 638 Python source files were analyzed.
 - 54 high-confidence findings were reported.
@@ -128,3 +128,41 @@ https://github.com/BennettEWilcox/can-blind-people-use-this/actions/runs/4850102
 These results apply to the tested revision and
 runner configurations. Runtime assistive technology
 testing remains a separate requirement.
+
+## Independent CLI reproduction
+
+December 12, 2026.
+
+An owner-operated synthetic source fixture independently
+reproduced the supported correction workflow through the
+public CLI.
+
+The exercise verified:
+
+- Functional recommendation of Hide Details.
+- Exact-name approval and patch export.
+- Independent SHA-256 verification.
+- Disposable source application.
+- Reduction from two unresolved findings to one.
+- Preservation of the unrelated finding.
+- Incorrect hash and name rejection.
+- Existing destination protection.
+- Changed functional intent rejection.
+- Original source integrity.
+
+This exercise supplements automated regression tests.
+It does not replace final candidate testing, runtime
+verification, or cross-platform qualification.
+
+Previously successful platform configurations remain
+historical evidence until repeated for the final candidate.
+
+
+## December 12 S01 engineering checkpoint
+
+- 503 strict regression tests passed.
+- Both frozen ebook2audiobook benchmarks passed.
+- The functional naming benchmark passed.
+
+These are development-checkpoint results, not final
+release-candidate or cross-platform acceptance results.

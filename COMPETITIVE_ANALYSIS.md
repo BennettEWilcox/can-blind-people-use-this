@@ -43,7 +43,9 @@ Position CBPUT as an accessibility engineering and remediation platform. The pro
 
 Use the competitive benchmarks to test these hypotheses and measure the effort required from developers and accessibility specialists.
 
-Commercial readiness should include independently reproducible case studies, measured remediation accuracy, documented limitations, enterprise integration, security assessment, and third-party licensing compliance. Preserve CBPUT's MIT license and keep proprietary services optional.
+Commercial readiness should include independently reproducible case studies, measured remediation accuracy, documented limitations, enterprise integration, security assessment, and third-party licensing compliance. Under the subsequent v0.2 licensing decision, CBPUT Core uses
+AGPL-3.0-only. Existing MIT grants remain effective for earlier revisions
+and releases. Keep proprietary services optional.
 
 Public market-position claims require supporting evidence.
 
@@ -100,7 +102,9 @@ Preliminary license classifications for review:
 - Tree-sitter — MIT.
 - eslint-plugin-jsx-a11y — MIT.
 
-Before adopting a component, verify the exact version, applicable license texts, transitive dependencies, and redistribution obligations. Introduce a third-party dependency and license register during v0.2. Preserve CBPUT's MIT license and keep the deterministic core independently usable. Prefer optional runtime validation dependencies.
+Before adopting a component, verify the exact version, applicable license texts, transitive dependencies, and redistribution obligations. Introduce a third-party dependency and license register during v0.2. Apply the subsequent AGPL-3.0-only licensing decision while
+preserving historical MIT grants. Keep the deterministic core
+independently usable. Prefer optional runtime validation dependencies.
 
 ## Competitive benchmarking strategy
 

@@ -46,8 +46,8 @@ investigation as-is. The optional Node wrappers are now available in an isolated
 Both sandbox-enabled browser launches terminated before a browser context
 was created. The frozen app's stock launcher can install packages, can use
 existing data, and binds to all interfaces by default. It was not run.
-Rendered semantics, behavior, and automated scans have not run.
-Manual screen reader checks are pending for all five controls.
+At this initial checkpoint, rendered semantics, behavior, and automated scans had not run.
+At this initial checkpoint, manual screen reader checks remained pending for all five controls.
 
 ## Optional surrogate runner
 
@@ -262,3 +262,27 @@ behavior and accessibility failures; a captured case is not a conformance
 claim. VoiceOver observations must be collected separately. Configuration
 tests and JavaScript syntax checks passed locally. This full runner has not
 yet been exercised against the frozen app.
+
+## Subsequent validation checkpoint
+
+December 12, 2026.
+
+Supervised contained Chromium investigations subsequently
+produced rendered and behavioral evidence for selected
+ebook2audiobook controls.
+
+A separate synthetic browser comparison established selected
+accessible-name, keyboard activation, geometry, pointer,
+and event-forwarding results.
+
+These results supersede earlier statements that no rendered
+investigations had occurred. Earlier sections remain as
+historical records of the initial environment and blockers.
+
+Generated real-application corrections, final candidate
+runtime acceptance, and comprehensive screen reader
+validation remain separate evidence requirements.
+
+The independent P06-P09 CLI exercise established source
+correction behavior only. It did not launch Gradio or
+exercise a rendered interface.
