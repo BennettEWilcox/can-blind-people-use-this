@@ -99,3 +99,17 @@ test('withholds samples in detached, framed, shadow and zoomed contexts', () => 
       { status: 'unavailable', reason });
   }
 });
+
+test('reports intentional and unintended interception identically at the measurement layer', () => {
+  const intentional = fixture();
+  const unintended = fixture();
+  intentional.target.inert = true;
+  unintended.target.inert = false;
+  intentional.hits.set(20, { localName: 'div', role: 'dialog' });
+  unintended.hits.set(20, { localName: 'div', role: 'presentation' });
+  // Intent, input routing and control behavior belong to the next evidence stage.
+  assert.deepEqual(samplePointerReceivers(intentional.target, [point('center', 20)]),
+    samplePointerReceivers(unintended.target, [point('center', 20)]));
+  assert.equal(samplePointerReceivers(intentional.target, [point('center', 20)]).samples[0].receiver,
+    'other');
+});

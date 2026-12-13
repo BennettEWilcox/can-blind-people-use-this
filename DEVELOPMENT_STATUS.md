@@ -672,3 +672,9 @@ properties and functional outcomes. The optional runtime utilities
 now include a bounded pointer sampling helper with synthetic regression
 coverage. Real-application defects and corrections require separate,
 independent verification before qualification.
+
+The next qualification increment added a regression fixture showing
+that pointer interception alone cannot distinguish deliberate shielding
+from an obstruction. The independent browser procedure also separates
+focus-driven reveal, functional activation and unrelated editor behavior
+from geometry measurements. Actual application qualification remains open.
