@@ -10,6 +10,26 @@ from cbput.remediation import SourceEdit
 from cbput.source_edits import SourceEditError
 
 
+class UnsupportedTransactionPlatformTests(unittest.TestCase):
+    def test_missing_descriptor_support_refuses_preparation_and_application(self):
+        with TemporaryDirectory() as directory:
+            root = Path(directory) / "source"
+            store = Path(directory) / "store"
+            root.mkdir()
+            store.mkdir()
+            raw = b'text = "before"\r\n'
+            (root / "ui.py").write_bytes(raw)
+            start = raw.index(b"before")
+            edit = SourceEdit("ui.py", start, start + 6, b"before", b"after", sha256(raw).hexdigest())
+            with patch.object(os, "supports_dir_fd", set()):
+                with self.assertRaisesRegex(SourceEditError, "safe descriptor-relative file access"):
+                    prepare_transaction(root, ("ui.py",), (edit,), validation_checks=("source",))
+                with self.assertRaisesRegex(SourceEditError, "safe disposable staging primitives"):
+                    stage_and_accept(root, store, None, approved_sha256="", validators={})
+            self.assertEqual((root / "ui.py").read_bytes(), raw)
+            self.assertFalse(list(store.iterdir()))
+
+
 @unittest.skipUnless(hasattr(os, "O_NOFOLLOW") and os.open in os.supports_dir_fd,
                      "Disposable transaction staging requires descriptor-relative file access.")
 class CorrectionTransactionTests(unittest.TestCase):

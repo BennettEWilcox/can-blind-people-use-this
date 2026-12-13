@@ -1,0 +1,6 @@
+# Preserve canonical license bytes and the original byte-sensitive fixtures.
+/LICENSE -text
+/LICENSES/MIT-legacy.txt -text
+/tests/dialog_template_fixture.txt -text
+/tests/modal_proxy_source_fixture.txt -text
+/tests/nested_dialog_state_fixture.txt -text

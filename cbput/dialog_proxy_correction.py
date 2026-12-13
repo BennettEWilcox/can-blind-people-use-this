@@ -169,13 +169,15 @@ def propose_dialog_button_pair(source, selections, *, imported_bindings=None):
     if len(literals) != 1:
         return withheld("A common literal passed directly to Gradio HTML could not be verified.")
     (markup, start, end), = literals
-    # Only map the parsed HTML back to source when the literal spelling
-    # contains its complete decoded value directly.
+    # Python decodes physical CRLF as LF inside literals. Compare in that
+    # coordinate space only; the edits and their fingerprints use raw bytes.
     encoded = markup.encode("utf-8")
-    segment = source[start:end]
+    segment = source[start:end].replace(b"\r\n", b"\n")
     offset = segment.find(encoded)
+    first_offset = len(source[start:first.start].replace(b"\r\n", b"\n")) - offset
+    second_offset = len(source[start:second.start].replace(b"\r\n", b"\n")) - offset
     if offset < 0 or segment.count(encoded) != 1 or not _active_html_actions(
-        markup, first.start - start - offset, second.start - start - offset
+        markup, first_offset, second_offset
     ):
         return withheld("Both actions must occur in active HTML content.")
     for finding, _, _ in selections:
@@ -324,11 +326,18 @@ def _propose_specialized_button(source, finding, tree, behavior, evidence, name,
 def _template_guard_edit(source, file, trace, context, updated, fingerprint):
     lines = source.splitlines(keepends=True)
     return_line = lines[trace.return_line - 1]
+    # Follow the return line's terminator, or its preceding line at EOF.
+    neighbor = return_line
+    if not neighbor.endswith(b"\n") and trace.return_line > 1:
+        neighbor = lines[trace.return_line - 2]
+    newline = b"\r\n" if neighbor.endswith(b"\r\n") else b"\n"
     indent = return_line[:len(return_line) - len(return_line.lstrip(b" \t"))]
-    if not indent or b"\t" in indent or b"\r" in return_line:
+    if not indent or b"\t" in indent or b"\r" in return_line.removesuffix(b"\r\n"):
         return None
-    guard = (f"if {trace.parameter} == {context!r}:\n"
-             f"    return {updated!r}\n").encode("utf-8")
-    replacement = b"".join(indent + line for line in guard.splitlines(keepends=True))
+    replacement = newline.join((
+        indent + f"if {trace.parameter} == {context!r}:".encode("utf-8"),
+        indent + f"    return {updated!r}".encode("utf-8"),
+        b"",
+    ))
     offset = sum(map(len, lines[:trace.return_line - 1]))
     return SourceEdit(file, offset, offset, b"", replacement, fingerprint)

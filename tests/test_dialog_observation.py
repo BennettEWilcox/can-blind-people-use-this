@@ -82,9 +82,10 @@ class NestedDialogStateBoundaryTests(unittest.TestCase):
 
     def test_supported_return_shape_corroborates_one_nested_observation(self):
         help_return, = (line for line in self.source.splitlines(keepends=True) if b"Close help" in line)
+        newline = b"\r\n" if help_return.endswith(b"\r\n") else b"\n"
         changed = self.source.replace(help_return, b"").replace(
-            b'    if context in ("archive", "preview"):\n        return f"""',
-            b'    if context == "help":\n    ' + help_return + b'    return f"""',
+            b'    if context in ("archive", "preview"):' + newline + b'        return f"""',
+            b'    if context == "help":' + newline + b'    ' + help_return + b'    return f"""',
         )
         self.assertNotEqual(changed, self.source)
         finding, observation = self.observation(changed)

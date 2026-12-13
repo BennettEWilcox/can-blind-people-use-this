@@ -6,7 +6,7 @@ from tests.test_callback_behavior import investigate
 
 class DialogForwardingFixtureTests(unittest.TestCase):
     def setUp(self):
-        self.source = Path(__file__).with_name("modal_proxy_source_fixture.txt").read_text()
+        self.source = Path(__file__).with_name("modal_proxy_source_fixture.txt").read_text(encoding="utf-8")
 
     def test_shared_callback_has_distinct_literal_forwarding_targets(self):
         cancel, confirm = investigate(self.source)

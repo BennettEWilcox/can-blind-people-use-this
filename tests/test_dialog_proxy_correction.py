@@ -88,6 +88,39 @@ class DialogPairCorrectionTests(unittest.TestCase):
         self.assertEqual(updated[updated.index(b"    cancel ="):],
                          self.source[self.source.index(b"    cancel ="):])
 
+    def test_pair_uses_exact_byte_offsets_in_lf_crlf_and_mixed_sources(self):
+        # The multibyte first glyph shifts the second action's byte position.
+        lf = self.source.replace(b"\r\n", b"\n").rstrip(b"\n")
+        crlf = lf.replace(b"\n", b"\r\n")
+        mixed = crlf.replace(b'<div class="actions">\r\n', b'<div class="actions">\n')
+        for source in (lf, crlf, mixed):
+            with self.subTest(newlines=source.count(b"\r\n")):
+                selections = self.selections(source)
+                review = propose_dialog_button_pair(source, selections)
+                self.assertEqual(len(review.edits), 2, review.reason)
+                expected = source
+                for edit in review.edits:
+                    self.assertEqual(edit.start, source.index(edit.original))
+                    self.assertEqual(edit.end, edit.start + len(edit.original))
+                    self.assertEqual(edit.source_sha256, sha256(source).hexdigest())
+                    expected = expected.replace(edit.original, edit.replacement, 1)
+                changed = preview_edits(source, review.edits, file="app.py")
+                self.assertEqual(changed, expected)
+                self.assertFalse(changed.endswith(b"\n"))
+                self.assertEqual(changed.count(b"\r\n"), source.count(b"\r\n"))
+                finding, evidence, name = selections[0]
+                self.assertFalse(propose_dialog_button_pair(
+                    source, [(finding, replace(evidence, source_sha256=sha256(source + b" ").hexdigest()), name),
+                             selections[1]]
+                ).edits)
+
+    def test_crlf_does_not_make_inert_html_eligible(self):
+        source = self.source.replace(b"\r\n", b"\n").replace(
+            b'<div class="actions">', b'<template><div class="actions">'
+        ).replace(b'    """)', b'    </template>""")').replace(b"\n", b"\r\n")
+        review = propose_dialog_button_pair(source, self.selections(source))
+        self.assertFalse(review.edits)
+
     def test_generated_actions_parse_as_buttons_with_hidden_glyph_children(self):
         class Elements(HTMLParser):
             def __init__(self):
@@ -292,6 +325,23 @@ archive_accept.click(dismiss_archive, outputs=archive)
         self.assertIn('aria-label="Confirm archive"', after[0])
         for target in ("event_archive_dismiss", "event_archive_accept"):
             self.assertEqual(after[0].count(target), before[0].count(target))
+
+    def test_shared_guard_preserves_raw_line_endings_and_unrelated_source(self):
+        lf = self.source.replace(b"\r\n", b"\n").rstrip(b"\n")
+        crlf = lf.replace(b"\n", b"\r\n")
+        for source, newline in ((lf, b"\n"), (crlf, b"\r\n")):
+            with self.subTest(newline=newline):
+                review = self.proposed(source)
+                self.assertEqual(len(review.edits), 1, review.reason)
+                edit, = review.edits
+                self.assertEqual(edit.start, source.index(b'    return f"""'))
+                self.assertEqual(edit.start, edit.end)
+                self.assertEqual(edit.source_sha256, sha256(source).hexdigest())
+                self.assertEqual(edit.replacement.count(newline), 2)
+                self.assertNotIn(b"\n", edit.replacement.replace(newline, b""))
+                changed = preview_edits(source, review.edits, file="app.py")
+                self.assertEqual(changed, source[:edit.start] + edit.replacement + source[edit.start:])
+                self.assertFalse(changed.endswith(b"\n"))
 
     def test_withholds_pair_with_distinct_context_missing_evidence_or_unknown_caller(self):
         self.assertFalse(self.proposed(self.source, other_context="preview").edits)
