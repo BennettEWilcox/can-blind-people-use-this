@@ -72,6 +72,14 @@ dynamic state, and local operation. Verify actual capabilities and use the findi
 and roadmap priorities. Revisit the assessment before v0.3 framework expansion
 and before v0.9 commercial readiness.
 
+### Deferred beyond 0.2.0
+
+Expanded JavaScript naming ownership, writer reachability and control-flow
+analysis, and alias and mutation tracking remain deferred. Keep existing
+JavaScript discovery and browser-assisted verification. Abstain from correction
+when the available evidence cannot establish ownership or any other condition
+for eligibility.
+
 ## Version 0.3.x: General web accessibility expansion
 
 - Dedicated support covers HTML, CSS, ARIA, JavaScript, TypeScript, React,

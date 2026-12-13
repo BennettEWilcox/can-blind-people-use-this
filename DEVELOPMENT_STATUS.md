@@ -560,3 +560,20 @@ S01 added a bounded constructor provenance proof for explicit local import
 chains used by repeated Gradio controls. It leaves the direct literal edit
 gate conservative when an unconditional direct import cannot be proved.
 The pinned constructor benchmark records the source chain and edit refusal.
+
+S02 added bounded source evidence for a repeated Gradio button family
+connected to an existing naming map. The source proof and locale
+fallback proof are staged separately from an explicitly approved name,
+a generated transaction and independent acceptance. The existing
+direct literal edit path is unchanged. The generated Reset candidate
+changes only the existing map and its approved default locale entry.
+The source differential preserves unrelated findings. Appearance,
+tooltip behavior and runtime acceptance are independently gated.
+
+Independent contained validation qualified the generated Reset name and
+standard tooltip on a pinned ebook2audiobook revision. The English
+fallback was verified in the French interface. Browser evidence
+confirmed pointer and keyboard activation, visual preservation and
+stable logical records across pagination. Play and Reset share the
+application's existing tooltip persistence after keyboard collapse.
+The pinned qualification is separate from the final fresh upstream audit.

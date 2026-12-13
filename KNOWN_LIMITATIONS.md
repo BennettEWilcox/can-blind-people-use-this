@@ -2,7 +2,7 @@
 
 ## Verified scope of the development checkout
 
-- The public CLI exposes scanning. Correction generation and differential rescanning are internal APIs. The current workflow previews edits in memory and has no reviewable Git patch or approved on-disk application workflow.
+- The CLI supports scanning and [reviewable correction patches](docs/review-patches.md) for eligible source patterns. Patch export requires explicit approval of the exact recommendation. Applying a patch requires its exact approved hash and a new disposable source copy, where the CLI verifies the edit and rescans. Browser behavior and accessibility still need independent validation.
 - Detection covers supported Gradio source patterns and a limited set of embedded JavaScript naming patterns. Static analysis can miss behavior mediated by dynamic imports, dynamic attributes, unsupported factories, and external resources. The source bytes and syntax trees cannot establish the runtime accessible name, role, state, or behavior.
 - Correction eligibility currently requires a direct Gradio constructor, an eligible literal label, an approved replacement, and reproducible findings. It checks the control’s own visibility and selected local references. This leaves gaps in evaluating hidden ancestors, external CSS and JavaScript, and styling or behavior dependent on dynamically generated interface elements.
 - Project source snapshots read files individually. Fingerprints and recapture checks detect some inconsistencies, but do not provide an atomic filesystem transaction.
