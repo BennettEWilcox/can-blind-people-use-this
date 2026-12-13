@@ -555,3 +555,8 @@ source-only Whisper-WebUI and Voice-Pro checkouts. The folder controls
 and refresh factory remain outside current correction eligibility.
 No application ran and no patch was generated. See the
 [release checkpoint](docs/v0.2-release-checkpoint.md#source-only-follow-up-on-two-alternative-applications).
+
+S01 added a bounded constructor provenance proof for explicit local import
+chains used by repeated Gradio controls. It leaves the direct literal edit
+gate conservative when an unconditional direct import cannot be proved.
+The pinned constructor benchmark records the source chain and edit refusal.

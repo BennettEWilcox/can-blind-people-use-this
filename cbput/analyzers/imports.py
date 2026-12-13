@@ -2,6 +2,7 @@
 
 import ast
 
+from cbput.analyzers.constructor_guard import safe_references
 from cbput.analyzers.scope import ScopeIndex
 from cbput.analyzers.components import button_subclasses
 
@@ -282,3 +283,116 @@ class ProjectImports:
             return {}
 
         return self.bindings(path, tree, with_origins=True)
+
+    def framework_module_proof(self, path, node):
+        """Return source files needed to prove an unambiguous Gradio module receiver.
+
+        For a wildcard re-export, include the exporting module and any local
+        modules whose explicit export list rules out a competing binding.
+        This tuple describes binding only. Include framework_import_scope
+        and project membership when validating freshness.
+        """
+        if not isinstance(node, ast.Name) or path not in self.names:
+            return None
+        tree = self.modules[self.names[path]][1]
+        scopes = ScopeIndex(tree, self.framework_bindings(path, tree))
+        kind, origin, scope = scopes.binding(node.id, node)
+        if kind != "gradio_module" or scope is not scopes.root or origin not in tree.body:
+            return None
+        if "gradio" in self.modules or "gradio" in self.ambiguous:
+            return None
+        proof = self._framework_module_dependencies(path, node.id, origin, ())
+        if proof is None:
+            return None
+        read_set = self.framework_import_scope(proof)
+        if read_set is None:
+            return None
+        for dependency in read_set:
+            imported = self.modules[self.names[dependency]][1]
+            bindings = self.framework_bindings(dependency, imported)
+            # A wildcard and a later explicit import may collide. The
+            # ambiguous final binding does not erase the imported alias.
+            for statement in ast.walk(imported):
+                if not isinstance(statement, ast.ImportFrom):
+                    continue
+                exports = self.exports(self.module_name(dependency, statement))
+                if exports is None:
+                    continue
+                for item in statement.names:
+                    kind = exports[0].get(item.name)
+                    if kind in {"gradio_module", "gradio_button"}:
+                        bindings[item.asname or item.name] = (kind, statement)
+            if not safe_references(imported, bindings):
+                return None
+        return proof
+
+    def framework_import_scope(self, proof):
+        """Local side-effect read set in addition to the binding chain.
+
+        Callers must fingerprint the project inventory as well as these sources
+        since a new local file can change import resolution.
+        """
+        pending = list(proof)
+        seen = set()
+        while pending:
+            path = pending.pop()
+            if path in seen:
+                continue
+            seen.add(path)
+            if self.names[path] in self.ambiguous:
+                return None
+            tree = self.modules[self.names[path]][1]
+            for node in ast.walk(tree):
+                if isinstance(node, ast.Import):
+                    targets = [item.name for item in node.names]
+                elif isinstance(node, ast.ImportFrom):
+                    base = self.module_name(path, node)
+                    if not base:
+                        continue
+                    targets = [base] + [f"{base}.{a.name}" for a in node.names if a.name != "*"]
+                else:
+                    continue
+                for target in targets:
+                    parts = target.split(".")
+                    for end in range(1, len(parts) + 1):
+                        module = ".".join(parts[:end])
+                        if module in self.modules:
+                            pending.append(self.modules[module][0])
+        return tuple(sorted(seen))
+
+    def _framework_module_dependencies(self, path, name, origin, visited):
+        if path in visited or len(visited) >= 8:
+            return None
+        tree = self.modules[self.names[path]][1]
+        dependencies = {path}
+        for node in ast.walk(tree):
+            if (not isinstance(node, ast.ImportFrom) or node is origin
+                    or not any(alias.name == "*" for alias in node.names)):
+                continue
+            module = self.module_name(path, node)
+            exported = self.exports(module)
+            if (node not in tree.body or exported is None or exported[1] is None
+                    or name in exported[1]):
+                return None
+            dependencies.add(self.modules[module][0])
+
+        if isinstance(origin, ast.Import):
+            if not any(alias.name == "gradio" and (alias.asname or alias.name) == name
+                       for alias in origin.names):
+                return None
+            return tuple(sorted(dependencies))
+
+        if not isinstance(origin, ast.ImportFrom) or [alias.name for alias in origin.names] != ["*"]:
+            return None
+        module = self.module_name(path, origin)
+        exported = self.exports(module)
+        if exported is None or exported[0].get(name) != "gradio_module":
+            return None
+        source_path, source_tree = self.modules[module]
+        _, source_origin = self.framework_bindings(source_path, source_tree).get(name, (None, None))
+        if source_origin not in source_tree.body:
+            return None
+        upstream = self._framework_module_dependencies(source_path, name, source_origin, (*visited, path))
+        if upstream is None:
+            return None
+        return tuple(sorted(dependencies.union(upstream)))

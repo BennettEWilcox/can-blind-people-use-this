@@ -225,3 +225,41 @@ class ImportTests(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class FrameworkModuleProofTests(unittest.TestCase):
+    def proof(self, core_suffix="", exports="__all__ = ['other']"):
+        import ast
+
+        from cbput.analyzers.imports import ProjectImports
+
+        root = Path("/synthetic")
+        target = root / "app.py"
+        trees = {
+            target: ast.parse("from core import *\nui.Button('!')"),
+            root / "core.py": ast.parse(f"import gradio as ui\nfrom helpers import *\n{core_suffix}"),
+            root / "helpers.py": ast.parse(exports),
+        }
+        analyzer = ProjectImports(root, trees)
+        receiver = trees[target].body[1].value.func.value
+        return analyzer.framework_module_proof(target, receiver)
+
+    def test_proof_includes_export_list_that_excludes_competing_name(self):
+        proof = self.proof()
+        self.assertEqual([path.name for path in proof], ["app.py", "core.py", "helpers.py"])
+
+    def test_proof_rejects_competing_or_unresolved_wildcards(self):
+        self.assertIsNone(self.proof(exports="import gradio as ui\n__all__ = ['ui']"))
+        self.assertIsNone(self.proof(exports="other = 1"))
+
+    def test_proof_rejects_framework_attribute_mutation(self):
+        for change in ("ui.Button = object", "setattr(ui, 'Button', object)",
+                       "alias = ui\nalias.Button = object", "ui.__dict__['Button'] = object"):
+            with self.subTest(change=change):
+                self.assertIsNone(self.proof(core_suffix=change))
+
+    def test_proof_rejects_dynamic_module_namespace_changes(self):
+        self.assertIsNotNone(self.proof("present = 'ui' in globals()"))
+        for change in ("globals()['ui'] = object", "namespace = globals()", "exec('ui = object')"):
+            with self.subTest(change=change):
+                self.assertIsNone(self.proof(core_suffix=change))
