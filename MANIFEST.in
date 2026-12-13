@@ -23,3 +23,5 @@ include benchmarks/runtime-tools/frozen.mjs
 include benchmarks/runtime-tools/frozen-config.mjs
 include benchmarks/runtime-tools/frozen-config.test.mjs
 include benchmarks/runtime-tools/frozen.example.json
+include benchmarks/runtime-tools/spatial-hit-test.mjs
+include benchmarks/runtime-tools/spatial-hit-test.test.mjs

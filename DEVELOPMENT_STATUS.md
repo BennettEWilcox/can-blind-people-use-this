@@ -662,3 +662,13 @@ contribution preparation remain separate from v0.2.0 publication.
 Comprehensive screen reader validation remains deferred.
 Earlier development entries describe historical checkpoints;
 the amended roadmap governs current release requirements.
+
+## v0.3.0 spatial evidence checkpoint
+
+Development starts from the v0.2.0 release revision. The
+[spatial evidence contract](docs/spatial-evidence.md) distinguishes
+source leads, rendered geometry, pointer receivers, accessible
+properties and functional outcomes. The optional runtime utilities
+now include a bounded pointer sampling helper with synthetic regression
+coverage. Real-application defects and corrections require separate,
+independent verification before qualification.
