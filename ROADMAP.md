@@ -3,7 +3,7 @@
 This roadmap describes intended development directions, not commitments to specific release dates.
 
 The [Agile development operating model](docs/development-operating-model.md)
-starts after v0.2.0 publication.
+applies immediately, including pre-release development.
 
 ## Pre-1.0 versioning
 
@@ -36,9 +36,9 @@ Version metadata is changed during release preparation.
 7. Verify corrected source through rescanning. (Implemented and demonstrated with disposable source)
 8. Implement differential analysis. (Implemented for the supported static correction workflow)
 9. Implement SARIF and GitHub integration. (Local SARIF export implemented; authorized hosted ingestion pending)
-10. Establish independent runtime accessibility validation. (Frozen Chromium behavior and hand-authored prototype comparisons recorded; generated application correction pending; VoiceOver verification deferred)
-11. Conduct a second ebook2audiobook audit and upstream contribution. (Fresh source audit complete; independent validation of upstream corrections and authorized contribution pending)
-12. Complete release validation, documentation and publication. (Local packaging and strict validation complete; hosted cross-platform runs and publication pending)
+10. Establish independent runtime accessibility validation. (Generated naming-map correction independently qualified on pinned real application; comprehensive screen reader verification deferred)
+11. Conduct a second ebook2audiobook audit and upstream contribution. (Fresh source audit and eligibility investigation complete; unsupported changed naming ownership safely withheld; contribution qualification remains separate)
+12. Complete release validation, documentation and publication. (Technical milestone achieved; 518 strict local tests and nine hosted platform configurations passed at the December 13 portability checkpoint; final distribution qualification and publication pending)
 
 ### Evidence-based and state-dependent naming
 
@@ -80,7 +80,27 @@ JavaScript discovery and browser-assisted verification. Abstain from correction
 when the available evidence cannot establish ownership or any other condition
 for eligibility.
 
-## Version 0.3.x: General web accessibility expansion
+## Version 0.3.0: Generalized spatial correction
+
+The required technical milestone is demonstrated correction of a
+real third-party application spatial accessibility defect.
+
+Acceptance requires:
+
+- Independent detection and reproducible runtime evidence.
+- Source correlation with the affected interactive control.
+- A generated correction using generalized mechanisms rather than
+  application-specific exceptions.
+- Independent before-and-after spatial and functional verification.
+- Preservation of intended appearance, accessible semantics,
+  keyboard behavior and unrelated functionality.
+- Fingerprinted evidence, explicit approval, safe abstention and
+  verified rollback behavior.
+
+Detection alone, synthetic fixtures alone, or a manually authored
+application patch do not establish this milestone.
+
+## Subsequent v0.3.x: General web accessibility expansion
 
 - Dedicated support covers HTML, CSS, ARIA, JavaScript, TypeScript, React,
   Next.js, and Angular. Preserve existing capabilities and defer dedicated
@@ -219,9 +239,12 @@ CBPUT must distinguish source-code analysis, automated runtime testing and human
 - Audit a fresh upstream revision of ebook2audiobook using the release candidate.
 - Independently investigate remaining accessibility findings.
 - Eliminate false positives and unnecessary naming changes.
-- Generate and review contextual source corrections.
-- Apply approved corrections on a dedicated contribution branch.
-- Rescan corrected source and independently validate applicable browser
+- Demonstrate generated contextual source correction against a
+  pinned real application revision with exact approval.
+- Preserve the independently qualified correction case study.
+- Investigate fresh upstream eligibility and abstain where changed
+  source patterns exceed supported proof boundaries.
+- Rescan applicable corrected source and independently validate browser
   accessibility-tree properties, keyboard navigation and activation,
   pointer interaction, focus, visual preservation, callback behavior,
   and functional regressions.
@@ -231,11 +254,19 @@ CBPUT must distinguish source-code analysis, automated runtime testing and human
 - Obtain explicit owner authorization before formal publication.
 - Second-application correction qualification is not a v0.2.0
   release prerequisite.
+- Generalized spatial correction is reserved for v0.3.0.
+
+The v0.2.0 technical milestone has been achieved. The qualified pinned
+application correction and subsequent fresh upstream eligibility audit
+are distinct evidence records. Fresh upstream abstention does not
+authorize an unsupported correction or invalidate the pinned result.
+Final release-candidate qualification and explicit owner authorization
+remain required.
 
 ### External contribution qualification
 
 The planned ebook2audiobook Reset accessibility pull request
-requires successful Mobius correction qualification as evidence
+requires successful Möbius correction qualification as evidence
 of cross-application reproducibility.
 
 Revalidate the generated Reset correction against fresh upstream

@@ -49,7 +49,12 @@ Automated accessibility analysis should be informed by the experiences of people
 
 ## Development status
 
-CBPUT is an alpha-stage command-line application. Version 0.2.0 is in development.
+CBPUT is an alpha-stage command-line application. Version 0.2.0 is
+in pre-release qualification. A generated Reset naming correction
+met the technical milestone on a pinned ebook2audiobook revision.
+The fresh upstream audit identified a changed naming structure where
+CBPUT withheld a correction. See the [release checkpoint](docs/v0.2-release-checkpoint.md)
+for evidence and remaining publication requirements.
 
 Initial analysis focuses on Python applications using
 Gradio, with experimental cross-language analysis of
@@ -66,7 +71,9 @@ JavaScript accessible naming mechanisms.
 - Correlate component IDs, callback outputs and JavaScript inputs.
 - Distinguish unresolved findings from detected remediation evidence.
 - Report source locations, confidence, impact and remediation guidance.
-- Generate text, JSON and Markdown reports.
+- Generate text, JSON, Markdown and SARIF reports.
+- Review and export patches for eligible source corrections with exact approval.
+- Use optional tooling for independent browser accessibility validation.
 - Filter findings by confidence and remediation status.
 - Respect Git source boundaries and ignored files.
 - Apply configurable per-file source size limits.

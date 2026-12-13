@@ -7,13 +7,14 @@ Release gates remain in the [roadmap](../ROADMAP.md).
 
 ## Priority 1 — Complete the v0.2.0 release gates
 
-Use the [release checkpoint](v0.2-release-checkpoint.md) to track remaining
-upstream audit, correction, independent validation, packaging, and
-publication work. Development branch pushes require applicable owner
+Use the [release checkpoint](v0.2-release-checkpoint.md) to track
+exact-revision qualification, case-study evidence and publication approval.
+The technical milestone was met by the pinned generated Reset correction.
+Development branch pushes require applicable owner
 authorization. Upstream contributions and formal releases require
 separate explicit approval.
 
-Within the correction investigation, prioritize distinguishable native
+For subsequent dialog investigation, prioritize distinguishable native
 dialog buttons and keyboard reachability. Reproduce the scroll overlap
 separately, keeping the adequate sampled hover recognition as a
 preservation requirement. The Block Reset
@@ -34,20 +35,20 @@ transaction on a pinned ebook2audiobook revision.
 
 Before submitting the planned Reset accessibility pull request:
 
-- Qualify the Mobius correction as cross-application evidence.
+- Qualify the Möbius correction as cross-application evidence.
 - Revalidate the generated Reset correction against fresh upstream source.
 - Preserve independent acceptance and exact approval requirements.
 
-Mobius qualification and upstream submission are not v0.2.0
+Möbius qualification and upstream submission are not v0.2.0
 release prerequisites. BirdNET-Analyzer qualification is deferred.
 
 ## Priority 2 — Resolve the shared Deletion Cancel source relationship
 
 Estimated engineering effort is two to four days, plus supervised browser
 validation if an eligible correction is generated. The estimate is
-provisional. Target sequencing requires owner approval. This work may
-move to a later sprint if another correction satisfies the existing
-release gates.
+provisional. Target sequencing requires owner approval. The pinned Reset
+correction meets the v0.2.0 technical milestone. Shared Deletion Cancel
+investigation can proceed in a subsequent sprint.
 
 Trace finite state values from imported mappings through localization and
 nested rendering into conditional forwarding selectors. Establish the

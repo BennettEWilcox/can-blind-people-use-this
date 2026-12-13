@@ -212,3 +212,80 @@ the macOS browser evidence and local SARIF handoff separately from
 hosted ingestion. The local build and audit are evidence for this
 checkpoint. Reaudit the current upstream revision with the final
 candidate before publication.
+
+## December 13 final upstream eligibility investigation
+
+The fresh upstream audit examined ebook2audiobook revision
+`dcf8af18ab59c2f688f89a58822f75a577cabebe`.
+
+The CBPUT source scan analyzed 135 Python files and reported
+24 high-confidence unresolved source findings with zero scan errors.
+JSON and SARIF exports completed successfully. Rendered verification
+is required to determine which findings correspond to runtime defects.
+
+The previously qualified generated Block Reset naming correction
+applies to pinned application revision
+`b3233585f570e50f58aa5e3600b1bfe36068eff0`.
+
+The fresh upstream revision retains the repeated Reset control but
+uses a changed nested naming-map structure and state-dependent
+JavaScript naming mechanisms. The current bounded ownership proof
+does not establish a unique eligible correction path.
+
+CBPUT therefore withheld correction generation. No new patch,
+approved transaction, corrected browser result or upstream
+contribution is claimed for this revision.
+
+A separate synthetic replay corroborated the page-aware functional
+Reset behavior and existing Play/Pause naming transitions.
+Fresh live browser qualification was not performed.
+
+The pinned real-application qualification and fresh upstream
+abstention are separate evidence records. Under the amended
+roadmap, expansion into the unsupported nested naming structure
+is not required for v0.2.0 publication.
+
+Before the planned Reset accessibility contribution, establish
+generalized ownership evidence, complete the required Möbius
+qualification and independently validate the correction against
+fresh upstream source.
+
+This checkpoint supersedes earlier release-gate descriptions
+where they conflict with the amended roadmap.
+
+## Pinned Reset correction case study
+
+Use the pinned application revision above as a separate test case.
+Keep the source checkout clean and stage a disposable original and
+candidate with matching dependencies, browser and synthetic EPUB.
+A fresh checkout at the other revision is a separate eligibility
+exercise and cannot reproduce this correction's source fingerprints.
+
+1. In an isolated browser session, open preview with a synthetic
+   EPUB containing distinct block text. Record the Reset button's
+   native role and symbol-only name with tooltips enabled and
+   disabled. Test Blocks 0 and 14, then Block 15 on the next page
+   where the first physical button slot is reused. Use an
+   independent database read to verify the original text and stable
+   record IDs after reopening.
+2. Bind those observations to the constructor, the existing
+   button-name writer and the existing locale fallback. Generate
+   the named correction using the bounded map planner. The edit
+   adds a Reset family entry to the existing map and adds its
+   English wording to the existing fallback table.
+3. Review and approve the exact source and patch fingerprints.
+   Apply only in a disposable copy and use the source differential
+   to check for unrelated findings. Repeat native name, focus,
+   pointer and keyboard checks, page and slot reuse, persistence,
+   and the French interface's English fallback.
+4. Compare protected pixels and pointer behavior with tooltips off.
+   With tooltips on, check that the label, indicator, focus and
+   activation remain available. The standard tooltip's overlap
+   with blank header space was acceptable in the sampled conditions.
+   Play and Reset shared a limitation where keyboard collapse left
+   the tooltip visible until pointer exit after reopening.
+
+The sampled Chromium comparison verified “Reset block text” and
+preserved the expected Reset behavior and unrelated source findings.
+The browser evidence is scoped to the pinned revision and sampled
+states. It does not establish device-wide or screen reader usability.

@@ -5,7 +5,7 @@ testing.
 
 Run the complete suite from the repository root:
 
-    python -m unittest discover -s tests -v
+    python -B -W error -m unittest discover -s tests -v
 
 Compile the source and tests:
 
@@ -42,9 +42,14 @@ At the component expansion checkpoint:
 - 18 findings contained remediation evidence.
 - No scan errors occurred.
 
-The cross-platform matrix is planned validation.
-Successful execution on GitHub-hosted runners must
-be confirmed before claiming cross-platform support.
+The December 13 portability checkpoint
+`f0d5c45a50932d2df747935b232aeeb8031de90f` passed 518 local strict
+tests and all nine jobs in [run 49162662721](https://github.com/BennettEWilcox/can-blind-people-use-this/actions/runs/49162662721).
+Windows fixture decoding and CRLF source handling were fixed. Tests
+that require unavailable safe descriptor-relative filesystem APIs
+retain their platform-specific skips. The correction API refuses
+unsupported transaction operations. A new revision requires a
+separate hosted qualification result.
 
 ## External application benchmarks
 
@@ -64,8 +69,8 @@ External application source is not bundled with CBPUT.
 Automated source analysis and cross-platform unit
 tests do not establish runtime accessibility.
 
-Manual testing with VoiceOver, NVDA and other
-screen readers remains necessary.
+Screen reader usability requires separate evidence. Comprehensive
+manual and automated screen reader qualification is deferred beyond v0.2.0.
 
 CBPUT does not execute target application code
 during source analysis.

@@ -599,3 +599,66 @@ This checkpoint establishes source-level reproduction,
 not final release acceptance. Rendered behavior, visual
 preservation, spoken accessibility, and coordinated
 transaction rollback were outside its scope.
+
+## December 13 release qualification checkpoint
+
+### Technical milestone
+
+The v0.2.0 technical milestone has been achieved through
+independent qualification of a generated naming-map correction
+on a pinned real application.
+
+The approved Reset block text correction preserved the existing
+naming mechanism, standard tooltip, applicable visual properties,
+pointer and keyboard activation, pagination behavior and stable
+logical record identity within the tested conditions.
+
+The fresh upstream audit analyzed 135 Python files, reported
+24 unresolved source findings and recorded zero scan errors.
+Changed nested naming-map ownership exceeded the supported proof
+boundary, so correction generation was withheld.
+
+See the [upstream audit](docs/upstream-audit.md) for the separate
+revision-specific evidence and remaining contribution requirements.
+
+### Cross-platform portability
+
+Hosted qualification initially exposed Windows failures involving
+default fixture decoding and CRLF source representation.
+
+The correction explicitly decodes the affected UTF-8 fixture,
+preserves canonical license and byte-sensitive fixture contents,
+and translates normalized comparison positions without changing
+raw source edit offsets or fingerprints.
+
+Four additional regression tests cover relevant portability
+conditions and refusal on unsupported transaction platforms.
+
+The integrated development revision
+`f0d5c45a50932d2df747935b232aeeb8031de90f`
+passed all 518 local strict regression tests.
+
+[Hosted qualification run 49162662721](https://github.com/BennettEWilcox/can-blind-people-use-this/actions/runs/49162662721)
+passed all nine Linux, macOS and Windows configurations across
+Python 3.12, 3.13 and 3.14.
+
+Platform-specific transaction skips remain intentional.
+Unsupported descriptor-relative filesystem operations fail closed.
+Hosted regression success does not establish unrestricted Windows
+transaction support.
+
+### Release and subsequent development scope
+
+Final exact-revision distribution qualification, documentation
+reconciliation and explicit owner publication authorization remain
+outstanding.
+
+Generalized spatial correction is the required technical milestone
+for v0.3.0. Detection alone does not establish that capability.
+
+Second-application correction qualification and fresh upstream
+contribution preparation remain separate from v0.2.0 publication.
+
+Comprehensive screen reader validation remains deferred.
+Earlier development entries describe historical checkpoints;
+the amended roadmap governs current release requirements.
