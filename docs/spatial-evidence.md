@@ -95,3 +95,36 @@ as a control that cannot be clicked. Issue-search comparisons can suggest
 a reporting disparity. Different queries, labels, repositories and
 reporting behavior prevent interpreting the observations as a
 population-level defect rate.
+
+## Decorative interception and functional controls
+
+Compare a named point that falls on intended interactive content with
+an unobstructed reference point for the same action in the same run
+and layout state. Include a positive control that demonstrates the
+action can complete. Test responsive layouts, wrapping, scrolling,
+and theme states independently when they affect geometry. For text
+selection, record the actual DOM selection anchor and focus, whether
+selection extended, and whether both endpoints remained in the expected
+text. A rectangle overlap, a different hit receiver, or a transparent
+gradient alone does not demonstrate an impediment. Reserved empty
+padding and intentional shields are separate negative controls.
+
+The optional pointer trial comparison reports a matching pair's measured
+outcomes or insufficient observations. A miss and an unexpected receiver
+are concurrent observations. Establish causality independently by tracing
+the receiving layer, intended selection or activation, and the behavior
+of neighboring controls. Evaluate legitimate interaction on descendants
+and any deliberate modal, drag, focus-reveal or scrolling behavior before
+proposing a change.
+
+Consider pass-through styling only when a reproduced failure is linked
+to a uniquely identified decorative layer. Prove that the layer has no
+legitimate activation or pointer-driven lifecycle and that interactive
+descendants can retain their existing event, focus and visibility
+semantics. Preserve source and style ownership through all renderer
+contexts. Abstain for ambiguous cascades, intentional shielding, unknown
+descendant interaction, newly reachable background actions or missing
+before/after evidence. Exact approval and a disposable transaction still
+gate any change. Validate unchanged appearance, geometry, keyboard
+operation, pointer effects, names, focus indication and unrelated content
+in every supported condition.

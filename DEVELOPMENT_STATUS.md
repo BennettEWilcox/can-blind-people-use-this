@@ -678,3 +678,9 @@ that pointer interception alone cannot distinguish deliberate shielding
 from an obstruction. The independent browser procedure also separates
 focus-driven reveal, functional activation and unrelated editor behavior
 from geometry measurements. Actual application qualification remains open.
+
+The subsequent spatial qualification increment keeps matched
+pointer-trial outcomes separate from defect and correction decisions.
+An independently operated synthetic Chromium run established pointer,
+keyboard, inert background and focus-reveal controls. The real
+application milestone remains open pending contained component evidence.
