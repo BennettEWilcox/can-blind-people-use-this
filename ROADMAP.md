@@ -100,6 +100,12 @@ Acceptance requires:
 Detection alone, synthetic fixtures alone, or a manually authored
 application patch do not establish this milestone.
 
+The bounded static spacing correction has passed a real third-party
+component qualification in Chromium. The generated edit resolved the measured
+spacing deficiency and preserved the tested interactions. Integration and
+release qualification remain separate. See the
+[spatial evidence contract](docs/spatial-evidence.md) for the supported scope.
+
 ## Subsequent v0.3.x: General web accessibility expansion
 
 - Dedicated support covers HTML, CSS, ARIA, JavaScript, TypeScript, React,

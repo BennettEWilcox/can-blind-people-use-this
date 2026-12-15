@@ -66,9 +66,14 @@
 
 ## Deferred milestone capabilities
 
-- Generalized spatial correction is the required technical milestone
-  for v0.3.0. Detection and synthetic demonstrations alone do not
-  establish that capability.
+- The qualified Spatial correction covers static horizontal spacing
+  between undersized adjacent targets in a component-level Chromium
+  fixture. A reviewer must establish source ownership, effective target
+  geometry, supported utility values and state coverage. Fingerprints
+  verify artifact identity. They do not interpret the artifact contents
+  or authenticate the reviewer's conclusions. The planner is an internal
+  interface for reviewed evidence. Full Tauri, WebKit and native screen
+  reader behavior remain unverified for this correction.
 - Expanded nested naming-map ownership and state-dependent writer
   analysis remain development objectives.
 - Comprehensive manual and automated screen reader validation remains

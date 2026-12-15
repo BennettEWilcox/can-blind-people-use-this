@@ -684,3 +684,31 @@ pointer-trial outcomes separate from defect and correction decisions.
 An independently operated synthetic Chromium run established pointer,
 keyboard, inert background and focus-reveal controls. The real
 application milestone remains open pending contained component evidence.
+
+### Static horizontal spacing correction checkpoint
+
+The bounded Spatial planner uses independently reviewed target pairs,
+computed gaps, and qualified trial states to select a minimum supported
+static utility. The planner requires a uniquely correlated literal class,
+checks source, stylesheet, lockfile and runtime artifacts, and emits an
+exact-byte edit through the existing patch and transaction infrastructure.
+Dynamic or competing gap classes, inconsistent geometry, adequate spacing,
+and unverified state coverage are ineligible. The planner depends on
+independent ownership and layout review. It does not infer these from
+the class token. Synthetic tests cover failed validation rollback and
+evidence changes after transaction preparation. Real application
+acceptance requires rebuilding from the approved source edit and
+independent browser verification.
+
+A disposable React component qualification used the planner to derive a
+two-CSS-pixel gap increase from independently measured undersized
+neighboring targets. The generated edit was rebuilt from source. Paired
+Chromium checks across 16 modeled contexts confirmed the intended
+spacing, unchanged target dimensions, label fit, button glyphs,
+accessible properties, and tested activation behavior. Focused pointer
+and keyboard reorder checks preserved effect identity and parameters in
+collapsed and expanded states. The exact approved transaction passed
+independent acceptance. Deliberately stale evidence and a failed
+validator were rejected without retaining a checkout. These results
+cover the qualified component states and Chromium. Full application,
+WebKit and screen reader behavior remain outside this evidence.

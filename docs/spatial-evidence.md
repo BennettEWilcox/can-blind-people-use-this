@@ -128,3 +128,28 @@ before/after evidence. Exact approval and a disposable transaction still
 gate any change. Validate unchanged appearance, geometry, keyboard
 operation, pointer effects, names, focus indication and unrelated content
 in every supported condition.
+
+
+## Supported static spacing correction
+
+The internal spacing planner supports a uniquely owned, literal
+horizontal gap utility in an independently reviewed nonwrapping layout.
+It derives the smallest supported gap that clears the measured conflict
+between two undersized adjacent targets. The chosen value must have
+independent trial evidence in each supplied state. The planner refuses
+ambiguous utilities, arbitrary class syntax, adequate spacing, and
+states with inconsistent or unresolved measurements.
+
+The caller supplies trusted ownership, measurements and scope review.
+The exact transaction binds the edited source and the retained
+stylesheet, dependency lock and baseline and trial reports. Hash
+matching does not independently prove the caller's source mapping,
+CSS cascade conclusions, layout coverage or artifact interpretation.
+Exact transaction approval and independent acceptance still apply.
+There is no general source scanner or CLI correction for this pattern.
+
+The third-party component qualification rebuilt a generated source
+edit, compared 16 original and corrected Chromium configurations and
+separately exercised keyboard and pointer reordering. It demonstrates
+the bounded correction capability. Full Tauri, WebKit and native
+screen reader behavior were outside that validation scope.
