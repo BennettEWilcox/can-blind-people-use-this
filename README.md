@@ -224,31 +224,32 @@ https://github.com/DrewThomasson/ebook2audiobook/pull/2288
 
 ## Testing and compatibility
 
-Local validation has been performed on Apple Silicon
-macOS with Python 3.12.16.
-
-Automated GitHub Actions validation has passed across
-all nine combinations of Linux, macOS and Windows
-with Python 3.12, 3.13 and 3.14.
+The v0.3.0 implementation candidate passed 525 strict
+Python regression tests, nine dedicated JavaScript
+spatial regression tests, both frozen ebook2audiobook
+benchmarks and the functional naming benchmark.
 
 | Platform | Python 3.12 | Python 3.13 | Python 3.14 |
 | --- | --- | --- | --- |
-| Linux | Pass | Pass | Pass |
-| macOS | Pass | Pass | Pass |
-| Windows | Pass | Pass | Pass |
+| Linux | Hosted pass | Hosted pass | Hosted pass |
+| macOS | Hosted pass | Local ARM64 pass | Hosted pass |
+| Windows | Hosted pass | Hosted pass | Hosted pass |
 
-The successful validation run executed the 210-test
-suite across nine environments.
+The macOS Python 3.13 hosted job was cancelled before
+runner assignment because of hosted infrastructure
+availability. Independent local qualification passed
+using Python 3.13.18.
 
-These results establish automated compatibility
-within the tested configurations. They do not establish
-comprehensive runtime screen reader accessibility.
+Platform-specific transaction restrictions remain in
+effect. These results do not establish comprehensive
+runtime or screen reader accessibility.
 
-[Cross-platform validation results](https://github.com/BennettEWilcox/can-blind-people-use-this/actions/runs/48501026313)
+See the [v0.3.0 release notes](docs/releases/v0.3.0.md)
+for qualification scope and limitations.
 
-Run the automated test suite:
+Run the strict automated Python test suite:
 
-    python -m unittest discover -s tests -v
+    python -B -W error -m unittest discover -s tests -v
 
 ## Documentation
 

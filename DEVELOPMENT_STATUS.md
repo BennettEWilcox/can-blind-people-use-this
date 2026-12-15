@@ -712,3 +712,53 @@ independent acceptance. Deliberately stale evidence and a failed
 validator were rejected without retaining a checkout. These results
 cover the qualified component states and Chromium. Full application,
 WebKit and screen reader behavior remain outside this evidence.
+
+## December 15 v0.3.0 qualification checkpoint
+
+The implementation candidate
+`a41771ac2f57f15fa90a771765189a15fdf7e40e`
+was qualified on December 15, 2026.
+
+- 525 strict Python regression tests passed locally.
+- Nine dedicated JavaScript spatial regression tests passed.
+- Both frozen ebook2audiobook benchmarks passed with
+  unchanged fixture fingerprints.
+- The functional naming benchmark passed.
+- Wheel and source distribution qualification passed,
+  including installation and dependency resolution.
+- Eight GitHub-hosted platform configurations passed.
+- macOS ARM64 with Python 3.13.18 passed independent
+  local qualification, including all 525 Python tests.
+
+The remaining hosted macOS Python 3.13 configuration
+was cancelled three times before runner assignment.
+GitHub reported hosted runner acquisition failure and
+macOS ARM64 capacity constraints.
+
+All nine operating system and Python version combinations
+have supporting test evidence, but only eight passed
+through the hosted workflow.
+
+On December 15, 2026, the project owner accepted
+independent local macOS Python 3.13 qualification
+as a documented substitute for the unavailable
+hosted configuration for this release. This does
+not constitute a successful ninth hosted job.
+
+[Hosted qualification run](https://github.com/BennettEWilcox/can-blind-people-use-this/actions/runs/49468206091)
+
+These results apply to the implementation candidate.
+Final documentation integration and exact-release
+distribution verification remain separate requirements.
+
+Comprehensive native application and screen reader
+accessibility remain unverified.
+
+The v0.2.0 prerelease was published on December 13, 2026.
+Earlier entries describing its pending publication are
+historical checkpoints.
+
+The v0.3.0 implementation milestone is achieved within
+the documented Spatial scope. Publication remains
+subject to final release qualification and explicit
+owner authorization.
