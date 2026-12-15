@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "cbput"
-version = "0.2.0"
+version = "0.3.0"
 description = "Can Blind People Use This? Screen reader accessibility source-code analysis."
 readme = "README.md"
 license = "AGPL-3.0-only"

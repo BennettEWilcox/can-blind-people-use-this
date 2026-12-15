@@ -49,12 +49,13 @@ Automated accessibility analysis should be informed by the experiences of people
 
 ## Development status
 
-CBPUT is an alpha-stage command-line application. Version 0.2.0 is
-in pre-release qualification. A generated Reset naming correction
-met the technical milestone on a pinned ebook2audiobook revision.
-The fresh upstream audit identified a changed naming structure where
-CBPUT withheld a correction. See the [release checkpoint](docs/v0.2-release-checkpoint.md)
-for evidence and remaining publication requirements.
+CBPUT is an alpha-stage command-line application. Version 0.3.0
+adds a reviewed static spacing planner in Spatial. The planner
+generated a correction on third-party source and passed independent
+component-level Chromium qualification. See the
+[release notes](docs/releases/v0.3.0.md) for the supported scope and
+remaining verification. Version 0.2.0 introduced the
+[contextual remediation workflow](docs/releases/v0.2.0.md).
 
 Initial analysis focuses on Python applications using
 Gradio, with experimental cross-language analysis of
@@ -296,9 +297,9 @@ Bennett E. Wilcox
 
 ## License
 
-CBPUT Core v0.2.0 is licensed under the [GNU Affero General Public License, version 3 only](LICENSE) (AGPL-3.0-only). The current Python package ships Core.
+CBPUT Core v0.3.0 is licensed under the [GNU Affero General Public License, version 3 only](LICENSE) (AGPL-3.0-only). The Python package contains Core and the bounded Spatial planner.
 
-CBPUT Spatial is a planned component for hitbox assessment, correction, and spatial validation. Its public license is AGPL-3.0-only. Alternative commercial licensing for CBPUT Spatial is available subject to a separate written agreement. This notice grants no additional rights. A Spatial agreement does not waive obligations for use or distribution of Core under the AGPL.
+CBPUT Spatial is a component for hitbox assessment, correction, and spatial validation. Its public license is AGPL-3.0-only. Alternative commercial licensing for CBPUT Spatial is available subject to a separate written agreement. This notice grants no additional rights. A Spatial agreement does not waive obligations for use or distribution of Core under the AGPL.
 
 The MIT permissions already granted for earlier releases and revisions remain in effect. See the [historical MIT notice](LICENSES/MIT-legacy.txt) and [third-party notices](THIRD_PARTY_NOTICES.md).
 
