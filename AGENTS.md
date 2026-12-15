@@ -20,6 +20,15 @@ Add appropriate positive, negative, and edge-case regression tests for every sub
 
 Run the relevant frozen and independent application benchmarks when behavior could affect them. Investigate changes in findings, warnings, or behavior. Keep assertions, warning settings, and benchmark expectations intact when investigating failures. Record the tested revision, environment, scope, results, and limitations. Describe source analysis, rendered validation, and manual screen reader observations at their respective evidence levels.
 
+## Assignment execution
+
+Follow the [development operating model](docs/development-operating-model.md),
+including assignment identity, resource budgets, intervention checkpoints,
+adaptive reasoning effort, event-driven monitoring, authoritative handoffs,
+outcome-based performance measurement, and independent telemetry validation.
+These requirements supplement existing technical acceptance and authorization
+rules without relaxing them.
+
 ## Accessible reports
 
 Use screen-reader-friendly plain text and descriptive headings, including for reports read through pointer tracking. Summarize changed files, behavior, test results, limitations, and decisions in prose. Explain the practical significance of failures and the next action. Keep essential information available in text without depending on icons, color, graphical progress, or visual diffs. Perform authorized Terminal operations directly when possible.

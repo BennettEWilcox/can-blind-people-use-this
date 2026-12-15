@@ -95,6 +95,85 @@ Maintain persistent handoffs containing exact revisions,
 completed objectives, validation evidence, remaining work,
 blockers and authorization boundaries.
 
+## Assignment execution and continuity
+
+### D41: Event-driven monitoring
+
+Prefer event-driven notifications, local deterministic monitoring,
+and bounded status checks to blocking AI-agent waits. Delegate
+monitoring to an appropriate local process where practical.
+Continue independent approved work while external dependencies
+are pending. Do not repeatedly poll an unchanged dependency
+without an operational reason. Record waiting time separately
+from active engineering and owner effort.
+
+### D42: Assignment identity
+
+Give each assignment a stable identifier, intended outcome,
+acceptance criteria, and execution mode. Carry the identifier
+across follow-up turns, retries, interruptions, and handoffs
+until the assignment is accepted, closed, or suspended.
+Use subordinate identifiers for retries and validation steps.
+Do not count retries as additional accepted objectives.
+
+### D43: Adaptive reasoning effort
+
+Prefer lower reasoning effort for bounded, well-specified,
+reversible implementation and deterministic procedures.
+Escalate when complexity, repeated failures, security,
+architecture, or ambiguous evidence warrants deeper analysis.
+Record material changes in model or reasoning configuration
+when comparing engineering performance. Lower reasoning
+effort does not relax validation or authorization requirements.
+
+### D44: Assignment resource budgets
+
+Establish assignment-level time and resource budgets,
+dependencies, stopping conditions, and intervention checkpoints.
+Distinguish estimated budgets from enforced limits.
+Stop and reassess when limits are reached, evidence is
+inconsistent, or repeated failures indicate a flawed approach.
+Preserve completed work and obtain any required authorization
+before expanding scope or consuming additional resources.
+
+### D45: Authoritative project state
+
+Maintain a compact authoritative checkpoint containing the
+active assignment, exact source revision, working-tree state,
+accepted outcomes, evidence locations, pending dependencies,
+remaining capacity, blockers, and next authorized action.
+Refresh it at acceptance, suspension, and significant state
+changes. Reconcile conflicting records before resuming.
+Do not substitute a summary for primary validation evidence.
+
+### D46: Outcome-based productivity
+
+Use independently accepted engineering outcomes as the
+primary productivity measure. Token throughput, command
+success, and completed agent turns are diagnostic measures,
+not substitutes for delivered capabilities.
+Separate implementation, validation, rework, waiting,
+owner intervention, and integration effort.
+Compare outcomes of reasonably comparable scope and
+complexity. Distinguish assignment completion from
+estimated effort completion and release readiness.
+Do not calculate a quota-efficiency ratio with a zero
+or unknown denominator.
+
+### D47: Independent telemetry validation
+
+Preserve original telemetry and accounting records.
+Where available, independently reconcile direct response
+usage against cumulative counters, turn totals, and session
+totals. Investigate discrepancies without silently replacing
+original measurements. Record corrected values, provenance,
+validation methods, and unresolved limitations separately.
+Distinguish account-wide quota observations from attributable
+assignment consumption. Distinguish elapsed time, tool
+intervals, waiting, and model activity without treating
+unclassified time as measured inference time.
+Keep sensitive raw telemetry outside public repositories.
+
 ## Living records
 
 | Record | Location and purpose |
