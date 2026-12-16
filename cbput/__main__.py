@@ -41,7 +41,8 @@ def main():
         epilog=(
             "Exit codes: 0 = no reported findings; "
             "1 = reported findings; "
-            "2 = scan, output or usage error."
+            "2 = scan, output or usage error; "
+            "3 = unsupported or incomplete analysis."
         ),
     )
 
@@ -68,6 +69,12 @@ def main():
         choices=["text", "json", "markdown", "sarif"],
         default="text",
         help="Report format. Default: text.",
+    )
+
+    scan.add_argument(
+        "--strict-coverage",
+        action="store_true",
+        help="Reject incomplete coverage or indeterminate evidence with exit code 3.",
     )
 
     scan.add_argument(
@@ -190,6 +197,23 @@ def main():
 
     if result.errors:
         return 2
+
+    if result.coverage.status in {
+        "unsupported", "no_applicable_sources"
+    }:
+        return 3
+
+    if (
+        args.strict_coverage
+        and (
+            result.coverage.status == "partial"
+            or any(
+                item.state == "indeterminate"
+                for item in result.observations
+            )
+        )
+    ):
+        return 3
 
     if result.findings:
         return 1

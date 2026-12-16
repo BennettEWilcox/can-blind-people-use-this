@@ -1,0 +1,127 @@
+{
+  "WEB-001": {
+    "index.html": "PGJ1dHRvbj5Eb3dubG9hZCBpbnZvaWNlPC9idXR0b24+"
+  },
+  "WEB-002": {
+    "index.html": "PGJ1dHRvbj48L2J1dHRvbj4="
+  },
+  "WEB-003": {
+    "index.html": "PGJ1dHRvbiBhcmlhLWxhYmVsPSJPcGVuIGludm9pY2UiPjwvYnV0dG9uPg=="
+  },
+  "WEB-004": {
+    "index.html": "PGJ1dHRvbiBhcmlhLWRlc2NyaXB0aW9uPSJEb3dubG9hZHMgUERGIj48L2J1dHRvbj4="
+  },
+  "WEB-005": {
+    "index.html": "PGJ1dHRvbiB0aXRsZT0iUHJldmlvdXMgaW52b2ljZSI+PC9idXR0b24+"
+  },
+  "WEB-006": {
+    "index.html": "PGJ1dHRvbj48aW1nIGFsdD0iUHJpbnQiPiBpbnZvaWNlPC9idXR0b24+"
+  },
+  "WEB-007": {
+    "index.html": "PGJ1dHRvbj48aW1nIHNyYz0iaWNvbi5wbmciIGFsdD0iIj48L2J1dHRvbj4="
+  },
+  "WEB-008": {
+    "index.html": "PGJ1dHRvbj48c3BhbiBjbGFzcz0ic3Itb25seSI+U2V0dGluZ3M8L3NwYW4+PC9idXR0b24+"
+  },
+  "WEB-009": {
+    "index.html": "PGEgaHJlZj0iL29yZGVycyI+T3JkZXIgaGlzdG9yeTwvYT4="
+  },
+  "WEB-010": {
+    "index.html": "PGEgaHJlZj0iL29yZGVycyI+PC9hPg=="
+  },
+  "WEB-011": {
+    "index.html": "PGEgaHJlZj0iL2ludm9pY2UiPjxpbWcgYWx0PSJWaWV3IGludm9pY2UiPjwvYT4="
+  },
+  "WEB-012": {
+    "index.html": "PGEgaWQ9InNlY3Rpb24iPjwvYT4="
+  },
+  "WEB-013": {
+    "index.html": "PGEgaHJlZj0iL2hlbHAiIGFyaWEtZGVzY3JpcHRpb249IlN1cHBvcnQgcGFnZSI+PC9hPg=="
+  },
+  "WEB-014": {
+    "index.html": "PGEgaHJlZj0iL2hlbHAiIGFyaWEtbGFiZWw9IlN1cHBvcnQiPjwvYT4="
+  },
+  "WEB-015": {
+    "index.html": "PGEgaHJlZj0iL2hlbHAiIGFyaWEtbGFiZWw9IkhlbHAiIGFyaWEtbGFiZWw9IlN1cHBvcnQiPjwvYT4="
+  },
+  "WEB-016": {
+    "index.html": "PGEgaHJlZj0iL2hvbWUiPjxzdmc+PC9zdmc+PC9hPg=="
+  },
+  "WEB-017": {
+    "index.html": "PGlucHV0IHR5cGU9InRleHQiPg=="
+  },
+  "WEB-018": {
+    "index.html": "PGxhYmVsIGZvcj0iY29udGFjdCI+RW1haWwgYWRkcmVzczwvbGFiZWw+PGlucHV0IHR5cGU9ImVtYWlsIiBpZD0iY29udGFjdCI+"
+  },
+  "WEB-019": {
+    "index.html": "PGxhYmVsPjxpbnB1dCB0eXBlPSJjaGVja2JveCI+U3Vic2NyaWJlPC9sYWJlbD4="
+  },
+  "WEB-020": {
+    "index.html": "PGxhYmVsPlN0YW5kYXJkIGRlbGl2ZXJ5IDxpbnB1dCB0eXBlPSJyYWRpbyI+PC9sYWJlbD4="
+  },
+  "WEB-021": {
+    "index.html": "PHNlbGVjdD48b3B0aW9uPkdyb3VuZDwvb3B0aW9uPjwvc2VsZWN0Pg=="
+  },
+  "WEB-022": {
+    "index.html": "PHRleHRhcmVhPkluaXRpYWwgbWVzc2FnZTwvdGV4dGFyZWE+"
+  },
+  "WEB-023": {
+    "index.html": "PGlucHV0IHR5cGU9InN1Ym1pdCI+"
+  },
+  "WEB-024": {
+    "index.html": "PGlucHV0IHR5cGU9InJlc2V0Ij4="
+  },
+  "WEB-025": {
+    "index.html": "PGlucHV0IHR5cGU9ImltYWdlIiBhbHQ9IkZpbmQgb3JkZXIiPg=="
+  },
+  "WEB-026": {
+    "index.html": "PGlucHV0IHBsYWNlaG9sZGVyPSJPcmRlciBudW1iZXIiPg=="
+  },
+  "WEB-027": {
+    "index.html": "PHNwYW4gaWQ9Iml0ZW0iPkludm9pY2U8L3NwYW4+PHNwYW4gaWQ9ImFjdGlvbiI+T3Blbjwvc3Bhbj48YnV0dG9uIGFyaWEtbGFiZWxsZWRieT0iYWN0aW9uIGl0ZW0iPjwvYnV0dG9uPg=="
+  },
+  "WEB-028": {
+    "index.html": "PHNwYW4gaWQ9Im5hbWUiIGhpZGRlbj5DbG9zZSBkaWFsb2c8L3NwYW4+PGJ1dHRvbiBhcmlhLWxhYmVsbGVkYnk9Im5hbWUiPjwvYnV0dG9uPg=="
+  },
+  "WEB-029": {
+    "index.html": "PHNwYW4gaWQ9Im5hbWUiPk9wZW48L3NwYW4+PHNwYW4gaWQ9Im5hbWUiPkNsb3NlPC9zcGFuPjxidXR0b24gYXJpYS1sYWJlbGxlZGJ5PSJuYW1lIj48L2J1dHRvbj4="
+  },
+  "WEB-030": {
+    "index.html": "PGJ1dHRvbiBhcmlhLWxhYmVsbGVkYnk9Im1pc3NpbmciPjwvYnV0dG9uPg=="
+  },
+  "WEB-031": {
+    "index.html": "PHNwYW4gaWQ9ImEiIGFyaWEtbGFiZWxsZWRieT0iYiI+T3Blbjwvc3Bhbj48YnV0dG9uIGlkPSJiIiBhcmlhLWxhYmVsbGVkYnk9ImEiPjwvYnV0dG9uPg=="
+  },
+  "WEB-032": {
+    "index.html": "PGJ1dHRvbj57eyBjdXJyZW50QWN0aW9uIH19PC9idXR0b24+"
+  },
+  "WEB-033": {
+    "app.py": "dmFsdWUgPSAxCg==",
+    "index.html": "PGJ1dHRvbj48L2J1dHRvbj4=",
+    "style.css": "YnV0dG9uIHsgY29sb3I6IHJlZDsgfQ=="
+  },
+  "WEB-034": {
+    "app.js": "ZG9jdW1lbnQuY3JlYXRlRWxlbWVudCgiYnV0dG9uIik7"
+  },
+  "WEB-035": {
+    "INDEX.HTML": "PGJ1dHRvbj5Db250aW51ZTwvYnV0dG9uPg=="
+  },
+  "WEB-036": {
+    "README.md": "IyBEb2N1bWVudGF0aW9u"
+  },
+  "WEB-037": {
+    "index.html": "PGJ1dHRvbiBhcmlhLWxhYmVsPSJJbmNvbXBsZXRl"
+  },
+  "WEB-038": {
+    "index.html": "PGJ1dHRvbj5Db250aW51ZTwvYnV0dG9uPg=="
+  },
+  "WEB-039": {
+    "index.html": "PGJ1dHRvbj48L2J1dHRvbj48YnV0dG9uIGFyaWEtbGFiZWxsZWRieT0iYWJzZW50Ij48L2J1dHRvbj4="
+  },
+  "WEB-040": {
+    ".venv/broken.py": "ZGVmIGJyb2tlbig=",
+    "app.py": "cGFzcwo=",
+    "index.html": "PGJ1dHRvbj5Db250aW51ZTwvYnV0dG9uPg==",
+    "node_modules/broken.html": "PGJ1dHRvbg=="
+  }
+}

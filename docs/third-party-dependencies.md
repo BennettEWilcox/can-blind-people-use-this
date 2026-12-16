@@ -7,6 +7,7 @@ Package and license review must precede new adoption or redistribution.
 | --- | --- | --- | --- |
 | tree-sitter | Existing CBPUT runtime dependency | 0.27.0 | MIT license confirmed in the locally installed artifact |
 | tree-sitter-javascript | Existing CBPUT runtime dependency | 0.25.0 | MIT license confirmed in the locally installed artifact |
+| tree-sitter-html | CBPUT runtime dependency for bounded native HTML source analysis | 0.23.2 | MIT; packaged license verified against versioned upstream source |
 | Playwright and browser tooling | Optional independent runtime validation | Playwright 1.65.2 with playwright-core 1.65.2 | Apache-2.0, retain both LICENSE and NOTICE when redistributing |
 | axe-core | Optional independent runtime validation | 4.14.0 | MPL-2.0, retain notices and preserve covered source availability if redistributing |
 
@@ -54,3 +55,29 @@ runtime dependencies. The source archive included the optional Node
 harness sources and lockfiles. Neither archive contained installed Node
 packages or browser binaries. License notices for separately distributed
 third-party binaries would need their own review.
+
+
+## HTML grammar qualification
+
+Tree-sitter HTML 0.23.2 was qualified with
+Tree-sitter 0.27.0 and Tree-sitter JavaScript 0.25.0
+on macOS ARM64 using Python 3.12.16.
+
+Upstream:
+https://github.com/tree-sitter/tree-sitter-html
+
+Versioned upstream commit:
+5a5ca8551a179998360b4a4ca2c0f366a35acc03
+
+Qualified macOS ARM64 wheel SHA-256:
+3d0a83dd6cd1c7d4bcf6287b5145c92140f0194f8516f329ae8b9e952fbfa8ff
+
+The packaged MIT license matches the upstream
+license. Copyright (c) 2014 Max Brunsfeld.
+
+The grammar is separately installed, not vendored.
+Published wheel availability on other platforms
+does not establish runtime qualification.
+
+Source syntax analysis is not equivalent to browser
+DOM analysis or computed accessible-name validation.

@@ -4,12 +4,12 @@ import os
 import subprocess
 from pathlib import Path
 
-from cbput.analyzers.python import (
-    analyze_python,
-    parse_source,
+from cbput.analyzers.registry import (
+    DEFAULT_REGISTRY,
+    recognize_language,
 )
-from cbput.models import ScanError, ScanResult
-from cbput.analyzers.imports import ProjectImports
+from cbput.models import AnalyzerResult, ScanError, ScanResult
+
 
 
 DEFAULT_MAX_SOURCE_BYTES = 10 * 1024 * 1024
@@ -36,7 +36,27 @@ EXCLUDED_DIRECTORIES = frozenset({
 })
 
 
-def git_sources(root: Path):
+SOURCE_LANGUAGES = {
+    extension: language
+    for language, capability in DEFAULT_REGISTRY.items()
+    for extension in capability.extensions
+}
+
+
+def source_language(path: Path) -> str:
+    return recognize_language(path)
+
+
+def is_candidate_source(path: Path) -> bool:
+    return source_language(path) != "unknown"
+
+
+def is_supported_source(path: Path) -> bool:
+    # Preserve the established Python discovery contract.
+    return path.suffix == ".py"
+
+
+def git_sources(root: Path, *, candidate=False):
     """Return Git-visible source files, or None outside Git."""
     try:
         probe = subprocess.run(
@@ -89,7 +109,11 @@ def git_sources(root: Path):
         if (
             relative.is_absolute()
             or ".." in relative.parts
-            or relative.suffix != ".py"
+            or not (
+                is_candidate_source(relative)
+                if candidate
+                else is_supported_source(relative)
+            )
         ):
             continue
 
@@ -115,16 +139,28 @@ def git_sources(root: Path):
 
 
 def discover_sources(root: Path):
+    yield from _discover_sources(root, candidate=False)
+
+
+def discover_candidate_sources(root: Path):
+    yield from _discover_sources(root, candidate=True)
+
+
+def _discover_sources(root: Path, *, candidate):
     """Yield Python files without following symlinks."""
     if root.is_symlink():
         return
 
     if root.is_file():
-        if root.suffix == ".py":
+        if candidate or is_supported_source(root):
             yield root
         return
 
-    tracked = git_sources(root)
+    tracked = (
+        git_sources(root, candidate=True)
+        if candidate
+        else git_sources(root)
+    )
 
     if tracked is not None:
         yield from tracked
@@ -143,14 +179,75 @@ def discover_sources(root: Path):
 
         for name in sorted(files):
             path = Path(directory) / name
-            if path.suffix == ".py" and not path.is_symlink():
+            eligible = (
+                is_candidate_source(path)
+                if candidate
+                else is_supported_source(path)
+            )
+            if eligible and not path.is_symlink():
+                if candidate and not path.is_file():
+                    continue
                 yield path
+
+
+def _coverage_counts(result, path):
+    language = source_language(path)
+    return result.coverage.languages.setdefault(
+        language,
+        {
+            "candidate_files": 0,
+            "analyzed_files": 0,
+            "unsupported_files": 0,
+            "failed_files": 0,
+        },
+    )
+
+
+def _finalize_coverage(result):
+    coverage = result.coverage
+
+    coverage.analyzed_files = sum(
+        counts["analyzed_files"]
+        for counts in coverage.languages.values()
+    )
+
+    coverage.failed_files = (
+        coverage.candidate_files
+        - coverage.analyzed_files
+        - coverage.unsupported_files
+    )
+
+    result.active_rules = sorted(set(result.active_rules))
+    result.analyzer_limitations = sorted(
+        set(result.analyzer_limitations)
+    )
+
+    if result.errors:
+        coverage.status = "error"
+    elif not coverage.candidate_files:
+        coverage.status = "no_applicable_sources"
+    elif not coverage.analyzed_files:
+        coverage.status = "unsupported"
+    elif coverage.unsupported_files:
+        coverage.status = "partial"
+    else:
+        coverage.status = "complete"
+
+    for counts in coverage.languages.values():
+        counts["failed_files"] = (
+            counts["candidate_files"]
+            - counts["analyzed_files"]
+            - counts["unsupported_files"]
+        )
+
+    return result
 
 
 def scan_path(
     root: Path,
     *,
     max_source_bytes: int = DEFAULT_MAX_SOURCE_BYTES,
+    registry=DEFAULT_REGISTRY,
 ) -> ScanResult:
     result = ScanResult()
     root = root.expanduser()
@@ -164,26 +261,41 @@ def scan_path(
         result.errors.append(
             ScanError(str(root), "Path does not exist.")
         )
-        return result
+        return _finalize_coverage(result)
 
     if root.is_symlink():
         result.errors.append(
             ScanError(str(root), "Symbolic links are not scanned.")
         )
-        return result
+        return _finalize_coverage(result)
 
-    trees = {}
+    registry = dict(registry)
+    trees_by_language = {}
 
     try:
-        sources = list(discover_sources(root))
+        candidates = list(discover_candidate_sources(root))
     except OSError as error:
         result.errors.append(
             ScanError(str(root), str(error))
         )
-        return result
+        return _finalize_coverage(result)
 
-    for path in sources:
-        result.files_discovered += 1
+    for path in candidates:
+        language = source_language(path)
+        counts = _coverage_counts(result, path)
+
+        counts["candidate_files"] += 1
+        result.coverage.candidate_files += 1
+
+        capability = registry.get(language)
+
+        if capability is None or not capability.eligible(path):
+            counts["unsupported_files"] += 1
+            result.coverage.unsupported_files += 1
+            continue
+
+        if language == "python":
+            result.files_discovered += 1
 
         try:
             size = path.stat().st_size
@@ -199,37 +311,61 @@ def scan_path(
                 )
                 continue
 
-            trees[path] = parse_source(path)
+            tree = capability.analyzer.parse(path)
+
+            trees_by_language.setdefault(
+                language, {}
+            )[path] = tree
+
         except (OSError, SyntaxError, UnicodeError, LookupError) as error:
             result.errors.append(
                 ScanError(str(path), str(error))
             )
 
-    imports = (
-        ProjectImports(root, trees)
-        if root.is_dir()
-        else None
-    )
+    for language, trees in trees_by_language.items():
+        analyzer = registry[language].analyzer
 
-    for path, tree in trees.items():
         try:
-            imported_bindings = (
-                imports.framework_bindings(path, tree)
-                if imports is not None
-                else None
-            )
-
-            findings = analyze_python(
-                tree, path, imported_bindings
-            )
-
-            result.findings.extend(findings)
-            result.files_analyzed += 1
+            context = analyzer.prepare(root, trees)
 
         except (OSError, SyntaxError, UnicodeError, LookupError) as error:
-            result.errors.append(
-                ScanError(str(path), str(error))
-            )
+            for path in trees:
+                result.errors.append(
+                    ScanError(str(path), str(error))
+                )
+            continue
+
+        for path, tree in trees.items():
+            try:
+                output = analyzer.analyze(
+                    tree, path, context
+                )
+
+                if isinstance(output, AnalyzerResult):
+                    result.findings.extend(output.findings)
+                    result.observations.extend(output.observations)
+                else:
+                    result.findings.extend(output)
+
+                if language == "python":
+                    result.files_analyzed += 1
+
+                _coverage_counts(
+                    result, path
+                )["analyzed_files"] += 1
+
+                result.active_rules.extend(
+                    analyzer.rule_ids
+                )
+
+                result.analyzer_limitations.extend(
+                    analyzer.limitations
+                )
+
+            except (OSError, SyntaxError, UnicodeError, LookupError) as error:
+                result.errors.append(
+                    ScanError(str(path), str(error))
+                )
 
     result.findings.sort(
         key=lambda item: (
@@ -240,4 +376,13 @@ def scan_path(
         )
     )
 
-    return result
+    result.observations.sort(
+        key=lambda item: (
+            item.file,
+            item.line,
+            item.column,
+            item.rule_id,
+        )
+    )
+
+    return _finalize_coverage(result)

@@ -762,3 +762,41 @@ The v0.3.0 implementation milestone is achieved within
 the documented Spatial scope. Publication remains
 subject to final release qualification and explicit
 owner authorization.
+
+## December 15, 2026: Native HTML naming milestone
+
+Assignment S11-A6 achieved bounded native HTML naming
+analysis in the isolated web-foundation development
+checkout.
+
+Three HTML naming rules are active. Indeterminate
+evidence is preserved as separate review observations
+in text, JSON, Markdown and SARIF.
+
+Strict coverage rejects indeterminate evidence.
+Existing Python discovery counters and correction
+eligibility remain unchanged.
+
+Local qualification:
+
+- 649 strict Python regression tests passed.
+- All 47 original HTML integration specifications passed.
+- Five additional void-element recovery tests passed.
+- Nine spatial JavaScript regression tests passed.
+- Both frozen application benchmarks matched their
+  previously accepted results exactly.
+- Sixteen independent integration checks passed.
+- Eighteen independent architecture and web coverage
+  checks passed.
+
+The original implicit-radio-label false positive was
+diagnosed and corrected at the source representation
+layer. Original failure evidence and acceptance
+assertions were preserved.
+
+The published v0.3.0 baseline remains unchanged.
+Development changes remain uncommitted.
+
+This milestone establishes bounded static native HTML
+naming analysis, not comprehensive web accessibility,
+computed browser names or automatic HTML corrections.

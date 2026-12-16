@@ -4,6 +4,7 @@ import html
 import string
 
 from cbput.models import ScanResult
+from cbput.reporters.coverage import coverage_limitations
 
 
 def escape(value):
@@ -36,14 +37,32 @@ def render_markdown(result: ScanResult) -> str:
         "",
         f"- Files discovered: {result.files_discovered}",
         f"- Files analyzed: {result.files_analyzed}",
+        f"- Coverage status: {result.coverage.status}",
+        f"- Candidate source files: {result.coverage.candidate_files}",
+        f"- Analyzed source files: {result.coverage.analyzed_files}",
+        f"- Active rules: {escape(', '.join(result.active_rules) or 'None')}",
+        f"- Unsupported source files: {result.coverage.unsupported_files}",
+        f"- Failed source files: {result.coverage.failed_files}",
+        "- Coverage refers to available checks, not comprehensive accessibility.",
         f"- Reported findings: {len(result.findings)}",
+        f"- Review observations: {len(result.observations)}",
         f"- Unresolved: {unresolved}",
         f"- Remediation evidence detected: {evidence}",
         f"- Scan errors: {len(result.errors)}",
         "",
-        "## Findings",
-        "",
     ]
+
+    for language, counts in sorted(
+        result.coverage.languages.items()
+    ):
+        lines.append(
+            f"- Language {language}: "
+            f"{counts['analyzed_files']} analyzed, "
+            f"{counts['unsupported_files']} unsupported, "
+            f"{counts['failed_files']} failed."
+        )
+
+    lines.extend(["", "## Findings", ""])
 
     if not result.findings:
         lines.extend([
@@ -82,6 +101,22 @@ def render_markdown(result: ScanResult) -> str:
             "",
         ])
 
+    if result.observations:
+        lines.extend(["## Observations requiring review", ""])
+
+        for observation in result.observations:
+            lines.extend([
+                f"### Review observation: {escape(observation.rule_id)}",
+                "",
+                f"- State: {escape(observation.state)}",
+                f"- Location: {escape(observation.file)}:"
+                f"{observation.line}:{observation.column}",
+                f"- Reason: {escape(observation.reason)}",
+                "",
+                "Further review is required; this is not a confirmed finding.",
+                "",
+            ])
+
     if result.errors:
         lines.extend(["## Scan errors", ""])
 
@@ -93,13 +128,13 @@ def render_markdown(result: ScanResult) -> str:
 
         lines.append("")
 
+    lines.extend(["## Analysis limitations", ""])
+    lines.extend(
+        f"- {escape(item)}"
+        for item in coverage_limitations(result)
+    )
     lines.extend([
-        "## Analysis limitations",
         "",
-        "Coverage: Gradio button labels and experimental "
-        "contextual remediation evidence.",
-        "",
-        "Static analysis does not certify accessibility. "
         "Runtime verification and manual screen reader "
         "testing remain necessary.",
     ])

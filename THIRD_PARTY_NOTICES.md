@@ -14,6 +14,9 @@ The original copyright and permission notice is in
 - **Tree-sitter JavaScript 0.25.0**. MIT. Copyright (c) 2014 Max Brunsfeld.
   The separately distributed dependency carries its license text.
 
+- **Tree-sitter HTML 0.23.2**. MIT. Copyright (c) 2014 Max Brunsfeld.
+  The separately distributed dependency carries its license text.
+
 ## Optional development tooling
 
 The optional runtime-validation lockfile references Playwright and

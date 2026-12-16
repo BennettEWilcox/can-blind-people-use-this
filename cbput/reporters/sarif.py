@@ -1,11 +1,13 @@
 """Export CBPUT source-analysis findings as SARIF 2.1.0."""
 
 import json
+from dataclasses import asdict
 from pathlib import Path
 from urllib.parse import quote
 
 from cbput import __version__
 from cbput.models import ScanResult
+from cbput.reporters.coverage import coverage_limitations
 
 
 def _artifact(path: str, root: Path) -> dict[str, str]:
@@ -21,7 +23,11 @@ def render_sarif(result: ScanResult, scan_root: Path) -> str:
     root = scan_root.expanduser().resolve()
     if root.is_file():
         root = root.parent
-    rule_ids = sorted({finding.rule_id for finding in result.findings})
+    rule_ids = sorted(
+        set(result.active_rules)
+        | {finding.rule_id for finding in result.findings}
+        | {item.rule_id for item in result.observations}
+    )
     indices = {rule_id: index for index, rule_id in enumerate(rule_ids)}
     records = []
     for finding in result.findings:
@@ -59,6 +65,14 @@ def render_sarif(result: ScanResult, scan_root: Path) -> str:
                 for error in result.errors
             ],
         }],
+        "properties": {
+            "coverage": asdict(result.coverage),
+            "activeRules": list(result.active_rules),
+            "observations": [
+                asdict(item) for item in result.observations
+            ],
+            "coverageLimitations": coverage_limitations(result),
+        },
         "results": records,
     }
     return json.dumps({

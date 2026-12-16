@@ -21,7 +21,11 @@ SOURCE_TEST_INPUTS = (
     "tests/nested_dialog_state_fixture.txt",
     "AGENTS.md",
 )
-DEPENDENCIES = {"tree-sitter==0.27.0", "tree-sitter-javascript==0.25.0"}
+DEPENDENCIES = {
+    "tree-sitter-html==0.23.2",
+    "tree-sitter-javascript==0.25.0",
+    "tree-sitter==0.27.0",
+}
 
 
 def project_metadata():

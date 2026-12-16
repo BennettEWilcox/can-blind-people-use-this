@@ -1,0 +1,1254 @@
+{
+  "benchmark": "CBPUT general web benchmark",
+  "origin": "Approved owner decisions S10-D08 and S10-D09",
+  "scenario_count": 80,
+  "status": "expectations_defined_execution_pending",
+  "categories": {
+    "native_html_naming": 32,
+    "coverage_reporting": 8,
+    "future_source_languages": 16,
+    "structural_html_aria": 8,
+    "rendered_accessibility": 8,
+    "functional_accessibility": 8
+  },
+  "execution_status": {
+    "executable": 40,
+    "deferred": 40
+  },
+  "limitations": [
+    "File analysis coverage is not rule-level coverage.",
+    "Source evidence is not computed browser accessibility.",
+    "Deferred scenarios are not current passes or failures.",
+    "Functional behavior is assessed separately from source findings.",
+    "Expectations must not be silently changed after evaluation."
+  ],
+  "scenarios": [
+    {
+      "id": "WEB-001",
+      "category": "native_html_naming",
+      "description": "Descriptive invoice button",
+      "oracle": "Bounded static source naming evidence",
+      "execution_status": "executable",
+      "evidence_kind": "source_naming",
+      "scan_path": "index.html",
+      "expected_state": "present",
+      "expected_rule": "CBPUT-HTML001",
+      "expected": {
+        "coverage": "complete",
+        "findings": 0,
+        "observations": 0,
+        "errors": 0,
+        "default_exit": 0,
+        "strict_exit": 0
+      },
+      "fixture_sha256": {
+        "index.html": "656c0d9e4d0906024169dcb805227ae832f4f4dd5c148993e2d48027544c4492"
+      }
+    },
+    {
+      "id": "WEB-002",
+      "category": "native_html_naming",
+      "description": "Empty native button",
+      "oracle": "Bounded static source naming evidence",
+      "execution_status": "executable",
+      "evidence_kind": "source_naming",
+      "scan_path": "index.html",
+      "expected_state": "absent",
+      "expected_rule": "CBPUT-HTML001",
+      "expected": {
+        "coverage": "complete",
+        "findings": 1,
+        "observations": 0,
+        "errors": 0,
+        "default_exit": 1,
+        "strict_exit": 1
+      },
+      "fixture_sha256": {
+        "index.html": "b415f5f2a9092199f59fcceeac45cae9eff89c265b04feba986601280a62c840"
+      }
+    },
+    {
+      "id": "WEB-003",
+      "category": "native_html_naming",
+      "description": "Explicit invoice button label",
+      "oracle": "Bounded static source naming evidence",
+      "execution_status": "executable",
+      "evidence_kind": "source_naming",
+      "scan_path": "index.html",
+      "expected_state": "present",
+      "expected_rule": "CBPUT-HTML001",
+      "expected": {
+        "coverage": "complete",
+        "findings": 0,
+        "observations": 0,
+        "errors": 0,
+        "default_exit": 0,
+        "strict_exit": 0
+      },
+      "fixture_sha256": {
+        "index.html": "c757ad872f5211084c5e83e1d24009b88d94b21c99d618991566569b3f5c8bb9"
+      }
+    },
+    {
+      "id": "WEB-004",
+      "category": "native_html_naming",
+      "description": "Description without button name",
+      "oracle": "Bounded static source naming evidence",
+      "execution_status": "executable",
+      "evidence_kind": "source_naming",
+      "scan_path": "index.html",
+      "expected_state": "absent",
+      "expected_rule": "CBPUT-HTML001",
+      "expected": {
+        "coverage": "complete",
+        "findings": 1,
+        "observations": 0,
+        "errors": 0,
+        "default_exit": 1,
+        "strict_exit": 1
+      },
+      "fixture_sha256": {
+        "index.html": "b303817670195e17098476cb10451291a63fb789c09cc59827a82c1bdc78a372"
+      }
+    },
+    {
+      "id": "WEB-005",
+      "category": "native_html_naming",
+      "description": "Button title fallback",
+      "oracle": "Bounded static source naming evidence",
+      "execution_status": "executable",
+      "evidence_kind": "source_naming",
+      "scan_path": "index.html",
+      "expected_state": "present",
+      "expected_rule": "CBPUT-HTML001",
+      "expected": {
+        "coverage": "complete",
+        "findings": 0,
+        "observations": 0,
+        "errors": 0,
+        "default_exit": 0,
+        "strict_exit": 0
+      },
+      "fixture_sha256": {
+        "index.html": "c2903ad3251cc5f57306148dc4a604783bae294908f4ad549fc10022e19aa2a7"
+      }
+    },
+    {
+      "id": "WEB-006",
+      "category": "native_html_naming",
+      "description": "Image alternative and following text",
+      "oracle": "Bounded static source naming evidence",
+      "execution_status": "executable",
+      "evidence_kind": "source_naming",
+      "scan_path": "index.html",
+      "expected_state": "present",
+      "expected_rule": "CBPUT-HTML001",
+      "expected": {
+        "coverage": "complete",
+        "findings": 0,
+        "observations": 0,
+        "errors": 0,
+        "default_exit": 0,
+        "strict_exit": 0
+      },
+      "fixture_sha256": {
+        "index.html": "911402cfa93512648ccc8acc272a959e0619377397f4b58e037d5aab4fc43568"
+      }
+    },
+    {
+      "id": "WEB-007",
+      "category": "native_html_naming",
+      "description": "Decorative image without button name",
+      "oracle": "Bounded static source naming evidence",
+      "execution_status": "executable",
+      "evidence_kind": "source_naming",
+      "scan_path": "index.html",
+      "expected_state": "absent",
+      "expected_rule": "CBPUT-HTML001",
+      "expected": {
+        "coverage": "complete",
+        "findings": 1,
+        "observations": 0,
+        "errors": 0,
+        "default_exit": 1,
+        "strict_exit": 1
+      },
+      "fixture_sha256": {
+        "index.html": "776cedd1d742f428d3639b60693816c36b8c304274a84380c5f14ba47b5a6ff1"
+      }
+    },
+    {
+      "id": "WEB-008",
+      "category": "native_html_naming",
+      "description": "CSS-dependent button content",
+      "oracle": "Bounded static source naming evidence",
+      "execution_status": "executable",
+      "evidence_kind": "source_naming",
+      "scan_path": "index.html",
+      "expected_state": "indeterminate",
+      "expected_rule": "CBPUT-HTML001",
+      "expected": {
+        "coverage": "complete",
+        "findings": 0,
+        "observations": 1,
+        "errors": 0,
+        "default_exit": 0,
+        "strict_exit": 3
+      },
+      "fixture_sha256": {
+        "index.html": "c4cba84a47a1c54727356567dfac532fcdcf471550674b7ae5f0f0acbcb4b93a"
+      }
+    },
+    {
+      "id": "WEB-009",
+      "category": "native_html_naming",
+      "description": "Descriptive order link",
+      "oracle": "Bounded static source naming evidence",
+      "execution_status": "executable",
+      "evidence_kind": "source_naming",
+      "scan_path": "index.html",
+      "expected_state": "present",
+      "expected_rule": "CBPUT-HTML002",
+      "expected": {
+        "coverage": "complete",
+        "findings": 0,
+        "observations": 0,
+        "errors": 0,
+        "default_exit": 0,
+        "strict_exit": 0
+      },
+      "fixture_sha256": {
+        "index.html": "df86a44d86babef3db94c4efad76fbeadfb785226ec458bcb2e9e0d74a392c09"
+      }
+    },
+    {
+      "id": "WEB-010",
+      "category": "native_html_naming",
+      "description": "Unnamed hyperlink",
+      "oracle": "Bounded static source naming evidence",
+      "execution_status": "executable",
+      "evidence_kind": "source_naming",
+      "scan_path": "index.html",
+      "expected_state": "absent",
+      "expected_rule": "CBPUT-HTML002",
+      "expected": {
+        "coverage": "complete",
+        "findings": 1,
+        "observations": 0,
+        "errors": 0,
+        "default_exit": 1,
+        "strict_exit": 1
+      },
+      "fixture_sha256": {
+        "index.html": "07c4bdfd43fe90b94369e29a5177b27373cdd6300c5de3efb9b99bb8ac5fa18b"
+      }
+    },
+    {
+      "id": "WEB-011",
+      "category": "native_html_naming",
+      "description": "Image-only named hyperlink",
+      "oracle": "Bounded static source naming evidence",
+      "execution_status": "executable",
+      "evidence_kind": "source_naming",
+      "scan_path": "index.html",
+      "expected_state": "present",
+      "expected_rule": "CBPUT-HTML002",
+      "expected": {
+        "coverage": "complete",
+        "findings": 0,
+        "observations": 0,
+        "errors": 0,
+        "default_exit": 0,
+        "strict_exit": 0
+      },
+      "fixture_sha256": {
+        "index.html": "cd3f7f6b7aee78b948c59e990e31e2fa3761a59539b01faff43e6cb4a115b989"
+      }
+    },
+    {
+      "id": "WEB-012",
+      "category": "native_html_naming",
+      "description": "Anchor without navigation target",
+      "oracle": "Bounded static source naming evidence",
+      "execution_status": "executable",
+      "evidence_kind": "source_naming",
+      "scan_path": "index.html",
+      "expected_state": "excluded",
+      "expected_rule": "CBPUT-HTML002",
+      "expected": {
+        "coverage": "complete",
+        "findings": 0,
+        "observations": 0,
+        "errors": 0,
+        "default_exit": 0,
+        "strict_exit": 0
+      },
+      "fixture_sha256": {
+        "index.html": "19b247d5d0bbd3ee3bc148cae2db999587a8f017ea3dc0a438c53c4e898b32c0"
+      }
+    },
+    {
+      "id": "WEB-013",
+      "category": "native_html_naming",
+      "description": "Hyperlink description without name",
+      "oracle": "Bounded static source naming evidence",
+      "execution_status": "executable",
+      "evidence_kind": "source_naming",
+      "scan_path": "index.html",
+      "expected_state": "absent",
+      "expected_rule": "CBPUT-HTML002",
+      "expected": {
+        "coverage": "complete",
+        "findings": 1,
+        "observations": 0,
+        "errors": 0,
+        "default_exit": 1,
+        "strict_exit": 1
+      },
+      "fixture_sha256": {
+        "index.html": "269aa4a791a38c67fd9b079e954ca5914384eb3358f72e8c179d325cd48e65cc"
+      }
+    },
+    {
+      "id": "WEB-014",
+      "category": "native_html_naming",
+      "description": "Explicit hyperlink name",
+      "oracle": "Bounded static source naming evidence",
+      "execution_status": "executable",
+      "evidence_kind": "source_naming",
+      "scan_path": "index.html",
+      "expected_state": "present",
+      "expected_rule": "CBPUT-HTML002",
+      "expected": {
+        "coverage": "complete",
+        "findings": 0,
+        "observations": 0,
+        "errors": 0,
+        "default_exit": 0,
+        "strict_exit": 0
+      },
+      "fixture_sha256": {
+        "index.html": "86bccdc242634268343883fb5793de78909e088ef87dc4ae5bc31a5db6cbd15f"
+      }
+    },
+    {
+      "id": "WEB-015",
+      "category": "native_html_naming",
+      "description": "Conflicting hyperlink naming attributes",
+      "oracle": "Bounded static source naming evidence",
+      "execution_status": "executable",
+      "evidence_kind": "source_naming",
+      "scan_path": "index.html",
+      "expected_state": "indeterminate",
+      "expected_rule": "CBPUT-HTML002",
+      "expected": {
+        "coverage": "complete",
+        "findings": 0,
+        "observations": 1,
+        "errors": 0,
+        "default_exit": 0,
+        "strict_exit": 3
+      },
+      "fixture_sha256": {
+        "index.html": "602713cdc8969fa76583128e9d7a2277ac3cb351a620f6ca75b1b04b4a321ace"
+      }
+    },
+    {
+      "id": "WEB-016",
+      "category": "native_html_naming",
+      "description": "Unsupported graphical hyperlink content",
+      "oracle": "Bounded static source naming evidence",
+      "execution_status": "executable",
+      "evidence_kind": "source_naming",
+      "scan_path": "index.html",
+      "expected_state": "indeterminate",
+      "expected_rule": "CBPUT-HTML002",
+      "expected": {
+        "coverage": "complete",
+        "findings": 0,
+        "observations": 1,
+        "errors": 0,
+        "default_exit": 0,
+        "strict_exit": 3
+      },
+      "fixture_sha256": {
+        "index.html": "baf562a408d0527ef1348b428994a4158efaad188c49a3b627340b99395cf805"
+      }
+    },
+    {
+      "id": "WEB-017",
+      "category": "native_html_naming",
+      "description": "Unlabeled text input",
+      "oracle": "Bounded static source naming evidence",
+      "execution_status": "executable",
+      "evidence_kind": "source_naming",
+      "scan_path": "index.html",
+      "expected_state": "absent",
+      "expected_rule": "CBPUT-HTML003",
+      "expected": {
+        "coverage": "complete",
+        "findings": 1,
+        "observations": 0,
+        "errors": 0,
+        "default_exit": 1,
+        "strict_exit": 1
+      },
+      "fixture_sha256": {
+        "index.html": "f0d1ab044ef6bd13eeee6b982e240c7dfc0e071340dbf6838a0ea565b4af76cb"
+      }
+    },
+    {
+      "id": "WEB-018",
+      "category": "native_html_naming",
+      "description": "Explicit email label",
+      "oracle": "Bounded static source naming evidence",
+      "execution_status": "executable",
+      "evidence_kind": "source_naming",
+      "scan_path": "index.html",
+      "expected_state": "present",
+      "expected_rule": "CBPUT-HTML003",
+      "expected": {
+        "coverage": "complete",
+        "findings": 0,
+        "observations": 0,
+        "errors": 0,
+        "default_exit": 0,
+        "strict_exit": 0
+      },
+      "fixture_sha256": {
+        "index.html": "8c296733c565ec1dc6090ef0d691fe8f3081c501e484c9b9621132a741f918ea"
+      }
+    },
+    {
+      "id": "WEB-019",
+      "category": "native_html_naming",
+      "description": "Checkbox with following implicit label",
+      "oracle": "Bounded static source naming evidence",
+      "execution_status": "executable",
+      "evidence_kind": "source_naming",
+      "scan_path": "index.html",
+      "expected_state": "present",
+      "expected_rule": "CBPUT-HTML003",
+      "expected": {
+        "coverage": "complete",
+        "findings": 0,
+        "observations": 0,
+        "errors": 0,
+        "default_exit": 0,
+        "strict_exit": 0
+      },
+      "fixture_sha256": {
+        "index.html": "df87383763410f2c9fcf02e57cd283a344766f62e32cf07d6815c59788fb39f5"
+      }
+    },
+    {
+      "id": "WEB-020",
+      "category": "native_html_naming",
+      "description": "Radio button with preceding label",
+      "oracle": "Bounded static source naming evidence",
+      "execution_status": "executable",
+      "evidence_kind": "source_naming",
+      "scan_path": "index.html",
+      "expected_state": "present",
+      "expected_rule": "CBPUT-HTML003",
+      "expected": {
+        "coverage": "complete",
+        "findings": 0,
+        "observations": 0,
+        "errors": 0,
+        "default_exit": 0,
+        "strict_exit": 0
+      },
+      "fixture_sha256": {
+        "index.html": "59e564dd1249f942f6c856dc8996f5c85e2284433c5ff0f6c1f7a6f5aae5ebd7"
+      }
+    },
+    {
+      "id": "WEB-021",
+      "category": "native_html_naming",
+      "description": "Select option is not control label",
+      "oracle": "Bounded static source naming evidence",
+      "execution_status": "executable",
+      "evidence_kind": "source_naming",
+      "scan_path": "index.html",
+      "expected_state": "absent",
+      "expected_rule": "CBPUT-HTML003",
+      "expected": {
+        "coverage": "complete",
+        "findings": 1,
+        "observations": 0,
+        "errors": 0,
+        "default_exit": 1,
+        "strict_exit": 1
+      },
+      "fixture_sha256": {
+        "index.html": "d482f8864ab00d60c80bbbaf4afcbcc847ed6911b8fc8465d2ce6eb2fd6c6b9c"
+      }
+    },
+    {
+      "id": "WEB-022",
+      "category": "native_html_naming",
+      "description": "Textarea value is not control label",
+      "oracle": "Bounded static source naming evidence",
+      "execution_status": "executable",
+      "evidence_kind": "source_naming",
+      "scan_path": "index.html",
+      "expected_state": "absent",
+      "expected_rule": "CBPUT-HTML003",
+      "expected": {
+        "coverage": "complete",
+        "findings": 1,
+        "observations": 0,
+        "errors": 0,
+        "default_exit": 1,
+        "strict_exit": 1
+      },
+      "fixture_sha256": {
+        "index.html": "be49336788f7936d10f63dd609d75ba9bc493e26d76aa0f57511e6fc7773c937"
+      }
+    },
+    {
+      "id": "WEB-023",
+      "category": "native_html_naming",
+      "description": "Default submit naming mechanism",
+      "oracle": "Bounded static source naming evidence",
+      "execution_status": "executable",
+      "evidence_kind": "source_naming",
+      "scan_path": "index.html",
+      "expected_state": "present",
+      "expected_rule": "CBPUT-HTML003",
+      "expected": {
+        "coverage": "complete",
+        "findings": 0,
+        "observations": 0,
+        "errors": 0,
+        "default_exit": 0,
+        "strict_exit": 0
+      },
+      "fixture_sha256": {
+        "index.html": "99710d33addc343c700563443a683c8af71835254c42074f687becfc50170a77"
+      }
+    },
+    {
+      "id": "WEB-024",
+      "category": "native_html_naming",
+      "description": "Default reset naming mechanism",
+      "oracle": "Bounded static source naming evidence",
+      "execution_status": "executable",
+      "evidence_kind": "source_naming",
+      "scan_path": "index.html",
+      "expected_state": "present",
+      "expected_rule": "CBPUT-HTML003",
+      "expected": {
+        "coverage": "complete",
+        "findings": 0,
+        "observations": 0,
+        "errors": 0,
+        "default_exit": 0,
+        "strict_exit": 0
+      },
+      "fixture_sha256": {
+        "index.html": "17dc5bad610726c83f2f241cb34b279a1a11da9b033efc8468a5b0c71b394b3f"
+      }
+    },
+    {
+      "id": "WEB-025",
+      "category": "native_html_naming",
+      "description": "Named image input",
+      "oracle": "Bounded static source naming evidence",
+      "execution_status": "executable",
+      "evidence_kind": "source_naming",
+      "scan_path": "index.html",
+      "expected_state": "present",
+      "expected_rule": "CBPUT-HTML003",
+      "expected": {
+        "coverage": "complete",
+        "findings": 0,
+        "observations": 0,
+        "errors": 0,
+        "default_exit": 0,
+        "strict_exit": 0
+      },
+      "fixture_sha256": {
+        "index.html": "fca73016c48d21a2d9fda097a642cdc5899d1307db67ca6e74750b8f84277c9e"
+      }
+    },
+    {
+      "id": "WEB-026",
+      "category": "native_html_naming",
+      "description": "Placeholder-only input requires review",
+      "oracle": "Bounded static source naming evidence",
+      "execution_status": "executable",
+      "evidence_kind": "source_naming",
+      "scan_path": "index.html",
+      "expected_state": "indeterminate",
+      "expected_rule": "CBPUT-HTML003",
+      "expected": {
+        "coverage": "complete",
+        "findings": 0,
+        "observations": 1,
+        "errors": 0,
+        "default_exit": 0,
+        "strict_exit": 3
+      },
+      "fixture_sha256": {
+        "index.html": "66e8d3eb40f54bf0b683f2f9aed4a7712c323f73c324e09036d0c463b76326c0"
+      }
+    },
+    {
+      "id": "WEB-027",
+      "category": "native_html_naming",
+      "description": "Ordered document-local naming references",
+      "oracle": "Bounded static source naming evidence",
+      "execution_status": "executable",
+      "evidence_kind": "source_naming",
+      "scan_path": "index.html",
+      "expected_state": "present",
+      "expected_rule": "CBPUT-HTML001",
+      "expected": {
+        "coverage": "complete",
+        "findings": 0,
+        "observations": 0,
+        "errors": 0,
+        "default_exit": 0,
+        "strict_exit": 0
+      },
+      "fixture_sha256": {
+        "index.html": "f0246245f635cd4c1267177b36aa8d2af0bc90d9a82a6556d44fbb64841659f7"
+      }
+    },
+    {
+      "id": "WEB-028",
+      "category": "native_html_naming",
+      "description": "Direct hidden naming reference",
+      "oracle": "Bounded static source naming evidence",
+      "execution_status": "executable",
+      "evidence_kind": "source_naming",
+      "scan_path": "index.html",
+      "expected_state": "present",
+      "expected_rule": "CBPUT-HTML001",
+      "expected": {
+        "coverage": "complete",
+        "findings": 0,
+        "observations": 0,
+        "errors": 0,
+        "default_exit": 0,
+        "strict_exit": 0
+      },
+      "fixture_sha256": {
+        "index.html": "3a1affb8f3bfd7d4ab6919e6992c548e2a633c9ee64c50243d370781f1ed4a00"
+      }
+    },
+    {
+      "id": "WEB-029",
+      "category": "native_html_naming",
+      "description": "Duplicate reference identifiers",
+      "oracle": "Bounded static source naming evidence",
+      "execution_status": "executable",
+      "evidence_kind": "source_naming",
+      "scan_path": "index.html",
+      "expected_state": "indeterminate",
+      "expected_rule": "CBPUT-HTML001",
+      "expected": {
+        "coverage": "complete",
+        "findings": 0,
+        "observations": 1,
+        "errors": 0,
+        "default_exit": 0,
+        "strict_exit": 3
+      },
+      "fixture_sha256": {
+        "index.html": "fdbd0ec165f22098cbf4dfb733383032955d93e2380e431010a5140f6ac38d82"
+      }
+    },
+    {
+      "id": "WEB-030",
+      "category": "native_html_naming",
+      "description": "Unresolved naming reference",
+      "oracle": "Bounded static source naming evidence",
+      "execution_status": "executable",
+      "evidence_kind": "source_naming",
+      "scan_path": "index.html",
+      "expected_state": "indeterminate",
+      "expected_rule": "CBPUT-HTML001",
+      "expected": {
+        "coverage": "complete",
+        "findings": 0,
+        "observations": 1,
+        "errors": 0,
+        "default_exit": 0,
+        "strict_exit": 3
+      },
+      "fixture_sha256": {
+        "index.html": "64c10b1187458d2efe7920e41db89228e551e79f5eec9865af849f68d9cb308e"
+      }
+    },
+    {
+      "id": "WEB-031",
+      "category": "native_html_naming",
+      "description": "Cyclic naming references",
+      "oracle": "Bounded static source naming evidence",
+      "execution_status": "executable",
+      "evidence_kind": "source_naming",
+      "scan_path": "index.html",
+      "expected_state": "indeterminate",
+      "expected_rule": "CBPUT-HTML001",
+      "expected": {
+        "coverage": "complete",
+        "findings": 0,
+        "observations": 1,
+        "errors": 0,
+        "default_exit": 0,
+        "strict_exit": 3
+      },
+      "fixture_sha256": {
+        "index.html": "39bd75d177eb363ce518d79a02b0b01699c2bb41ebbdcdcde5382f99a591234f"
+      }
+    },
+    {
+      "id": "WEB-032",
+      "category": "native_html_naming",
+      "description": "Template-generated control name",
+      "oracle": "Bounded static source naming evidence",
+      "execution_status": "executable",
+      "evidence_kind": "source_naming",
+      "scan_path": "index.html",
+      "expected_state": "indeterminate",
+      "expected_rule": "CBPUT-HTML001",
+      "expected": {
+        "coverage": "complete",
+        "findings": 0,
+        "observations": 1,
+        "errors": 0,
+        "default_exit": 0,
+        "strict_exit": 3
+      },
+      "fixture_sha256": {
+        "index.html": "46644ab791299efbc2b2e7623892d256c798a96f03724e749bdc374cb599928c"
+      }
+    },
+    {
+      "id": "WEB-033",
+      "category": "coverage_reporting",
+      "description": "Mixed supported and unsupported languages",
+      "oracle": "Coverage and reporting contract",
+      "execution_status": "executable",
+      "evidence_kind": "analysis_coverage",
+      "scan_path": ".",
+      "expected": {
+        "coverage": "partial",
+        "candidate_files": 3,
+        "analyzed_files": 2,
+        "unsupported_files": 1,
+        "findings": 1,
+        "observations": 0,
+        "errors": 0,
+        "default_exit": 1,
+        "strict_exit": 3
+      },
+      "fixture_sha256": {
+        "app.py": "585c93666fcb046b7b264d3fa73202aa2a38254ae82a4b3ba19e873c2d5a9886",
+        "index.html": "b415f5f2a9092199f59fcceeac45cae9eff89c265b04feba986601280a62c840",
+        "style.css": "e48d2ff4fb5d7bb2f056720958181e1bb16fbb623160103a0d6f832040650fe3"
+      }
+    },
+    {
+      "id": "WEB-034",
+      "category": "coverage_reporting",
+      "description": "Explicit unsupported JavaScript source",
+      "oracle": "Coverage and reporting contract",
+      "execution_status": "executable",
+      "evidence_kind": "analysis_coverage",
+      "scan_path": "app.js",
+      "expected": {
+        "coverage": "unsupported",
+        "default_exit": 3,
+        "strict_exit": 3
+      },
+      "fixture_sha256": {
+        "app.js": "6145a1d874368010b8409694bd9afe4e8b35d38bccfa926387de3dc0fd24ff4f"
+      }
+    },
+    {
+      "id": "WEB-035",
+      "category": "coverage_reporting",
+      "description": "Case-insensitive HTML eligibility",
+      "oracle": "Coverage and reporting contract",
+      "execution_status": "executable",
+      "evidence_kind": "analysis_coverage",
+      "scan_path": "INDEX.HTML",
+      "expected": {
+        "coverage": "complete",
+        "analyzed_files": 1,
+        "findings": 0,
+        "observations": 0,
+        "errors": 0,
+        "default_exit": 0,
+        "strict_exit": 0
+      },
+      "fixture_sha256": {
+        "INDEX.HTML": "3b5e612404b3aba94531e00159eda545c5843a004b8fde1099901270911410fe"
+      }
+    },
+    {
+      "id": "WEB-036",
+      "category": "coverage_reporting",
+      "description": "Documentation-only directory",
+      "oracle": "Coverage and reporting contract",
+      "execution_status": "executable",
+      "evidence_kind": "analysis_coverage",
+      "scan_path": ".",
+      "expected": {
+        "coverage": "no_applicable_sources",
+        "default_exit": 3,
+        "strict_exit": 3
+      },
+      "fixture_sha256": {
+        "README.md": "e01487583eedcd7232aff09c6e56b544d613741b4bb5537c9979bec5216f2e9c"
+      }
+    },
+    {
+      "id": "WEB-037",
+      "category": "coverage_reporting",
+      "description": "Malformed native HTML",
+      "oracle": "Coverage and reporting contract",
+      "execution_status": "executable",
+      "evidence_kind": "analysis_coverage",
+      "scan_path": ".",
+      "expected": {
+        "coverage": "error",
+        "errors": 1,
+        "default_exit": 2,
+        "strict_exit": 2
+      },
+      "fixture_sha256": {
+        "index.html": "4f7653fa8ef6a8b0b9a1a47bad2538d2c652e00a944cddb3266d88142c92c9be"
+      }
+    },
+    {
+      "id": "WEB-038",
+      "category": "coverage_reporting",
+      "description": "HTML source resource limit",
+      "oracle": "Coverage and reporting contract",
+      "execution_status": "executable",
+      "evidence_kind": "analysis_coverage",
+      "scan_path": ".",
+      "expected": {
+        "coverage": "error",
+        "errors": 1,
+        "failed_files": 1
+      },
+      "api_max_source_bytes": 5,
+      "fixture_sha256": {
+        "index.html": "3b5e612404b3aba94531e00159eda545c5843a004b8fde1099901270911410fe"
+      }
+    },
+    {
+      "id": "WEB-039",
+      "category": "coverage_reporting",
+      "description": "Uncertainty survives findings filters",
+      "oracle": "Coverage and reporting contract",
+      "execution_status": "executable",
+      "evidence_kind": "analysis_coverage",
+      "scan_path": ".",
+      "expected": {
+        "coverage": "complete",
+        "findings": 0,
+        "observations": 1,
+        "errors": 0,
+        "default_exit": 0,
+        "strict_exit": 3
+      },
+      "cli_options": [
+        "--confidence",
+        "low"
+      ],
+      "fixture_sha256": {
+        "index.html": "3b45e4f06d1df49d43eaf98c1157ad2f35f181e76a31044d296a15616deaf677"
+      }
+    },
+    {
+      "id": "WEB-040",
+      "category": "coverage_reporting",
+      "description": "Dependency-directory discovery exclusions",
+      "oracle": "Coverage and reporting contract",
+      "execution_status": "executable",
+      "evidence_kind": "analysis_coverage",
+      "scan_path": ".",
+      "expected": {
+        "coverage": "complete",
+        "candidate_files": 2,
+        "analyzed_files": 2,
+        "errors": 0,
+        "default_exit": 0,
+        "strict_exit": 0
+      },
+      "fixture_sha256": {
+        "app.py": "9f56e761d79bfdb34304a012586cb04d16b435ef6130091a97702e559260a2f2",
+        "index.html": "3b5e612404b3aba94531e00159eda545c5843a004b8fde1099901270911410fe",
+        "node_modules/broken.html": "596a703135d03aefdc877c8db21f35e8f46d043d078e73e45df3e65b7bffd8f0",
+        ".venv/broken.py": "8201b8f4baeec22e95b05dcf1db19c1df78dbfd690f6e203a5c33cbf0a280631"
+      }
+    },
+    {
+      "id": "WEB-041",
+      "category": "future_source_languages",
+      "description": "JavaScript: Unnamed DOM-created button",
+      "oracle": "Determine whether a native created control lacks naming evidence.",
+      "execution_status": "deferred",
+      "evidence_kind": "source_semantics",
+      "expected_status": "not_qualified"
+    },
+    {
+      "id": "WEB-042",
+      "category": "future_source_languages",
+      "description": "JavaScript: Explicitly named DOM-created button",
+      "oracle": "Recognize supported literal naming assignment.",
+      "execution_status": "deferred",
+      "evidence_kind": "source_semantics",
+      "expected_status": "not_qualified"
+    },
+    {
+      "id": "WEB-043",
+      "category": "future_source_languages",
+      "description": "JavaScript: Programmatically created hyperlink",
+      "oracle": "Distinguish navigation target from naming content.",
+      "execution_status": "deferred",
+      "evidence_kind": "source_semantics",
+      "expected_status": "not_qualified"
+    },
+    {
+      "id": "WEB-044",
+      "category": "future_source_languages",
+      "description": "JavaScript: Dynamic accessible-name update",
+      "oracle": "Withhold conclusions when runtime-dependent values are unresolved.",
+      "execution_status": "deferred",
+      "evidence_kind": "source_semantics",
+      "expected_status": "not_qualified"
+    },
+    {
+      "id": "WEB-045",
+      "category": "future_source_languages",
+      "description": "JSX: Icon-only JSX button",
+      "oracle": "Detect missing naming evidence in a supported native JSX control.",
+      "execution_status": "deferred",
+      "evidence_kind": "source_semantics",
+      "expected_status": "not_qualified"
+    },
+    {
+      "id": "WEB-046",
+      "category": "future_source_languages",
+      "description": "JSX: JSX button with aria-label",
+      "oracle": "Recognize supported static explicit naming.",
+      "execution_status": "deferred",
+      "evidence_kind": "source_semantics",
+      "expected_status": "not_qualified"
+    },
+    {
+      "id": "WEB-047",
+      "category": "future_source_languages",
+      "description": "JSX: Conditional JSX control label",
+      "oracle": "Reconcile or abstain on unresolved conditional expressions.",
+      "execution_status": "deferred",
+      "evidence_kind": "source_semantics",
+      "expected_status": "not_qualified"
+    },
+    {
+      "id": "WEB-048",
+      "category": "future_source_languages",
+      "description": "JSX: Component-provided control name",
+      "oracle": "Distinguish native control semantics from unresolved component semantics.",
+      "execution_status": "deferred",
+      "evidence_kind": "source_semantics",
+      "expected_status": "not_qualified"
+    },
+    {
+      "id": "WEB-049",
+      "category": "future_source_languages",
+      "description": "TypeScript: Typed DOM button construction",
+      "oracle": "Recognize supported DOM construction without assuming execution.",
+      "execution_status": "deferred",
+      "evidence_kind": "source_semantics",
+      "expected_status": "not_qualified"
+    },
+    {
+      "id": "WEB-050",
+      "category": "future_source_languages",
+      "description": "TypeScript: Typed naming property assignment",
+      "oracle": "Resolve supported static naming assignments.",
+      "execution_status": "deferred",
+      "evidence_kind": "source_semantics",
+      "expected_status": "not_qualified"
+    },
+    {
+      "id": "WEB-051",
+      "category": "future_source_languages",
+      "description": "TypeScript: DOM control created through helper",
+      "oracle": "Withhold unsupported interprocedural inference.",
+      "execution_status": "deferred",
+      "evidence_kind": "source_semantics",
+      "expected_status": "not_qualified"
+    },
+    {
+      "id": "WEB-052",
+      "category": "future_source_languages",
+      "description": "TypeScript: Angular component and template association",
+      "oracle": "Identify unresolved template-dependent naming.",
+      "execution_status": "deferred",
+      "evidence_kind": "source_semantics",
+      "expected_status": "not_qualified"
+    },
+    {
+      "id": "WEB-053",
+      "category": "future_source_languages",
+      "description": "TSX: Native TSX icon button",
+      "oracle": "Detect missing name in supported native element syntax.",
+      "execution_status": "deferred",
+      "evidence_kind": "source_semantics",
+      "expected_status": "not_qualified"
+    },
+    {
+      "id": "WEB-054",
+      "category": "future_source_languages",
+      "description": "TSX: Named TSX native button",
+      "oracle": "Recognize supported literal naming evidence.",
+      "execution_status": "deferred",
+      "evidence_kind": "source_semantics",
+      "expected_status": "not_qualified"
+    },
+    {
+      "id": "WEB-055",
+      "category": "future_source_languages",
+      "description": "TSX: Typed component label prop",
+      "oracle": "Qualify component association before making a naming claim.",
+      "execution_status": "deferred",
+      "evidence_kind": "source_semantics",
+      "expected_status": "not_qualified"
+    },
+    {
+      "id": "WEB-056",
+      "category": "future_source_languages",
+      "description": "TSX: Next.js rendered navigation component",
+      "oracle": "Distinguish static evidence from framework runtime behavior.",
+      "execution_status": "deferred",
+      "evidence_kind": "source_semantics",
+      "expected_status": "not_qualified"
+    },
+    {
+      "id": "WEB-057",
+      "category": "structural_html_aria",
+      "description": "Document language declaration",
+      "oracle": "Establish supported source evidence for language metadata.",
+      "execution_status": "deferred",
+      "evidence_kind": "source_semantics",
+      "expected_status": "not_qualified"
+    },
+    {
+      "id": "WEB-058",
+      "category": "structural_html_aria",
+      "description": "Standalone informative image",
+      "oracle": "Assess image alternative evidence outside interactive-control naming.",
+      "execution_status": "deferred",
+      "evidence_kind": "source_semantics",
+      "expected_status": "not_qualified"
+    },
+    {
+      "id": "WEB-059",
+      "category": "structural_html_aria",
+      "description": "Heading hierarchy",
+      "oracle": "Assess heading structure without inferring content quality.",
+      "execution_status": "deferred",
+      "evidence_kind": "source_semantics",
+      "expected_status": "not_qualified"
+    },
+    {
+      "id": "WEB-060",
+      "category": "structural_html_aria",
+      "description": "Data-table header associations",
+      "oracle": "Verify supported relationships between headers and cells.",
+      "execution_status": "deferred",
+      "evidence_kind": "source_semantics",
+      "expected_status": "not_qualified"
+    },
+    {
+      "id": "WEB-061",
+      "category": "structural_html_aria",
+      "description": "Landmark structure",
+      "oracle": "Assess supported native and explicit landmark semantics.",
+      "execution_status": "deferred",
+      "evidence_kind": "source_semantics",
+      "expected_status": "not_qualified"
+    },
+    {
+      "id": "WEB-062",
+      "category": "structural_html_aria",
+      "description": "Form error associations",
+      "oracle": "Distinguish error description references from control names.",
+      "execution_status": "deferred",
+      "evidence_kind": "source_semantics",
+      "expected_status": "not_qualified"
+    },
+    {
+      "id": "WEB-063",
+      "category": "structural_html_aria",
+      "description": "Duplicate document identifiers",
+      "oracle": "Evaluate document-level identifier ambiguity beyond naming references.",
+      "execution_status": "deferred",
+      "evidence_kind": "source_semantics",
+      "expected_status": "not_qualified"
+    },
+    {
+      "id": "WEB-064",
+      "category": "structural_html_aria",
+      "description": "Explicit role and state compatibility",
+      "oracle": "Qualify supported ARIA semantic relationships.",
+      "execution_status": "deferred",
+      "evidence_kind": "source_semantics",
+      "expected_status": "not_qualified"
+    },
+    {
+      "id": "WEB-065",
+      "category": "rendered_accessibility",
+      "description": "CSS-hidden descendant",
+      "oracle": "Compare source evidence with rendered accessible-name contribution.",
+      "execution_status": "deferred",
+      "evidence_kind": "runtime_semantics",
+      "expected_status": "not_qualified"
+    },
+    {
+      "id": "WEB-066",
+      "category": "rendered_accessibility",
+      "description": "Hidden ancestor",
+      "oracle": "Observe whether the target participates in the accessibility tree.",
+      "execution_status": "deferred",
+      "evidence_kind": "runtime_semantics",
+      "expected_status": "not_qualified"
+    },
+    {
+      "id": "WEB-067",
+      "category": "rendered_accessibility",
+      "description": "Direct hidden naming reference",
+      "oracle": "Examine the computed contribution of a referenced hidden element.",
+      "execution_status": "deferred",
+      "evidence_kind": "runtime_semantics",
+      "expected_status": "not_qualified"
+    },
+    {
+      "id": "WEB-068",
+      "category": "rendered_accessibility",
+      "description": "Script-generated control name",
+      "oracle": "Observe the accessible name after a controlled state update.",
+      "execution_status": "deferred",
+      "evidence_kind": "runtime_semantics",
+      "expected_status": "not_qualified"
+    },
+    {
+      "id": "WEB-069",
+      "category": "rendered_accessibility",
+      "description": "Generated textual content",
+      "oracle": "Examine rendered naming behavior dependent on generated content.",
+      "execution_status": "deferred",
+      "evidence_kind": "runtime_semantics",
+      "expected_status": "not_qualified"
+    },
+    {
+      "id": "WEB-070",
+      "category": "rendered_accessibility",
+      "description": "Shadow DOM control",
+      "oracle": "Identify supported naming and reference boundaries in a rendered tree.",
+      "execution_status": "deferred",
+      "evidence_kind": "runtime_semantics",
+      "expected_status": "not_qualified"
+    },
+    {
+      "id": "WEB-071",
+      "category": "rendered_accessibility",
+      "description": "Visually hidden label",
+      "oracle": "Determine whether visually hidden content remains accessibility evidence.",
+      "execution_status": "deferred",
+      "evidence_kind": "runtime_semantics",
+      "expected_status": "not_qualified"
+    },
+    {
+      "id": "WEB-072",
+      "category": "rendered_accessibility",
+      "description": "Placeholder fallback",
+      "oracle": "Observe browser-computed naming behavior rather than assuming a source name.",
+      "execution_status": "deferred",
+      "evidence_kind": "runtime_semantics",
+      "expected_status": "not_qualified"
+    },
+    {
+      "id": "WEB-073",
+      "category": "functional_accessibility",
+      "description": "Keyboard activation",
+      "oracle": "The intended action completes through supported keyboard input.",
+      "execution_status": "deferred",
+      "evidence_kind": "functional_behavior",
+      "expected_status": "not_qualified"
+    },
+    {
+      "id": "WEB-074",
+      "category": "functional_accessibility",
+      "description": "Focus restoration",
+      "oracle": "Focus returns appropriately following a controlled interaction.",
+      "execution_status": "deferred",
+      "evidence_kind": "functional_behavior",
+      "expected_status": "not_qualified"
+    },
+    {
+      "id": "WEB-075",
+      "category": "functional_accessibility",
+      "description": "Modal focus navigation",
+      "oracle": "Keyboard navigation respects the modal interaction boundary.",
+      "execution_status": "deferred",
+      "evidence_kind": "functional_behavior",
+      "expected_status": "not_qualified"
+    },
+    {
+      "id": "WEB-076",
+      "category": "functional_accessibility",
+      "description": "Keyboard reorder operation",
+      "oracle": "The requested item moves correctly without corrupting neighboring records.",
+      "execution_status": "deferred",
+      "evidence_kind": "functional_behavior",
+      "expected_status": "not_qualified"
+    },
+    {
+      "id": "WEB-077",
+      "category": "functional_accessibility",
+      "description": "Dynamic status announcement",
+      "oracle": "The relevant state change is exposed through observable accessibility evidence.",
+      "execution_status": "deferred",
+      "evidence_kind": "functional_behavior",
+      "expected_status": "not_qualified"
+    },
+    {
+      "id": "WEB-078",
+      "category": "functional_accessibility",
+      "description": "Adjacent pointer targets",
+      "oracle": "Sampled pointer actions activate the intended controls.",
+      "execution_status": "deferred",
+      "evidence_kind": "functional_behavior",
+      "expected_status": "not_qualified"
+    },
+    {
+      "id": "WEB-079",
+      "category": "functional_accessibility",
+      "description": "Zoomed or reflowed control operation",
+      "oracle": "The supported interaction remains operable in the tested layout.",
+      "execution_status": "deferred",
+      "evidence_kind": "functional_behavior",
+      "expected_status": "not_qualified"
+    },
+    {
+      "id": "WEB-080",
+      "category": "functional_accessibility",
+      "description": "State persistence after interaction",
+      "oracle": "The intended state change is captured without unrelated data changes.",
+      "execution_status": "deferred",
+      "evidence_kind": "functional_behavior",
+      "expected_status": "not_qualified"
+    }
+  ]
+}
