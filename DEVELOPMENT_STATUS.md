@@ -800,3 +800,19 @@ Development changes remain uncommitted.
 This milestone establishes bounded static native HTML
 naming analysis, not comprehensive web accessibility,
 computed browser names or automatic HTML corrections.
+
+## December 16 v0.3.1 release preparation
+
+Sprint 11 was accepted on December 15, 2026.
+
+The accepted development candidate contains structured analysis
+coverage, generalized analyzer dispatch, bounded native HTML
+naming analysis and a portable general web benchmark.
+
+Qualification preserved 649 Python regression tests, nine spatial
+JavaScript regression tests, both frozen legacy benchmarks, and
+40 applicable web benchmark scenarios with 657 reconciled checks.
+
+Sprint 12 prepares the alpha release without expanding the
+accepted functionality. Distribution and cross-platform release
+qualification remain separate from implementation acceptance.

@@ -49,21 +49,25 @@ Automated accessibility analysis should be informed by the experiences of people
 
 ## Development status
 
-CBPUT is an alpha-stage command-line application. Version 0.3.0
-adds a reviewed static spacing planner in Spatial. The planner
-generated a correction on third-party source and passed independent
-component-level Chromium qualification. See the
-[release notes](docs/releases/v0.3.0.md) for the supported scope and
-remaining verification. Version 0.2.0 introduced the
-[contextual remediation workflow](docs/releases/v0.2.0.md).
+CBPUT is an alpha-stage command-line application. Version 0.3.1
+establishes the general web analysis foundation with an extensible
+analyzer architecture, explicit coverage reporting, and bounded
+native HTML naming analysis.
 
-Initial analysis focuses on Python applications using
-Gradio, with experimental cross-language analysis of
-JavaScript accessible naming mechanisms.
+Version 0.3.0 introduced the reviewed Spatial spacing planner.
+Version 0.2.0 introduced contextual remediation. Existing
+correction safeguards remain in effect.
+
+See the [v0.3.1 release notes](docs/releases/v0.3.1.md)
+for scope, qualification evidence and limitations.
 
 ## Current capabilities
 
 - Detect empty and symbol-only Gradio button labels.
+- Analyze supported native HTML button, hyperlink and form-control naming evidence.
+- Report unsupported languages and incomplete analysis coverage explicitly.
+- Report indeterminate naming evidence separately from findings.
+- Require stricter coverage using the optional `--strict-coverage` flag.
 - Recognize supported framework aliases and imports.
 - Resolve supported project-local imports and reexports.
 - Recognize supported Gradio button subclasses.
@@ -224,37 +228,36 @@ https://github.com/DrewThomasson/ebook2audiobook/pull/2288
 
 ## Testing and compatibility
 
-The v0.3.0 implementation candidate passed 525 strict
-Python regression tests, nine dedicated JavaScript
-spatial regression tests, both frozen ebook2audiobook
-benchmarks and the functional naming benchmark.
+The implementation candidate passed 649 strict Python regression
+tests, nine spatial JavaScript regression tests, and both frozen
+ebook2audiobook benchmarks.
 
-| Platform | Python 3.12 | Python 3.13 | Python 3.14 |
-| --- | --- | --- | --- |
-| Linux | Hosted pass | Hosted pass | Hosted pass |
-| macOS | Hosted pass | Local ARM64 pass | Hosted pass |
-| Windows | Hosted pass | Hosted pass | Hosted pass |
+The general web benchmark specifies 80 scenarios. All 40 currently
+applicable scenarios passed, with 657 original acceptance checks
+reconciled. The remaining 40 scenarios are explicitly deferred.
 
-The macOS Python 3.13 hosted job was cancelled before
-runner assignment because of hosted infrastructure
-availability. Independent local qualification passed
-using Python 3.13.18.
+Cross-platform release qualification is a separate requirement.
+Historical v0.3.0 results are documented in its release notes and
+do not establish v0.3.1 compatibility.
 
-Platform-specific transaction restrictions remain in
-effect. These results do not establish comprehensive
-runtime or screen reader accessibility.
-
-See the [v0.3.0 release notes](docs/releases/v0.3.0.md)
-for qualification scope and limitations.
-
-Run the strict automated Python test suite:
+Run the strict Python regression suite:
 
     python -B -W error -m unittest discover -s tests -v
+
+Run the [portable web benchmark](benchmarks/web_foundation/README.md):
+
+    python -I -B -W error benchmarks/web_foundation/verify.py --output web-results.json
+
+The output path must not already exist. These results describe
+bounded source analysis, not accessibility compliance.
 
 ## Documentation
 
 - [Installation](docs/installation.md)
 - [Command-line usage](docs/cli.md)
+- [Native HTML naming analysis](docs/html-naming.md)
+- [Analyzer architecture](docs/analyzer-architecture.md)
+- [General web benchmark](benchmarks/web_foundation/README.md)
 - [Testing](docs/testing.md)
 - [ebook2audiobook benchmark](docs/ebook2audiobook-benchmark.md)
 - [Application benchmarking](docs/application-benchmark.md)
@@ -269,8 +272,10 @@ CBPUT is not a comprehensive accessibility auditor.
 Static analysis cannot certify accessibility or
 WCAG compliance.
 
-The current release supports a narrow set of
-framework-specific source patterns.
+The current release supports bounded Gradio and native HTML
+source patterns. Standalone JavaScript, TypeScript, JSX, TSX
+and CSS analysis remain unsupported. Dynamic and uncertain
+HTML naming evidence may require review.
 
 Dynamic application behavior, arbitrary component
 factories, complex inheritance, complete control-flow
@@ -298,7 +303,7 @@ Bennett E. Wilcox
 
 ## License
 
-CBPUT Core v0.3.0 is licensed under the [GNU Affero General Public License, version 3 only](LICENSE) (AGPL-3.0-only). The Python package contains Core and the bounded Spatial planner.
+CBPUT Core v0.3.1 is licensed under the [GNU Affero General Public License, version 3 only](LICENSE) (AGPL-3.0-only). The Python package contains Core and the bounded Spatial planner.
 
 CBPUT Spatial is a component for hitbox assessment, correction, and spatial validation. Its public license is AGPL-3.0-only. Alternative commercial licensing for CBPUT Spatial is available subject to a separate written agreement. This notice grants no additional rights. A Spatial agreement does not waive obligations for use or distribution of Core under the AGPL.
 

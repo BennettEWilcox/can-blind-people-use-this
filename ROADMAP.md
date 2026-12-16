@@ -106,9 +106,22 @@ spacing deficiency and preserved the tested interactions. Integration and
 release qualification remain separate. See the
 [spatial evidence contract](docs/spatial-evidence.md) for the supported scope.
 
+## Version 0.3.1: Web Foundation
+
+The Sprint 11 implementation milestone has been accepted.
+
+- Structured analysis coverage and strict coverage mode.
+- Generalized internal analyzer dispatch.
+- Bounded native HTML and ARIA naming evidence.
+- Separate reporting of indeterminate observations.
+- Reproducible general web benchmark with 40 applicable
+  scenarios and 40 deferred scenarios.
+
+Release qualification and publication remain separate gates.
+
 ## Subsequent v0.3.x: General web accessibility expansion
 
-- Dedicated support covers HTML, CSS, ARIA, JavaScript, TypeScript, React,
+- Planned dedicated support includes HTML, CSS, ARIA, JavaScript, TypeScript, React,
   Next.js, and Angular. Preserve existing capabilities and defer dedicated
   adapters for other frameworks.
 - Continue generalized browser assessment of rendered pages regardless

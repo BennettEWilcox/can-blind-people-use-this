@@ -8,6 +8,9 @@ include ROADMAP.md
 include MANIFEST.in
 recursive-include docs *.md
 recursive-include benchmarks *.py
+include benchmarks/web_foundation/README.md
+include benchmarks/web_foundation/specification.json
+include benchmarks/web_foundation/fixtures.json
 recursive-include tests *.py
 include tests/dialog_template_fixture.txt tests/modal_proxy_source_fixture.txt
 include tests/nested_dialog_state_fixture.txt

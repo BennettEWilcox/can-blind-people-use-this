@@ -20,6 +20,10 @@ SOURCE_TEST_INPUTS = (
     "tests/modal_proxy_source_fixture.txt",
     "tests/nested_dialog_state_fixture.txt",
     "AGENTS.md",
+    "benchmarks/web_foundation/README.md",
+    "benchmarks/web_foundation/specification.json",
+    "benchmarks/web_foundation/fixtures.json",
+    "benchmarks/web_foundation/verify.py",
 )
 DEPENDENCIES = {
     "tree-sitter-html==0.23.2",
@@ -107,7 +111,7 @@ class DistributionLicenseTests(unittest.TestCase):
 
     def test_public_commercial_notice_grants_no_rights(self):
         readme = (ROOT / "README.md").read_text(encoding="utf-8")
-        self.assertIn("CBPUT Core v0.3.0 is licensed under the", readme)
+        self.assertIn(f"CBPUT Core v{project_metadata()['version']} is licensed under the", readme)
         notice, = [line for line in readme.splitlines() if "Alternative commercial licensing" in line]
         self.assertIn("Alternative commercial licensing for CBPUT Spatial is available subject to a separate written agreement.", notice)
         self.assertIn("This notice grants no additional rights.", notice)

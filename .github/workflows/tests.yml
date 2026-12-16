@@ -51,6 +51,9 @@ jobs:
           PYTHONWARNINGS: error
         run: python -B -W error -m unittest discover -s tests -v
 
+      - name: Run portable web benchmark
+        run: python -I -B -W error benchmarks/web_foundation/verify.py --output "${{ runner.temp }}/cbput-web-results.json"
+
       - name: Verify installed CLI
         run: cbput --version
 
